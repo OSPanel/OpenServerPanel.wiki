@@ -1,1 +1,163 @@
-test
+Third-party extensions
+------------
+We have added 104 PHP extensions and 14 Apache extensions from third-party developers to the distribution. All these extensions are disabled by default, to activate the extension, it is enough to comment it out in the Apache/PHP configuration template and restart the Apache/PHP module.
+
+### Расширения PHP ###
+
+If an extension is not available for a certain version of PHP, it means that the extension developers either do not distribute, or have not developed, or have not compiled the windows version of the extension for this version of PHP.
+
+| | Расширение | PHP&nbsp;7.1<br><sub>VC14/TS</sub> | PHP&nbsp;7.2<br><sub>VC15/TS</sub> | PHP&nbsp;7.3<br><sub>VC15/TS</sub> | PHP&nbsp;7.4<br><sub>VC15/TS</sub> | PHP&nbsp;8.0<br><sub>VS16/TS</sub> | PHP&nbsp;8.1<br><sub>VS16/TS</sub> | PHP&nbsp;8.2<br><sub>VS16/TS</sub>
+:---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---:
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php-amqp/php-amqp) | [amqp](https://pecl.php.net/package/amqp) | 1.9.4 | 1.10.2 | 1.11.0 | 1.11.0 | 1.11.0 | 1.11.0 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/krakjoe/apcu) | [apcu](https://pecl.php.net/package/APCu) | 5.1.18 | 5.1.19 | 5.1.21 | 5.1.21 | 5.1.21 | 5.1.21 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/m6w6/ext-apfd) | [apfd](https://pecl.php.net/package/apfd) |   | 1.0.2 | 1.0.3 | 1.0.3 | 1.0.3 | 1.0.3 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/nikic/php-ast) | [ast](https://pecl.php.net/package/ast) | 1.0.5 | 1.0.10 | 1.0.16 | 1.0.16 | 1.0.16 | 1.0.16 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-numbers-bitset) | [bitset](https://pecl.php.net/package/Bitset) | 3.0.1 | 3.0.1 | 3.0.1 | 3.0.1 | 3.0.1 | 3.0.1 |
+[![Blackfire.io](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/link.png)](https://www.blackfire.io/) | [blackfire](https://www.blackfire.io/) | 1.86.1 | 1.86.1 | 1.86.1 | 1.86.1 | 1.86.1 | 1.86.1 | 1.86.1
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/krakjoe/cmark) | [cmark](https://pecl.php.net/package/cmark) | 1.1.0 | 1.1.0 | 1.1.0 |   |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/krakjoe/componere) | [componere](https://pecl.php.net/package/componere) | 3.1.1 | 3.1.2 | 3.1.2 | 3.1.2 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github-blue.png)](https://github.com/couchbase/php-couchbase) | [couchbase](https://pecl.php.net/package/couchbase) | 2.6.1 | 3.0.4 | 3.2.2 | 3.2.2 | 3.2.2 | 3.2.2 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/bukka/php-crypto) | [crypto](https://pecl.php.net/package/crypto) | 0.3.1 |   | 0.3.2 | 0.3.2 | 0.3.2 | 0.3.2 |
+[![GitLab](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/gitlab.png)](https://gitlab.com/Girgias/csv-php-extension) | [csv](https://pecl.php.net/package/CSV) |   |   | 0.3.1 | 0.3.1 | 0.4.1 | 0.4.1 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-database-dbase) | [dbase](https://pecl.php.net/package/dbase) | 7.0.1 | 7.0.1 | 7.1.1 | 7.1.1 | 7.1.1 | 7.1.1 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php-decimal/ext-decimal) | [decimal](https://pecl.php.net/package/decimal) | 1.3.0 | 1.3.1 | 1.4.0 | 1.4.0 | 1.4.0 | 1.4.0 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-system-dio) | [dio](https://pecl.php.net/package/dio) | 0.1.0 | 0.2.0 | 0.2.0 | 0.2.1 | 0.2.1 | 0.2.1 |
+[![svn.php.net](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/link.png)](http://svn.php.net/viewvc/pecl/doublemetaphone/) | [doublemetaphone](https://pecl.php.net/package/doublemetaphone) | 1.0.1 | 1.0.1 | 1.0.1 | 1.0.1 | | |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php-ds/ext-ds) | [ds](https://pecl.php.net/package/ds) | 1.2.9 | 1.3.0 | 1.4.0 | 1.4.0 | 1.4.0 | 1.4.0 |
+[![Bitbucket](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/bitbucket.png)](https://bitbucket.org/osmanov/pecl-ev/src/master/) | [ev](https://pecl.php.net/package/ev) |   | 1.0.9 | 1.1.5 | 1.1.5 | 1.1.5 | 1.1.5 |
+[![Bitbucket](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/bitbucket.png)](https://bitbucket.org/osmanov/pecl-event/src/master/) | [event](https://pecl.php.net/package/event) | 2.4.2 | 3.0.2 | 3.0.6 | 3.0.6 | 3.0.6 | 3.0.6 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/bukka/php-fann) | [fann](https://pecl.php.net/package/fann) | 1.1.1 | 1.1.1 | 1.1.1 | 1.1.1 | 1.2.0RC2 | 1.2.0RC2 |
+[![svn.php.net](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/link.png)](http://svn.php.net/viewvc/pecl/gender/) | [gender](https://pecl.php.net/package/gender) | 1.1.0 | 1.1.0 | 1.1.0 | 1.1.0 |  |  |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-networking-geoip) | [geoip](https://pecl.php.net/package/geoip) | 1.1.1 | 1.1.1 | 1.1.1 | 1.1.1 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php-geospatial/geospatial) | [geospatial](https://pecl.php.net/package/geospatial) | 0.2.1 | 0.2.1 | 0.2.1 | 0.3.1 | 0.3.1 | 0.3.1 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/grpc/grpc/tree/master/src/php/ext/grpc) | [grpc](https://pecl.php.net/package/gRPC) | 1.25.0 | 1.34.0 | 1.43.0 | 1.43.0 | 1.43.0 | 1.43.0 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/hprose/hprose-pecl) | [hprose](https://pecl.php.net/package/hprose) | 1.6.8 | 1.8.0 | 1.8.0 | 1.8.0 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-datetime-hrtime) | [hrtime](https://pecl.php.net/package/hrtime) | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/m6w6/ext-http) | [http](https://pecl.php.net/package/pecl_http) | 3.2.3 | 3.2.3 | 3.2.4 | 3.2.5 | 4.2.2 | 4.2.2 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/improved-php-library/http-message) | [http_message](https://pecl.php.net/package/http_message) |  | 0.2.2 | 0.2.2 |  | | 0.2.2 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/ice/framework) | [ice](https://pecl.php.net/package/ice) |   | 1.7.0 | 1.7.0 | 1.8.0 | 1.8.0 |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github-blue.png)](https://github.com/igbinary/igbinary/) | [igbinary](https://pecl.php.net/package/igbinary) | 3.0.1 | 3.2.14 | 3.2.14 | 3.2.14 | 3.2.14 | 3.2.14 | 3.2.14
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/Imagick/imagick) | [imagick](https://pecl.php.net/package/imagick) | 3.4.4 | 3.4.4 | 3.6.0 | 3.7.0 | 3.7.0 | 3.7.0 | 3.7.0
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/TysonAndre/immutable_cache-pecl) | [immutable_cache](https://pecl.php.net/package/immutable_cache) | | | | | 6.1.0 | 6.1.0 | 6.1.0
+[![Ioncube](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/link.png)](https://www.ioncube.com/loaders.php) | [ioncube](https://www.ioncube.com/loaders.php) | 12.0.5 | 12.0.5 | 12.0.5 | 12.0.5 |   | 12.0.5 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/chrislim2888/IP2Location-PECL-Extension) | [ip2location](https://pecl.php.net/package/ip2location) |   |   | 8.1.1 | 8.1.1 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/sqmk/pecl-jsmin) | [jsmin](https://pecl.php.net/package/jsmin) |   |   | 3.0.0 | 3.0.0 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/supermetrics-public/pecl-jsonpath) | [jsonpath](https://pecl.php.net/package/jsonpath) |   |   |   | 1.0.0 | 1.0.0 | 1.0.0 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/m6w6/ext-json_post) | [json_post](https://pecl.php.net/package/json_post) |   | 1.0.2 | 1.1.0 | 1.1.0 | 1.1.0 | 1.1.0 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/laruence/php-lua) | [lua](https://pecl.php.net/package/lua) | 2.0.6 | 2.0.7 | 2.0.7 | 2.0.7 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/link.png)](https://phabricator.wikimedia.org/diffusion/MLUS/repository/master/) | [luasandbox](https://pecl.php.net/package/LuaSandbox) | | | 4.0.2 | 4.0.2 | 4.0.2 | 4.0.2 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-file_formats-lzf) | [lzf](https://pecl.php.net/package/lzf) | 1.6.7 | 1.6.8 | 1.7.0 | 1.7.0 | 1.7.0 | 1.7.0 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-mail-mailparse) | [mailparse](https://pecl.php.net/package/mailparse) | 3.0.3 | 3.1.1 | 3.1.2 | 3.1.3 | 3.1.3 | 3.1.3 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/maxmind/MaxMind-DB-Reader-php) | [maxminddb](https://pecl.php.net/package/maxminddb) |   |   | 1.11.0 | 1.11.0 | 1.11.0 | 1.11.0 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/websupport-sk/pecl-memcache) | [memcache](https://pecl.php.net/package/memcache) | 8.2 | 8.2 | 8.2 | 8.2 | 8.2 | 8.2 | 8.2
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php-memcached-dev/php-memcached) | [memcached](https://pecl.php.net/package/memcached) | 3.1.4 | 3.1.5 | 3.1.5 | 3.2.0 | 3.2.0 | 3.2.0  |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github-blue.png)](https://github.com/mongodb/mongo-php-driver) | [mongodb](https://pecl.php.net/package/mongodb) | 1.6.0 | 1.15.1 | 1.15.1 | 1.15.1 | 1.15.1 | 1.15.1 | 1.15.1
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/msgpack/msgpack-php) | [msgpack](https://pecl.php.net/package/msgpack) | 2.0.3 | 2.1.2 | 2.1.2 | 2.1.2 | 2.1.2 | 2.2.0RC1 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/microsoft/mysqlnd_azure) | [mysqlnd_azure](https://pecl.php.net/package/mysqlnd_azure) | | 1.1.1 | 1.1.1 | 1.1.1 | 1.1.1 |  |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-database-mysql_xdevapi) | [mysql_xdevapi](https://pecl.php.net/package/mysql_xdevapi) | 8.0.18 | 8.0.22 | 8.0.27 | 8.0.28 | 8.0.28 |  |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-web_services-oauth) | [oauth](https://pecl.php.net/package/oauth) | 2.0.3 | 2.0.7 | 2.0.7 | 2.0.7 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/census-instrumentation/opencensus-php) | [opencensus](https://pecl.php.net/package/opencensus) | 0.2.2 | 0.2.2 |   |   |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/krakjoe/parallel) | [parallel](https://pecl.php.net/package/parallel) | 0.8.3 | 1.1.4 | 1.1.4 | 1.1.4 |  |  |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/weltling/parle) | [parle](https://pecl.php.net/package/parle) | 0.8.1 | 0.8.1 | 0.8.2 | 0.8.2 | 0.8.2 |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/krakjoe/pcov) | [pcov](https://pecl.php.net/package/pcov) | 1.0.6 | 1.0.6 | 1.0.11 | 1.0.11 | 1.0.11 | 1.0.11 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/flaupretre/pecl-pcs) | [pcs](https://pecl.php.net/package/pcs) | 1.3.3 | 1.3.7 | 1.3.7 | 1.3.7 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/pcsc-for-php/pcsc) | [pcsc](https://pecl.php.net/package/pcsc) |   |   | 0.5.1 | 0.5.1 | 0.5.1 | 0.5.1 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github-blue.png)](https://github.com/Microsoft/msphpsql) | [pdo_sqlsrv](https://pecl.php.net/package/pdo_sqlsrv) | 5.6.1 | 5.8.1 | 5.9.0 | 5.10.1 | 5.11.0 | 5.11.0 | 5.11.0
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github-blue.png)](https://github.com/phalcon/cphalcon) | [phalcon](https://pecl.php.net/package/phalcon) | 3.4.5 | 4.1.0 | 4.1.2 | 5.2.1 | 5.2.1 | 5.2.1 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/m6w6/ext-propro) | [propro](https://pecl.php.net/package/propro) | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/jbboehr/php-psr) | [psr](https://pecl.php.net/package/psr) | 0.7.0 | 1.0.1 | 1.2.0 | 1.2.0 | 1.2.0 | 1.2.0 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/LawnGnome/php-radius) | [radius](https://pecl.php.net/package/radius) | 1.4.0b1 | 1.4.0b1 | | 1.4.0b1 | | |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/m6w6/ext-raphf) | [raphf](https://pecl.php.net/package/raphf) | 2.0.1 | 2.0.1 | 2.0.1 | 2.0.1 | 2.0.1 | 2.0.1 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/cataphract/php-rar) | [rar](https://pecl.php.net/package/rar) | 4.0.0 | 4.2.0 | 4.2.0 | 4.2.0 | 4.2.0 | 4.2.0 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/arnaud-lb/php-rdkafka) | [rdkafka](https://pecl.php.net/package/rdkafka) | 3.1.2 | 4.1.2 | 5.0.2 | 6.0.1 | 6.0.1 | 6.0.1 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/phpredis/phpredis) | [redis](https://pecl.php.net/package/redis) | 5.1.1 | 5.3.2 | 5.3.5 | 5.3.7 | 5.3.7 | 5.3.7 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/pmjones/ext-request) | [request](https://pecl.php.net/package/request) |   |   | 2.0.0 | 2.0.0 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-processing-rrd) | [rrd](https://pecl.php.net/package/rrd) | 2.0.1 |   | 2.0.3 | 2.0.3 | 2.0.3 |  |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/krakjoe/sandbox) | [sandbox](https://pecl.php.net/package/sandbox) | 0.1.3 | 0.1.3 | 0.1.3 | 0.1.3 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/DomBlack/php-scrypt) | [scrypt](https://pecl.php.net/package/scrypt) | 1.4.2 | 1.4.2 | 1.4.2 | 1.4.2 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/SeasX/SeasLog) | [seaslog](https://pecl.php.net/package/SeasLog) | 2.0.2 | 2.1.0 | 2.2.0 | 2.2.0 | 2.2.0 | 2.2.0 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php-kafka/php-simple-kafka-client) | [simple_kafka_client](https://pecl.php.net/package/simple_kafka_client) |   |   | 0.1.4 | 0.1.4 | 0.1.4 | 0.1.4 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/jedisct1/libsodium-php) | [sodium](https://pecl.php.net/package/libsodium) | 2.0.22 | встроено | встроено | встроено | встроено | встроено | встроено
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-search_engine-solr) | [solr](https://pecl.php.net/package/solr) | 2.4.0 | 2.5.1 | 2.5.1 | 2.5.1 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github-blue.png)](https://github.com/Microsoft/msphpsql) | [sqlsrv](https://pecl.php.net/package/sqlsrv) | 5.6.1 | 5.8.1 | 5.9.0 | 5.10.1 | 5.11.0 | 5.11.0 | 5.11.0
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-text-ssdeep) | [ssdeep](https://pecl.php.net/package/ssdeep) | 1.1.0 | 1.1.0 | 1.1.0 | 1.1.0 |  |  |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-networking-ssh2) | [ssh2](https://pecl.php.net/package/ssh2) | 1.2 | 1.2 | 1.3.1 | 1.3.1 | 1.3.1 | 1.3.1 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-math-stats) | [stats](https://pecl.php.net/package/stats) | 2.0.3 | 2.0.3 | 2.0.3  | 2.0.3 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/link.png)](http://svn.php.net/viewvc/pecl/stem/) | [stem](https://pecl.php.net/package/stem) | 1.5.1 | 1.5.1 |  | 1.5.1 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-tools-stomp) | [stomp](https://pecl.php.net/package/stomp) | 2.0.2 | 2.0.2 |   | 2.0.2 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/ianbarber/php-svm) | [svm](https://pecl.php.net/package/svm) | 0.2.3 | 0.2.3 | 0.2.3 | 0.2.3 | 0.2.3 | 0.2.3 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-system-sync) | [sync](https://pecl.php.net/package/sync) | 1.1.1 | 1.1.1 | 1.1.2 | 1.1.2 | 1.1.2 | 1.1.2 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/laruence/taint) | [taint](https://pecl.php.net/package/taint) | 2.0.5 | 2.1.0 | 2.1.0 | 2.1.0 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/TysonAndre/pecl-teds) | [teds](https://pecl.php.net/package/teds) |   |   |   |   | 1.2.3 | 1.2.3 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-datetime-timezonedb) | [timezonedb](https://pecl.php.net/package/timezonedb) | 2019.2 | 2023.3 | 2023.3 | 2023.3 | 2023.3 | 2023.3 | 2023.3
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-math-trader) | [trader](https://pecl.php.net/package/trader) | 0.5.0 | 0.5.0 | 0.5.1 | 0.5.1 | 0.5.1 | 0.5.1 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/derickr/pecl-translit) | [translit](https://pecl.php.net/package/translit) | 0.6.3 | 0.7.1 | 0.7.1 | 0.7.1 | 0.7.1 | 0.7.1 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-php-uploadprogress) | [uploadprogress](https://pecl.php.net/package/uploadprogress) |   | 1.1.3 | 2.0.2 | 2.0.2 | 2.0.2 | 2.0.2 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/amphp/ext-uv) | [uv](https://pecl.php.net/package/uv) | 0.2.4 | 0.2.4 | 0.2.4 | 0.2.4 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github-blue.png)](https://github.com/TysonAndre/var_representation) | [var_representation](https://pecl.php.net/package/var_representation) |   | 0.1.4 | 0.1.4 | 0.1.4 | 0.1.4 | 0.1.4 | 0.1.4
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-caching-varnish) | [varnish](https://pecl.php.net/package/varnish) | 1.2.4 | 1.2.4 | 1.2.6 | 1.2.6 | 1.2.6 | 1.2.6 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/colder/php-weakref) | [weakref](https://pecl.php.net/package/weakref) | 0.3.3 | 0.3.3 |   |   |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/tysonandre/pecl-weakreference_bc) | [weakreference_bc](https://pecl.php.net/package/weakreference_bc) |   |   | 0.4.1 | 0.4.1 |   |   |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github-blue.png)](https://github.com/win32service/win32service) | [win32service](https://pecl.php.net/package/win32service) | 0.4.1 | 0.4.2 | 0.4.2 | 0.4.2 | 1.0.2 | 1.0.2 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/xdebug/xdebug) | [xdebug](https://pecl.php.net/package/xdebug) | 2.9.8 | 3.1.6 | 3.1.6 | 3.1.6 | 3.2.1 | 3.2.1 | 3.2.1
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-text-xdiff) | [xdiff](https://pecl.php.net/package/xdiff) | 2.0.1 | 2.0.1 | 2.1.0 | 2.1.0 | 2.1.0 | 2.1.0 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/longxinH/xhprof) | [xhprof](https://pecl.php.net/package/xhprof) |   | 2.2.3 | 2.3.5 | 2.3.5 | 2.3.5 | 2.3.5 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github-blue.png)](https://github.com/viest/php-ext-xlswriter) | [xlswriter](https://pecl.php.net/package/xlswriter) | 1.5.2 | 1.5.2 | 1.5.2 | 1.5.2 | 1.5.2 | 1.5.1 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-xml-xmldiff) | [xmldiff](https://pecl.php.net/package/xmldiff) | 1.1.2 | 1.1.2 | 1.1.3 | 1.1.3 | 1.1.3 | 1.1.3 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/laruence/yac) | [yac](https://pecl.php.net/package/yac) | 2.0.2 | 2.2.1 | 2.3.1 | 2.3.1 | 2.3.1 | 2.3.1 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/laruence/yaconf) | [yaconf](https://pecl.php.net/package/yaconf) | 1.0.7 | 1.1.0 | 1.1.1 | 1.1.1 | 1.1.1 | 1.1.1 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/laruence/yaf) | [yaf](https://pecl.php.net/package/yaf) | 3.0.8 | 3.2.5 | 3.3.4 | 3.3.4 | 3.3.4 | 3.3.4 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-file_formats-yaml) | [yaml](https://pecl.php.net/package/yaml) | 2.0.4 | 2.2.1 | 2.2.2 | 2.2.2 | 2.2.2 | 2.2.2 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/laruence/yar) | [yar](https://pecl.php.net/package/yar) | 2.0.5 | 2.1.2 | 2.2.1 | 2.2.1 | 2.2.1 | 2.2.1 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github-blue.png)](https://github.com/zephir-lang/php-zephir-parser) | [zephir_parser](https://pecl.php.net/package/zephir_parser) | 1.5.3 | 1.5.3 | 1.5.3 | 1.5.3 | 1.5.3 | 1.5.3 | 1.5.3
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/zeromq/php-zmq) | [zmq](https://pecl.php.net/package/zmq) | 1.1.3 | 1.1.3 |  |  |  |  |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/kjdev/php-ext-zstd) | [zstd](https://pecl.php.net/package/zstd) |   | 0.9.0 | 0.11.0 | 0.11.0 | 0.11.0 | 0.11.0 |
+
+### Features of connecting PHP extensions ###
+
+:warning: **Important!** Do not change the order of connection of extensions in the PHP configuration template. Extensions are connected in the order of dependence on each other and may not work if the order of their activation is changed.
+
+| Расширение | Зависимость | Несовместимость |
+| :---: | :---: | :---: |
+| blackfire |  | opcache, opencensus, pcov, xdebug, xhprof |
+| crypt | openssl | | 
+| ev | openssl, sockets | |
+| event | openssl, sockets | |
+| exif | mbstring | |  
+| http | curl, intl, propro, psr, raphf, sockets | | 
+| http_message | psr | | 
+| mailparse | mbstring | | 
+| memcached | igbinare |  |
+| oauth | curl | | 
+| opcache | | blackfire<br>При активации xdebug или pcov отключается Jit компиляция |
+| opencensus | | blackfire, pcov, xdebug, xhprof |
+| pcov | | blackfire, opencensus, xdebug, xhprof | 
+| phalcon | curl, fileinfo, gd2, gettext,<br>imagick, mbstring, openssl, pdo | | 
+| rdkafka | | simple_kafka_client | 
+| simple_kafka_client | | rdkafka | 
+| solr | curl | | 
+| ssh2 | openssl | | 
+| stomp | openssl | | 
+| xdebug |  | blackfire, opencensus, pcov, xhprof |
+| xhprof |  | blackfire, opencensus, pcov, xdebug |
+| yac | | Одновременная активация в нескольких модулях PHP недопустима! | 
+| yar | curl | | 
+
+### Apache Extensions ###
+
+| Расширение | Apache<br><sub>2.4.41/VC14<br>(PHP&nbsp;7.1.33)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.2.34)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.3.33)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.4.33)</sub> | Apache<br><sub>2.4.56/VS16<br>(PHP&nbsp;8.0.28)</sub> | Apache<br><sub>2.4.56/VS16<br>(PHP&nbsp;8.1.17)</sub> | Apache<br><sub>2.4.56/VS17<br>(PHP&nbsp;8.2.4)</sub>
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| [mod_antiloris](https://www.monshouwer.eu/download/mod_antiloris/) | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 |
+| [mod_apreq2](https://httpd.apache.org/apreq/docs/libapreq2/group__mod__apreq2.html) | 2.15 | 2.16 | 2.16 | 2.16 | 2.16 | 2.16 | 2.16 |
+| [mod_authn_ntlm](https://github.com/YvesR/mod_authn_ntlm) | 1.0.8 | 1.0.8 | 1.0.8 | 1.0.8 | 1.0.8 | 1.0.8 | 1.0.8 |
+| [mod_fcgid](https://httpd.apache.org/mod_fcgid/mod/mod_fcgid.html) | 2.3.9 | 2.3.10 | 2.3.10 | 2.3.10 | 2.3.10 | 2.3.10 | 2.3.10 |
+| [mod_jk](https://tomcat.apache.org/connectors-doc/reference/apache.html) | 1.2.42 | 1.2.46 | 1.2.46 | 1.2.46 | 1.2.48 | 1.2.48 | 1.2.48 |
+| [mod_limitipconn](https://dominia.org/djao/limitipconn2.html) | 0.24 | 0.24 | 0.24 | 0.24 | 0.24 | 0.24 | 0.24 |
+| [mod_log_dbd](https://sourceforge.net/p/dbd-modules/wiki/mod_log_dbd/) | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 |
+| [mod_log_rotate](https://github.com/JBlond/mod_log_rotate) | 1.00a | 1.00a | 1.00a | 1.00a | 1.0.2 | 1.0.2 | 1.0.2 |
+| [mod_maxminddb](https://github.com/maxmind/mod_maxminddb) | | 1.1.0 | 1.1.0 | 1.1.0 | 1.2.0 | 1.2.0 | 1.2.0 |
+| [mod_perl](https://perl.apache.org) | 2.0.11 | 2.0.12 | 2.0.12 | 2.0.12 | 2.0.12 | 2.0.12 | 2.0.12 |
+| [mod_vhost_dbd](https://sourceforge.net/p/dbd-modules/wiki/mod_vhost_dbd/) | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 |
+| mod_view | 2.2 | 2.2 | 2.2 | 2.2 | 2.2 | 2.2 | 2.2 |
+| [mod_watch](https://github.com/pld-linux/apache-mod_watch) | 4.3P | 4.3P | 4.3P | 4.3P | 4.3P | 4.3P | 4.3P |
+| [mod_xsendfile](https://tn123.org/mod_xsendfile/) | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 |
