@@ -2,6 +2,16 @@ Attention!
 ------------
 **This documentation is translated into English using automatic machine technologies. The text may contain typos, inaccuracies and semantic errors.**
 
+About the program
+------------
+Open Server Panel is an advanced analog of such [WAMP](https://ru.wikipedia.org/wiki/WAMP) assemblies like Xampp, Denwer, Vertrigo, Wampserver and other similar programs. If you have previously worked with such software, then it will not be difficult for you to quickly master the Open Server Panel. 
+
+Open Server Panel can work without installation, only preliminary preparation of the system is required. This means that you can safely transfer the program directory to any place on the disk or even copy it to another computer. The package already includes a tool for preparing Windows to work with the Open Server Panel — [System Preparation Tool](https://github.com/OSPanel/SysPrepTool).
+
+The software package can be managed through two control panels: the web interface and the command line interface (CLI). Both control panels interact with the program via the API over the HTTP protocol, while the program itself works unnoticed by the user.
+
+The web interface is under development, so at the moment the program management is available only in console mode, and changing the settings is possible only by manually editing the configuration files.
+
 Working with modules
 ------------
 
