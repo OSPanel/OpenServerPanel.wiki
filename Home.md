@@ -29,7 +29,18 @@ The main differences of the new version of Open Server Panel:
 - 100% stable operation without bugs/freezes and encoding problems
 - Public access to all settings/templates/languages/documentation on GitHub
 
-For testing purposes, we suggest that you check the operation of all available Open Server Panel functions on several computers with different versions of Windows and a set of installed software, if possible. Please let us know about any inconveniences or oddities in the operation of the program, as well as about your ideas for improving / changing the functionality and interface.
+For testing purposes, we suggest that you check the operation of all available Open Server Panel functions on several computers with different versions of Windows and a set of installed software, if possible. Please let us know about any inconveniences or oddities in the operation of the program, as well as about your ideas for improving/changing the functionality and interface.
+
+System requirements
+------------
+| Type | Description |
+| ---: | :--- |
+| **Operating system** | Windows 7 SP1 x64 / Windows Server 2008 R2 SP1 или новее<br>Версий для Linux и MacOS нет<br>32-битные системы не поддерживаются |
+| **Free hardware resources** | from 3 GB of RAM and from 10 GB of disk space |
+| **Mandatory software** | MSVC++ 2005-2022 Redistributable Packages (it is included) |
+| **File system** | NTFS (network drives are not supported) |
+
+You may need to limit the number of modules running at the same time if less than 3 GB of free RAM is available on your system. Owners of outdated and weak computers are recommended to run no more than one module of each type at a time.
 
 Working with modules
 ------------
