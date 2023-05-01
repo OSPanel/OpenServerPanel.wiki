@@ -15,6 +15,32 @@ The web interface is under development, so at the moment the program management 
 Working with modules
 ------------
 
+### Types of modules ###
+
+The Open Server Panel includes active (startup) and passive (non-startup) modules. Passive modules (Git, Perl, etc.) are used as add-ons for active modules or for the working environment in the console.
+
+Any modules can be turned on in parallel and do not interfere with each other's work in any way. Each module has its own Windows-isolated environment and does not conflict with other similar software on your system. In parallel, even modules of the same type can be enabled, for example: MySQL-5.5 and MySQL-8.0.
+
+### Initialization ###
+
+When the program starts, all available modules are initialized, during which their configuration is read and checked, temporary files are created and data is written to the HOSTS file. Thus, you can always use the console utilities and commands of the module, regardless of whether it is enabled now or not, but do not forget that some utilities and commands may not work when the module is turned off. This can be useful if you need to repair databases, update the data warehouse before starting the module, check the temporary configuration file for correctness, as well as in many other situations.
+
+```mermaid
+%%{init: {'theme':'forest'}}%%
+graph TD;
+
+      A(Запуск<br>Open Server Panel)-->B(Initializing the module);
+      B-->|"&nbsp;Failure&nbsp;"| C(Status<br>'Error');
+      B-->|"&nbsp;Success&nbsp;"| D(Determining the module type);
+      D-->|"&nbsp;Passive module&nbsp;"| E(Status<br>'Initialized');
+      D-->|"&nbsp;Active module&nbsp;"| F(Status<br>'Disabled');
+      F-->|"&nbsp;If enabled&nbsp;"| G(Launch);
+      G-->|"&nbsp;Failure&nbsp;"| C;
+      G-->|"&nbsp;Success&nbsp;"| H(Status<br>'Enabled');
+      H-->|"&nbsp;If the process died&nbsp;<br>&nbsp;during the probation period&nbsp;"| C;
+      H-->|"&nbsp;If the process has died&nbsp;"| G;
+```
+
 ### Connecting ###
 
 To connect to modules from PHP scripts and any third-party software, use the standard port of the module and the name of the module itself as the address (host, server), examples:
