@@ -555,7 +555,7 @@ Third-party extensions
 ------------
 We have added 104 PHP extensions and 14 Apache extensions from third-party developers to the distribution. All these extensions are disabled by default, to activate the extension, it is enough to comment it out in the Apache/PHP configuration template and restart the Apache/PHP module.
 
-### PHP Extensions ###
+### PHP extensions ###
 
 If an extension is not available for a certain version of PHP, it means that the extension developers either do not distribute, or have not developed, or have not compiled the windows version of the extension for this version of PHP.
 
@@ -696,7 +696,7 @@ If an extension is not available for a certain version of PHP, it means that the
 | yac | | Simultaneous activation in several PHP modules is unacceptable! | 
 | yar | curl | | 
 
-### Apache Extensions ###
+### Apache extensions ###
 
 | Расширение | Apache<br><sub>2.4.41/VC14<br>(PHP&nbsp;7.1.33)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.2.34)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.3.33)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.4.33)</sub> | Apache<br><sub>2.4.56/VS16<br>(PHP&nbsp;8.0.28)</sub> | Apache<br><sub>2.4.56/VS16<br>(PHP&nbsp;8.1.17)</sub> | Apache<br><sub>2.4.56/VS17<br>(PHP&nbsp;8.2.4)</sub>
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
