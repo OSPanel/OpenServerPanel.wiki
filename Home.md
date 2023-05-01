@@ -1,3 +1,10 @@
+Attention!
+------------
+**This documentation is translated into English using automatic machine technologies. The text may contain typos, inaccuracies and semantic errors.**
+
+Working with modules
+------------
+
 ### Connecting ###
 
 To connect to modules from PHP scripts and any third-party software, use the standard port of the module and the name of the module itself as the address (host, server), examples:
