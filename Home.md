@@ -4,7 +4,7 @@ To connect to modules from PHP scripts and any third-party software, use the sta
 
 **Connecting to MySQL-5.7**
 
-Host: MySQL-5.7 (you can also use the hostname in any case and with the ending and .local, for example: mysql-5.7.local)
+Host: MySQL-5.7 (the hostname can be used in any case, for example: mysql-5.7 or mysql-5.7.local)
 <br>Port: 3306
 <br>Username: root
 <br>Password: (empty)
