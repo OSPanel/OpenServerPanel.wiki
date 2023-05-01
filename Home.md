@@ -273,109 +273,108 @@ The following template variables are available:
 | `{root_drive}` | Root directory disk |
 | `{root_path}` | The path to the root directory of the program |
 
-
-Настройка модулей
+Configuring Modules
 ------------
-Настройки любого из модулей в Open Server Panel задаются в файле `.\config\<имя_модуля>\<имя_профиля>\settings.ini`. По умолчанию используется профиль `Default`. Имя рабочего профиля задаётся через панель управления программой.<br><br>Резервная копия оригинальных настроек и оригинальных файлов конфигурации модуля хранится в каталоге `.\modules\<имя_модуля>\ospanel_data\original` и в будущем будет использоваться в панели управления для функции восстановления оригинальной конфигурации.
-<br><br>Вы можете самостоятельно создавать дополнительные профили настроек модулей. Для создания нового профиля, например `MyProfile`, достаточно создать копию каталога любого другого существующего профиля у выбранного модуля, например скопировав каталог оригинального профиля `.\config\<имя_модуля>\Default` в `.\config\<имя_модуля>\MyProfile`. Допустимые символы в имени профиля: `A-Za-z0-9-+_.`. Использование собственных профилей может быть полезно в ряде случаев, например, когда вам необходимо протестировать новую конфигурацию модуля или вы просто хотите поэкспериментировать.
+The settings of any of the modules in the Open Server Panel are set in the file `.\config\<module name>\<profile name>\settings.ini`. By default, the `Default` profile is used. The name of the working profile is set via the program control panel.<br><br>A backup copy of the original settings and the original configuration files of the module is stored in the directory `.\modules\<module_name>\ospanel_data\original` and in the future will be used in the control panel for the function of restoring the original configuration.
+<br><br>You can create additional module settings profiles yourself. To create a new profile, for example `MyProfile`, it is enough to create a copy of the directory of any other existing profile of the selected module, for example by copying the directory of the original profile `.\config\<modulename>\Default` to `.\config\<modulename>\MyProfile'. Valid characters in the profile name are: `A-Za-z0-9-+_.`. Using your own profiles can be useful in a number of cases, for example, when you need to test a new module configuration or you just want to experiment.
 <br><br>
-:information_source: **Внимание!** Для применения изменений модуль необходимо перезапустить/переинициализировать.
-<br><br>:warning: **Предупреждение!** Не редактируйте файл базовых настроек модуля `.\config\<имя_модуля>\module.ini`. Процесс работы с ним полностью автоматизирован и не требует вмешательства пользователя.
+:information_source: **Attention!** To apply the changes, the module must be restarted/reinitialized.
+<br><br>:warning: **Warning!** Do not edit the module's basic settings file `.\config\<module_name>\module.ini`. The process of working with it is fully automated and does not require user intervention.
 
-### Секция `[main]` ###
-Секция содержит основные настройки модуля, все параметры этой секции являются необязательными.
+### Section `[main]` ###
+The section contains the basic settings of the module, all parameters of this section are optional.
 
-| Параметр | Описание |
+| Parameter | Description |
 | :---: | :--- |
-| `ip` | IP-адрес модуля. Можно задавать несколько IP (через пробел) и IP в формате IPv6 в случаях когда модуль это поддерживает. Если вы указываете несколько IP-адресов, то при обновлении файла [HOSTS](https://ru.wikipedia.org/wiki/Hosts) в качестве IP для имени модуля будет использован первый указанный IP. Настройка IP игнорируется для модулей DNS. |
-| `port` | Порт модуля. Настройка порта игнорируется для модулей классов Web Server и DNS. |
-| `clean_directories` | Каталоги очищаемые перед запуском модуля (через пробел). Например: кэш, временные файлы и тому подобное. Можно использовать шаблонные переменные. |
-| `log_directory` | Каталог для хранения собственных журналов модуля. Если каталог не существует, то он будет создан в процессе запуска модуля. Можно использовать шаблонные переменные. |
-| `log_level_values` | Доступные уровни журналирования (принимает разные значения и поддерживается не всеми модулями) |
-| `log_level` | Уровень журналирования (должен быть равен любому значению из `log_level_values`) |
-| `query_log_values` | Доступные уровни журналирования запросов (принимает разные значения и поддерживается не всеми модулями) |
-| `query_log_level` | Уровень журналирования запросов (должен быть равен любому значению из `query_log_values`) |
-| `shell_command` | Команда запуска SHELL оболочки или CLI интерфейса модуля. Можно использовать шаблонные переменные. |
-| `ssl_auto_cert` | Автоматическая генерация и использование файлов SSL-сертификата. Значение опции всегда `off` если для модуля не задан IP-адрес. В сертификат прописываются домен и IP-адрес(а) модуля.<br><br>Если ваш браузер не использует хранилище сертификатов Windows (например браузер Firefox), то вам необходимо самостоятельно импортировать в браузер (для Firefox: Настройки->Сертификаты->Просмотр сертификатов…->Вкладка "Центры сертификации"->Импортировать…) корневой сертификат программы: `data\ssl\root\cert.crt`. Не забывайте делать аналогичный импорт после каждого пересоздания корневого сертификата командой `osp initssl`.<br><br>**Важно!** В случае отключения этой опции вам понадобится самостоятельно перенастроить конфиги модуля (отключить SSL или указать свои ключи и сертификаты), иначе модуль может перестать запускаться или корректно работать. |
-| `start_command` | Команда запуска модуля. Можно использовать шаблонные переменные. |
-| `start_directory` | Каталог запуска модуля (каталог должен существовать). Можно использовать шаблонные переменные. |
-| `work_directories` | Каталоги необходимые для работы модуля (через пробел). Если каталог не существует, то он будет создан в процессе запуска модуля. Можно использовать шаблонные переменные. |
-| `allowed_env_vars` | Список переменных среды Windows (через пробел) передаваемых в среду модуля. Белый список переменных необходим для фильтрации рабочей среды модулей от среды установленного в систему аналогичного ПО.<br><br>Вносите изменения в этот список только в том случае, если вы точно знаете что делаете, т.к. это может нарушить нормальную работу модулей.<br><br>Можно использовать значение `auto`, в этом случае будет использовано глобальное значение из основных настроек программы. |
-| `log_max_filesize` | Максимальный размер журнала (`0` — отключает ограничение). Если размер какого-либо журнала превысит указанный, то при очередном запуске модуля его файл журнала будет пересоздан.<br><br>Можно использовать значение `auto`, в этом случае будет использовано глобальное значение из основных настроек программы.<br><br>Допустимо использование следующих обозначений: `B` — байты, `K` — килобайты, `M` — мегабайты, `G` — гигабайты, `T` — терабайты. Для принудительной очистки логов при каждом запуске установите значение равным `1` (к цифрам без обозначений применяются `B` — байты). |
-| `log_write_title` | Добавлять заголовок в лог модуля при каждом запуске (`on`/`off`). Полезно для визуального разграничения рабочих сессий если не используется автоматическая очистка журнала модуля.<br><br>Можно использовать значение `auto`, в этом случае будет использовано глобальное значение из основных настроек программы. |
-| `max_probation_fails` | Максимальное кол-во последовательных (подряд) провалов испытательного срока, после которых модуль перейдёт в состояние "Ошибка" (см. probation).<br><br>Можно использовать значение `auto`, в этом случае будет использовано глобальное значение из основных настроек программы. |
-| `max_shutdown_time` | Максимальное время выключения модуля (`0` — отключает ограничение). Если рабочий процесс модуля не успел завершить свою работу за указанное время, то по завершению ожидания он будет принудительно остановлен (терминирован). Недопустимо устанавливать значение равным менее 30 сек. (меньшее значение, кроме ноля, не будет использовано программой).<br><br>Не следует устанавливать этот лимит если вы точно не знаете что делаете, т.к. преждевременная принудительная остановка рабочего процесса модуля может привести к различным проблемам (порча БД, неполная запись логов и др.).<br><br>Можно использовать значение `auto`, в этом случае будет использовано глобальное значение из основных настроек программы.<br><br>Допустимо использование следующих обозначений: `s` — секунды, `m` — минуты, `h` — часы, `d` — дни (к цифрам без обозначений применяются `s` — секунды). |
-| `probation` | Время проверки работоспособности модуля (испытательный срок). Отсчёт начинается с момента успешного запуска рабочего процесса модуля.<br><br>Если в течение испытательного срока рабочий процесс модуля неожиданно завершил свою работу, то он не будет автоматически перезапущен и модуль перейдёт в состояние "Ошибка", ожидая дополнительных действий от пользователя (например исправления файлов конфигурации). Состояние "Ошибка" также будет установлено в том случае, если запускаемый процесс не смог стартовать на системном уровне.<br><br>Значение `0` полностью отключает испытательный срок, в случае неожиданного завершения работы процесс будет всегда автоматически перезапускаться, при циклическом сбое — бесконечно. Не рекомендуется устанавливать значение `0` или задавать слишком короткий период проверки (менее 30 сек.).<br><br>Можно использовать значение `auto`, в этом случае будет использовано глобальное значение из основных настроек программы.<br><br>Допустимо использование следующих обозначений: `s` — секунды, `m` — минуты, `h` — часы, `d` — дни (к цифрам без обозначений применяются `s` — секунды). |
-| `silent_mode` | Тихий режим работы (`on`/`off`). В этом режиме не отображаются всплывающие (pop-up) сообщения об ошибках, которые генерирует служба Windows Error Reporting или сам модуль. Отключайте этот режим только тогда, когда вам требуется разобраться с проблемами в работе модуля, в остальное время он должен быть постоянно включён.<br><br>Можно использовать значение `auto`, в этом случае будет использовано глобальное значение из основных настроек программы. |
-| `terminal_codepage` | Кодировка консоли при работе со средой модуля. Можно использовать специальные значения `system` (системная кодировка) или `auto` (глобальное значение из основных настроек программы).<br><br>Если задать пустое значение или не задавать его вовсе, то кодировка в консоли при активации среды модуля или его SHELL оболочки изменяться не будет (используется текущая активная кодировка). |
-| `time_zone` | Часовой пояс (временная зона). В качестве значения этого параметра необходимо указать часовой пояс в формате Etc/GMT (например: `Etc/GMT-3`). Можно использовать специальные значения `system` (системный часовой пояс) или `auto` (глобальное значение из основных настроек программы).<br><br>Внимание! Формат Etc/GMT отличается от UTC обратным порядком, например: `Etc/GMT-3` = `UTC/GMT+3` = `UTC+03:00` = `Europe/Moscow`. |
+| `ip` | IP address of the module. You can specify multiple IP (separated by a space) and IP in IPv6 format in cases when the module supports it. If you specify multiple IP addresses, then when updating the HOSTS file the first specified IP will be used as the IP for the module name. The IP setting is ignored for DNS modules. |
+| `port` | Module port. The port setting is ignored for modules of the Web Server and DNS classes. |
+| `clean_directories` | Directories to be cleaned before starting the module (separated by a space). For example: cache, temporary files, and the like. Template variables can be used. |
+| `log_directory` | A directory for storing the module's own logs. If the directory does not exist, it will be created during the module startup. Template variables can be used. |
+| `log_level_values` | Available logging levels (takes different values and is not supported by all modules) |
+| `log_level` | Logging level (must be equal to any value from `log_level_values`) |
+| `query_log_values` | Available query logging levels (takes different values and is not supported by all modules) |
+| `query_log_level` | Query logging level (must be equal to any value from `query_log_values`) |
+| `shell_command` | The command to launch the SHELL shell or the CLI interface of the module. Template variables can be used. |
+| `ssl_auto_cert` | Automatic generation and use of SSL certificate files. The value of the option is always `off` if no IP address is set for the module. The domain and IP address(s) of the module are registered in the certificate.<br><br>If your browser does not use the Windows Certificate Store (for example, Firefox browser), then you need to import it into the browser yourself (for Firefox: Settings->Certificates->View certificates...-> "Certificate Authorities" tab->Import...) the root certificate of the program: `data\ssl\root\cert.crt`. Do not forget to do a similar import after each re-creation of the root certificate with the command `osp initssl`.<br><br>**Important!** If this option is disabled, you will need to reconfigure the module configs yourself (disable SSL or specify your keys and certificates), otherwise the module may stop running or work correctly. |
+| `start_command` | The command to start the module. Template variables can be used. |
+| `start_directory` | The module startup directory (the directory must exist). Template variables can be used. |
+| `work_directories` | Directories required for the module to work (separated by a space). If the directory does not exist, it will be created during the module startup. Template variables can be used. |
+| `allowed_env_vars` | List of Windows environment variables (separated by a space) transmitted to the module environment. The white list of variables is necessary to filter the working environment of modules from the environment of similar software installed in the system.<br><br>Make changes to this list only if you know exactly what you are doing, because this may disrupt the normal operation of the modules.<br><br>You can use the value `auto`, in this case the global value from the main program settings will be used. |
+| `log_max_filesize` | Maximum log size (`0` — disables the limit). If the size of any log exceeds the specified one, its log file will be recreated when the module is started again.<br><br>You can use the value `auto`, in this case the global value from the main program settings will be used.<br><br>The following designations are acceptable: `B` — bytes, `K` — kilobytes, `M` — megabytes, `G` — gigabytes, `T` — terabytes. To force the logs to be cleared at each start, set the value to `1` (`B` bytes are applied to numbers without symbols). |
+| `log_write_title` | Add a header to the module log at each startup (`on`/`off`). It is useful for visual differentiation of work sessions if automatic clearing of the module log is not used.<br><br>You can use the value `auto`, in this case the global value from the main program settings will be used. |
+| `max_probation_fails` | The maximum number of consecutive (consecutive) failures of the trial period, after which the module will enter the "Error" state (see probation).<br><br>You can use the value `auto`, in this case the global value from the main program settings will be used. |
+| `max_shutdown_time` | Maximum module shutdown time (`0` — disables the limit). If the workflow of the module did not have time to complete its work within the specified time, then upon completion of the wait, it will be forcibly stopped (terminated). It is unacceptable to set the value to less than 30 seconds. (a lower value other than zero will not be used by the program).<br><br>You should not set this limit if you do not know exactly what you are doing, because premature forced shutdown of the module workflow can lead to various problems (database corruption, incomplete logging, etc.).<br><br>You can use the value `auto`, in this case the global value from the main program settings will be used.<br><br>It is permissible to use the following notation: `s` — seconds, `m` — minutes, `h` — hours, `d` — days (`s` — seconds are applied to numbers without notation). |
+| `probation` | The time of checking the module's operability (trial period). The countdown starts from the moment the module workflow is successfully started.<br><br>If, during the trial period, the module workflow unexpectedly terminated its work, it will not be automatically restarted and the module will enter the "Error" state, waiting for additional actions from the user (for example, correcting configuration files). The "Error" status will also be set if the process being started could not start at the system level.<br><br>The value `0` completely disables the trial period, in case of an unexpected shutdown, the process will always restart automatically, in case of a cyclic failure — indefinitely. It is not recommended to set the value to `0` or to set the verification period too short (less than 30 seconds).<br><br>You can use the value `auto`, in this case the global value from the main program settings will be used.<br><br>It is permissible to use the following notation: `s` — seconds, `m` — minutes, `h` — hours, `d` — days (`s` — seconds are applied to numbers without notation). |
+| `silent_mode` | Quiet operation mode (`on`/`off`). Pop-up error messages generated by the Windows Error Reporting service or the module itself are not displayed in this mode. Disable this mode only when you need to deal with problems in the module, the rest of the time it should be constantly on.<br><br>You can use the value `auto`, in this case the global value from the main program settings will be used. |
+| `terminal_codepage` | Encoding of the console when working with the module environment. You can use special values `system` (system encoding) or `auto` (global value from the main program settings).<br><br>If you set an empty value or do not set it at all, then the encoding in the console will not change when the module environment or its SHELL shell is activated (the current active encoding is used). |
+| `time_zone` | Time zone (time zone). As the value of this parameter, you must specify the time zone in the Etc/GMT format (for example: `Etc/GMT-3`). You can use special values `system` (system time zone) or `auto' (global value from the main program settings).<br><br>Attention! The Etc/GMT format differs from UTC in reverse order, for example: `Etc/GMT-3`=`UTC/GMT+3`=`UTC+03:00`=`Europe/Moscow`. |
 
-Доступны следующие шаблонные переменные:
+The following template variables are available:
 
-| Переменная | Описание |
+| Variable | Description |
 | :---: | :--- |
-| `{module_name}` | Имя модуля |
-| `{root_dir}` | Корневой каталог программы (полный путь) |
-| `{root_drive}` | Диск корневого каталога |
-| `{root_path}` | Путь к корневому каталогу программы |
+| `{module_name}` | Module name |
+| `{root_dir}` | The root directory of the program (full path) |
+| `{root_drive}` | Root directory disk |
+| `{root_path}` | The path to the root directory of the program |
 
-Для параметров `cmd` и `shell` секции `[main]` доступны также следующие шаблонные переменные (если одноимённые параметры заданы в этой же секции):
+The following template variables are also available for the `cmd` and `shell` parameters of the `[main]` section (if the parameters of the same name are set in the same section):
 
-| Переменная | Описание |
+| Variable | Description |
 | :---: | :--- |
-| `{ip}` | IP-адрес(а) модуля |
-| `{port}` | Порт модуля |
-| `{log_level}` | Уровень журналирования |
-| `{query_log_level}` | Уровень журналирования запросов |
-| `{terminal_codepage}` | Кодировка консоли |
-| `{time_zone}` | Часовой пояс в формате Etc/GMT |
+| `{ip}` | IP address(s) of the module |
+| `{port}` | Module port |
+| `{log_level}` | Logging level |
+| `{query_log_level}` | Request logging level |
+| `{terminal_codepage}` | Console encoding |
+| `{time_zone}` | Time zone in Etc/GMT format |
 
-Помимо шаблонных переменных вы можете использовать любые переменные среды Windows, например: `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` и т.д.
+In addition to template variables, you can use any Windows environment variables, for example: `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
-### Секция `[environment]` ###
-Секция служит для задания/переопределения переменных среды модуля (поддерживаемые переменные зависят от модуля). Для удаления переменной из среды задайте пустое значение.
+### Section `[environment]` ###
+The section is used to set/redefine module environment variables (supported variables depend on the module). To remove a variable from the environment, set an empty value.
 
-Доступны следующие шаблонные переменные:
+The following template variables are available:
 
-| Переменная | Описание |
+| Variable | Description |
 | :---: | :--- |
-| `{module_name}` | Имя модуля |
-| `{root_dir}` | Корневой каталог программы (полный путь) |
-| `{root_drive}` | Диск корневого каталога |
-| `{root_path}` | Путь к корневому каталогу программы |
+| `{module_name}` | Module name |
+| `{root_dir}` | The root directory of the program (full path) |
+| `{root_drive}` | Root directory disk |
+| `{root_path}` | The path to the root directory of the program |
 
-Доступны также следующие шаблонные переменные, если одноимённые параметры заданы в секции `[main]`:
+The following template variables are also available if the parameters of the same name are set in the `[main]` section:
 
-| Переменная | Описание |
+| Variable | Description |
 | :---: | :--- |
-| `{ip}` | IP-адрес(а) модуля |
-| `{port}` | Порт модуля |
-| `{log_level}` | Уровень журналирования |
-| `{query_log_level}` | Уровень журналирования запросов |
-| `{terminal_codepage}` | Кодировка консоли |
-| `{time_zone}` | Часовой пояс в формате Etc/GMT |
+| `{ip}` | IP address(s) of the module |
+| `{port}` | Module port |
+| `{log_level}` | Logging level |
+| `{query_log_level}` | Request logging level |
+| `{terminal_codepage}` | Console encoding |
+| `{time_zone}` | Time zone in Etc/GMT format |
 
-Помимо шаблонных переменных вы можете использовать любые переменные среды Windows, например: `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` и т.д.
+In addition to template variables, you can use any Windows environment variables, for example: `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
-### Секция `[имя_файла]` ###
-Секции этого типа описывают работу с шаблонами файлов конфигурации и с шаблонами других служебных файлов модуля (кол-во секций не ограничено). Шаблоны находятся в каталоге `.\config\<имя_модуля>\<имя_профиля>\templates`. В процессе инициализации модуля шаблоны, описанные в таких секциях, преобразуются во временные рабочие файлы, которые необходимы для работы модуля.
+### Section `[file_name]` ###
+Sections of this type describe working with templates of configuration files and with templates of other service files of the module (the number of sections is not limited). The templates are located in the directory `.\config\<module_name>\<profile_name>\templates`. During the initialization of the module, the templates described in such sections are converted into temporary working files that are necessary for the module to work.
 
-| Параметр | Обязательный | Описание |
+| Parameter | Required | Description |
 | :---: | :---: | :--- |
-| `comment` | да | Символ комментария для использования в файле конфигурации. |
-| `destination` | да | Файл назначения. Это временный файл, он пересоздаётся при каждой инициализации модуля и не подлежит редактированию. |
-| `enabled` | нет | Включение/выключение использования этого файла конфигурации. Задайте значение `off` в том случае, если этот файл временно не требуется для работы модуля (по молчанию `on`). |
-| `encoding` | нет | Кодировка файла конфигурации (по умолчанию `UTF8`).<br>Допустимые значения `UTF8`, `ANSI`, `ASCII`. |
-| `path_separator` | да | Символ разделителя, используемый в именах путей к нужным ресурсам. |
+| `comment` | yes | A comment character to use in the configuration file. |
+| `destination` | yes | Destination file. This is a temporary file, it is recreated every time the module is initialized and cannot be edited. |
+| `enabled` | no | Enabling/disabling the use of this configuration file. Set the value to `off` if this file is temporarily not required for the module to work (by silence `on`). |
+| `encoding` | no | Encoding of the configuration file (by default `UTF8`).<br>Valid values are `UTF8`, `ANSI`, `ASCII`. |
+| `path_separator` | yes | The separator character used in the names of paths to the necessary resources. |
 
-Доступны следующие шаблонные переменные:
+The following template variables are available:
 
-| Переменная | Описание |
+| Variable | Description |
 | :---: | :--- |
-| `{module_name}` | Имя модуля |
-| `{root_dir}` | Корневой каталог программы (полный путь) |
-| `{root_drive}` | Диск корневого каталога |
-| `{root_path}` | Путь к корневому каталогу программы |
+| `{ module_name}` | Module name |
+| `{root_dir}` | The root directory of the program (full path) |
+| `{root_drive}` | Root directory disk |
+| `{root_path}` | The path to the root directory of the program |
 
 In addition to template variables, you can use any Windows environment variables, for example: `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
