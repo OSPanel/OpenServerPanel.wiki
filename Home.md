@@ -170,6 +170,73 @@ For the commands `add`, `project`, `reset` and `set`, you can use the third argu
 
 For the `init`, `off`, `on`, `restart`, `status` and `log` commands, the `all` argument can be used instead of the module name. Use it only if you are sure exactly what you are doing.
 
+Program Setup
+------------
+Program and module settings (global options) are set in the file `.\config\program.ini`.
+
+:information_source: **Attention!** To apply the changes, you need to restart the program.
+
+### Section `[main]` ###
+The section contains the main settings of the program.
+| Parameter | Description |
+| :---: | :--- |
+| `domain` | The local domain of the API and web interface. If the use of the HOSTS file is enabled, then the web interface will be available in the browser on the specified domain.<br>If a VPN/proxy is used in the browser, then an exception for this domain must be set in the VPN/proxy settings.<br><br>Default value: `ospanel' |
+| `ip` | IP address of the API and web interface. If a VPN/proxy is used in the browser, then an exception must be set for this IP in the VPN/proxy settings.<br><br>Default value: `127.127.127.127` |
+| `port` | API and Web interface port. The program will not be able to run if such a port is already in use.<br><br>Default value: `80` |
+| `clear_dns_cache` | Clear the DNS system cache when changing the HOSTS file (`on`/`off'). Disable this option only if you have manually made changes to the HOST file, cleared the DNS cache and no longer plan to make changes to the program and modules settings. You can also disable this option if you use a single domain — localhost.<br><br>Default value: `on' |
+| `hosts_file` | Use the HOSTS file (`on`/`off'). If disabled, the following features will become unavailable: using module names as domains (connection will be possible only by IP), using local domains (localhost only), including using a local domain to access the control panel (see 'web_panel_domain`).<br><br>Default value: `on' |
+| `hosts_file_encoding` | Encoding of the [HOSTS] file(https://ru.wikipedia.org/wiki/Hosts ). Acceptable encoding values: `UTF8`, `ANSI`, `ASCII`.<br><br>Default value: `UTF8` |
+| `lang` | The language of the program. As a value, use the name of any language file from the directory `.\system\lang`.<br><br>You can use the value `auto' (default), in this case the system language will be used (if there is such a language file). |
+| `projects_in_submenu` | Show the project menu in a separate submenu.<br><br>Default value: `off' |
+| `start_browser_command` | The command to call the browser. The path to the browser executable + template variable `{url}`, for example: `"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" {url}`. In the course of its work, the program will open various URLs, including calling the web interface from the tray menu using this command.<br><br>If this option is empty (by default), the program will open all links in the system browser. |
+| `start_terminal_command` | Command to call the command line interface from the program menu. When forming a command, use the template variable `{command}`.<br><br>Default value: `"%COMSPEC%" /k "{command}"` |
+| `terminal_ansi_fix` | Activating support for ANSI codes for color management in the console. If your terminal natively supports ANSI codes or artifacts are observed in its operation, then disable this option.<br><br>Default value: `on' |
+| `tray_icon` | Show the program icon. Disable this option if you are running the program in the [Windows Server Core environment](https://en.wikipedia.org/wiki/Server_Core) or plan to use the autorun type of the program that does not require a Windows user login (Windows Task Scheduler -> Startup when the computer boots).<br><br>Default value: `on' |
+| `tray_menu_dark_theme` | Use a dark theme for the program menu.<br><br>Default value: `off' |
+
+### Section `[modules]` ###
+
+The section contains global module settings. They are used if the value auto (default) is specified in the module settings. These values can be redefined in the settings file for any module with the ability to turn on/off, and the values of the options `allowed_env_vars`, `terminal_codepage` and `time_zone` can be redefined in the settings of any modules. See the file `.\config\<module_name>\<profile_name>\settings.ini`.
+
+| Parameter | Description |
+| :---: | :--- |
+| `allowed_env_vars` | List of Windows environment variables (separated by a space) transmitted to the module environment. The white list of variables is necessary to filter the working environment of modules from the environment of similar software installed in the system.<br><br>Make changes to this list only if you know exactly what you are doing, because this may disrupt the normal operation of the modules. |
+| `log_max_filesize` | Maximum log size (`0` — disables the limit). If the size of any log exceeds the specified one, its log file will be recreated when the module is started again.<br><br>The following designations are acceptable: `B` — bytes, `K` — kilobytes, `M` — megabytes, `G` — gigabytes, `T` — terabytes. To force the logs to be cleared at each start, set the value to `1` (`B` bytes are applied to numbers without symbols). |
+| `log_write_title` | Add a header to the module log at each startup (`on`/`off`). It is useful for visual differentiation of work sessions if automatic clearing of the module log is not used. |
+| `max_probation_fails` | The maximum number of consecutive (consecutive) failures of the trial period, after which the module will enter the "Error" state (see probation). |
+| `max_shutdown_time` | Maximum module shutdown time (`0` — disables the limit). If the workflow of the module did not have time to complete its work within the specified time, then upon completion of the wait, it will be forcibly stopped (terminated). It is unacceptable to set the value to less than 30 seconds. (a lower value other than zero will not be used by the program).<br><br>You should not set this limit if you do not know exactly what you are doing, because premature forced shutdown of the module workflow can lead to various problems (database corruption, incomplete logging, etc.).<br><br>It is permissible to use the following notation: `s` — seconds, `m` — minutes, `h` — hours, `d` — days (`s` — seconds are applied to numbers without notation). |
+| `probation` | The time of checking the module's operability (trial period). The countdown starts from the moment the module workflow is successfully started.<br><br>If, during the trial period, the module workflow unexpectedly terminated its work, it will not be automatically restarted and the module will enter the "Error" state, waiting for additional actions from the user (for example, correcting configuration files). The "Error" status will also be set if the process being started could not start at the system level.<br><br>The value `0` completely disables the trial period, in case of an unexpected shutdown, the process will always restart automatically, in case of a cyclic failure — indefinitely. It is not recommended to set the value to `0` or to set the verification period too short (less than 30 seconds).<br><br>It is permissible to use the following notation: `s` — seconds, `m` — minutes, `h` — hours, `d` — days (`s` — seconds are applied to numbers without notation). |
+| `silent_mode` | Quiet operation mode (`on`/`off'). Pop-up error messages generated by the Windows Error Reporting service or the module itself are not displayed in this mode. Disable this mode only when you need to deal with problems in the module, the rest of the time it should be constantly on. |
+| `terminal_codepage` | Encoding of the console when working with the module environment. You can use the value `system`, in this case the system encoding will be used.<br><br>If you set an empty value or do not set it at all, then the encoding in the console will not change when the module environment or its SHELL shell is activated (the current active encoding is used). |
+| `time_zone` | Time zone (time zone). As the value of this parameter, you must specify the time zone in the Etc/GMT format (for example: `Etc/GMT-3`). You can use the value `system`, in this case the system time zone will be used.<br><br>Attention! The Etc/GMT format differs from UTC in reverse order, for example: `Etc/GMT-3`=`UTC/GMT+3`=`UTC+03:00`=`Europe/Moscow`. |
+
+### Section `[environment]` ###
+The section is used to manage the variables of the general environment. The variables set here apply to all modules, to the processes being started, and to the program itself, but do not affect the Windows environment variables.<br><br>For any module, these variables can be redefined/supplemented/deleted in its settings file `.\config\<module_name>\<profile_name>\settings.ini`.<br><br>To remove a variable from the environment, set an empty value or use a special filter (see `allowed_env_vars').
+
+The following template variables are available:
+
+| Variable | Description |
+| :---: | :--- |
+| `{root_dir}` | The root directory of the program (full path) |
+| `{root_drive}` | Root directory disk |
+| `{root_path}` | The path to the root directory of the program |
+| `{terminal_codepage}` | Console encoding (see `terminal_codepage`) |
+| `{time_zone}` | Time zone in Etc/GMT format (see `time_zone`) |
+
+In addition to template variables, you can use any Windows environment variables, for example: `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
+
+Section values set "by default":
+```
+[environment]
+
+PATH                  = {root_dir}\bin;%SYSTEMROOT%\system32;%SYSTEMROOT%;%SYSTEMROOT%\System32\Wbem
+HOMEDRIVE             = {root_drive}
+HOMEPATH              = {root_path}\user
+OSP_HOME              = {root_dir}\user
+TEMP                  = {root_dir}\temp
+TMP                   = {root_dir}\temp
+```
+
 Working with modules
 ------------
 
