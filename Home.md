@@ -35,7 +35,7 @@ System requirements
 ------------
 | Type | Description |
 | ---: | :--- |
-| **Operating system** | Windows 7 SP1 x64 / Windows Server 2008 R2 SP1 или новее<br>Версий для Linux и MacOS нет<br>32-битные системы не поддерживаются |
+| **Operating system** | Windows 7 SP1 x64 / Windows Server 2008 R2 SP1 or later<br>There are no versions for Linux and macOS<br>32-bit systems are not supported |
 | **Free hardware resources** | from 3 GB of RAM and from 10 GB of disk space |
 | **Mandatory software** | MSVC++ 2005-2022 Redistributable Packages (it is included) |
 | **File system** | NTFS (network drives are not supported) |
