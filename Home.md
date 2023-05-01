@@ -237,6 +237,42 @@ TEMP                  = {root_dir}\temp
 TMP                   = {root_dir}\temp
 ```
 
+Setting up domains
+------------
+Domains and their settings are set in the file `.\config\domains.ini`. To create a domain, add a new section with the domain name and its settings to this file. To apply the changes, you need to restart the program or PHP module that you specified in the domain settings, and, if necessary, clear the DNS cache in the browser.
+
+### Section `[domain_name]` ###
+
+The section contains the main project settings, all parameters of this section are optional. Internationalized domain names must be specified exclusively in Punycode format. It is forbidden to specify an IP address as a domain name, and if you need direct access to the domain by IP, then the IP address can be specified as an alias (see `aliases`).
+
+| Parameter | Description |
+| :---: | :--- |
+| `aliases` | Domain aliases (separated by a space). If an alias does not contain a dot `.`, then it is considered a subdomain and will be supplemented with a domain name, for example: `www->www.test.local`. You can also specify other domains as an alias, for example, when you need to use the old domain after moving the site to a new one.<br><br>Default value: `www` |
+| `auto_configure` | Enabling/disabling automatic domain configuration. If disabled, the configuration of this domain for the Apache server will not be created automatically, you need to add [virtual host] yourself (https://ru.wikibooks.org/wiki/VirtualHost ) in the Apache configuration template. The necessary entries in the HOSTS file are always made, regardless of the value of this option.<br><br>Default value: `on` |
+| `enabled` | Enabling/disabling domain usage<br><br>Default value: `on` |
+| `engine` | PHP module. The specified engine will be used to process all PHP files of this domain. If the PHP module is not specified or does not exist (not installed), then such a domain is ignored.<br><br>Default value: (empty) |
+| `ip` | IP address of the domain. You can specify multiple IP (separated by a space) and IP in IPv6 format. If you specify multiple IP addresses, then when updating the [HOSTS] file (https://ru.wikipedia.org/wiki/Hosts ) the domain will be assigned the first specified IP.<br><br>You can use the value `auto`, in this case the IP address from the main settings of the PHP module that is assigned to this domain will be used.<br><br>Default value: `auto` |
+| `log_format` | Logging format<br><br>Default value: `combined` |
+| `cgi_directory` | Directory for CGI and Perl scripts. Template variables can be used.<br><br>Default value: `{root_dir}\home\{host}\cgi-bin` |
+| `root_directory` | The root directory of the domain. Template variables can be used.<br><br>Default value: `{root_dir}\home\{host}\public_html` |
+| `ssl` | Enabling/disabling the use of SSL. If SSL is disabled, then working with the domain over HTTPS will be impossible.<br><br>Default value: `auto` |
+| `ssl_auto_cert` | Automatic generation and use of SSL certificate files. The value of the option is always `off` if it is not enabled in the settings of the module that is assigned to the domain as an engine (see `engine`). The domain itself, all its aliases and IP addresses are registered in the certificate. If you missed importing the ROOT certificate during the installation of the Open Server Panel, or if the ROOT certificate was lost (deleted), then run the `osp initssl` command in the Open Server Panel console.<br><br>If your browser does not use the Windows Certificate Store (for example, Firefox browser), then you need to import it into the browser yourself (for Firefox: Settings->Certificates->View certificates...-> "Certificate Authorities" tab->Import...) the root certificate of the program: `data\ssl\root\cert.crt`. Do not forget to do a similar import after each re-creation of the root certificate with the command `osp initssl`.<br><br>Default value: `on` |
+| `ssl_cert_file` | Certificate file. Template variables can be used.<br><br>Default value if the `ssl_auto_cert` option is enabled: `{root_dir}\data\ssl\domains\{host}\cert.crt`<br><br>Default value if the `ssl_auto_cert` option is disabled: `{root_dir}\user\ssl\default\cert.crt` |
+| `ssl_key_file` | Key file. Template variables can be used.<br><br>Default value if the `ssl_auto_cert` option is enabled: `{root_dir}\data\ssl\domains\{host}\cert.key`<br><br>Default value if the `ssl_auto_cert` option is disabled: `{root_dir}\user\ssl\default\cert.key` |
+| `project_add_commands` | An additional set of commands executed when activating the project environment. Usually this option is not set (empty) or is equal to `cd ..` (to clarify the working directory of the project). The encoding is "default" during command execution = 65001 (UTF-8), it can be changed with the command `chcp <ENCODING>`.<br><br>**Important!** To call subroutines, be sure to use `call`!<br><br>Example of **incorrect** command: `cd .. & {root_dir}\home\{host}\test.bat`<br>Example of a **correct** command: `cd .. & call {root_dir}\home\{host}\test.bat`<br><br>Default value: (empty) |
+| `project_add_modules` | Enumeration of additional modules that are used by the project (separated by a space). These modules are attached to the project environment when it is activated by the command `osp project <DOMAIN>`.<br><br>Default value: (empty) |
+| `project_use_sys_env` | Enabling/disabling the use of the Windows environment for the project. Activate this option with caution, because combining the project environment with the Windows environment can lead to conflicts with similar modules in the system!<br><br>Default value: `off` |
+| `terminal_codepage` | The encoding of the console when working with the project environment (for example, 65001 or 1251). If the parameter is not specified, the encoding specified for the PHP module environment will be used, or, if additional modules are specified for the project, the last activated module from the `project_modules` list. If the encoding is specified, it is activated AFTER executing all service commands, including `project_command`.<br><br>Default value: (empty) |
+
+The following template variables are available:
+
+| Variable | Description |
+| :---: | :--- |
+| `{host}` | Domain name |
+| `{root_dir}` | The root directory of the program (full path) |
+| `{root_drive}` | Root directory disk |
+| `{root_path}` | The path to the root directory of the program |
+
 Working with modules
 ------------
 
