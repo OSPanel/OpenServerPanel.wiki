@@ -50,17 +50,18 @@ Do not use the Open Server Panel on USB flash drives (fast wear and extremely sl
 
 :information_source: **Attention!** Do not run the program with administrator rights, this is potentially unsafe and is not a prerequisite for the operation of the Open Server Panel. Administrator rights will be requested only when the System Preparation Tool is started.
 
-**Step #1**
-
+Step #1
+------
 Download the distribution and install it in the selected directory (preferably in the root of the disk). Allowed characters in the path to the root directory with the program: `A-Za-z0-9-+_.\:`. At the end of the installation, run the System Preparation Tool and prepare the system to work with the Open Server Panel.
 
-**Step #2**
-
+Step #2
+------
 Before starting work, be sure to add the program directory to the exceptions of your firewall/antivirus and remove protection from the HOSTS file (if your firewall/antivirus has such a protective function and it does not take into account directories and programs added to exceptions).
 
 If the firewall/antivirus is not configured correctly, then due to the continuous scanning of files accessed by working modules, the Open Server Panel will work noticeably slower. On outdated and weak computers with HDD disks instead of SSD, a drop in performance as a result of excessive activity of the antivirus program can completely paralyze the normal operation of the software package.
 
-**Step #3**
+Step #3
+------
 
 Run the program and make sure that in the [notification area](https://en.wikipedia.org/wiki/Taskbar#Taskbar_elements) Windows has a program icon. If the program does not start, then examine the contents of the file `.\logs\Open Server Panel.log`. Most often, program startup errors are associated with the inability to start the embedded web server:
 
@@ -68,13 +69,15 @@ Run the program and make sure that in the [notification area](https://en.wikiped
 
 `Permission denied (#10013 in listen: Bind)` — permission denied. The program was forbidden to take the required ip:port pair. Configure the system firewall to allow the program to access the network.
 
-**Step #4**
+Step #4
+------
 
 If during the installation (unpacking) of the program you missed the launch of the System Preparation Tool, then after launching the program, click on its icon in the notification area and launch the System Preparation Tool by selecting the menu item `System Preparation Tool`, this can also be done by launching the CLI interface and executing the `sysprep` command there. Prepare the system and be sure to restart the computer. After restarting the computer, the program is ready for use, you can activate the necessary modules.
 
 :information_source: **Attention!** Without system preparation using the System Preparation Tool, the correct operation of the Open Server Panel on your computer will be impossible! 
 
-**Step #5**
+Step #5
+------
 
 Launch the Open Server Panel and open the command line interface. If, after launching the CLI interface, the console displays the message `The system cannot write to the specified device`, then set a font compatible with UTF-8 encoding in the console settings (for example: Consolas) and restart the CLI interface.
 
