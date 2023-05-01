@@ -12,6 +12,25 @@ The software package can be managed through two control panels: the web interfac
 
 The web interface is under development, so at the moment the program management is available only in console mode, and changing the settings is possible only by manually editing the configuration files.
 
+Testing
+------------
+
+Open Server Panel 6 is, in fact, a new software product, the source code of which was written by us from scratch without regard to old developments.
+
+The main differences of the new version of Open Server Panel:
+
+- Full user access to the entire configuration of modules
+- Program management in console mode and via the web interface
+- Full control over processes (including monitoring and recovery after a failure)
+- The possibility of parallel operation of any modules (you can turn on at least all at the same time)
+- Ability to create module configuration profiles (including configuration files)
+- Personalization of settings for each domain (from IP to PHP version)
+- Pre-configured environment for each module (up to the entry into the shell/cli with one command)
+- 100% stable operation without bugs/freezes and encoding problems
+- Public access to all settings/templates/languages/documentation on GitHub
+
+For testing purposes, we suggest that you check the operation of all available Open Server Panel functions on several computers with different versions of Windows and a set of installed software, if possible. Please let us know about any inconveniences or oddities in the operation of the program, as well as about your ideas for improving / changing the functionality and interface.
+
 Working with modules
 ------------
 
