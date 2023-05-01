@@ -170,7 +170,7 @@ For the commands `add`, `project`, `reset` and `set`, you can use the third argu
 
 For the `init`, `off`, `on`, `restart`, `status` and `log` commands, the `all` argument can be used instead of the module name. Use it only if you are sure exactly what you are doing.
 
-Program Setup
+Program setup
 ------------
 Program and module settings (global options) are set in the file `.\config\program.ini`.
 
