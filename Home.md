@@ -1,6 +1,6 @@
 Attention!
 ------------
-**This documentation is translated into English using automatic machine technologies. The text may contain typos, inaccuracies and semantic errors.**
+**This documentation has been translated into English using machine technologies. The text may contain typos, inaccuracies and semantic errors.**
 
 About the program
 ------------
