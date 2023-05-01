@@ -89,7 +89,7 @@ All modules are configured to use only local IP addresses (except Bind and Unbou
 
 :information_source: **Attention:** It is not possible to run PostgreSQL modules with account Control (UAC) disabled or with Administrator rights!
 
-:warning: **Important!** Do not run Open Server Panel on public IP without additional protection and prior careful configuration, this is extremely dangerous and can lead to unauthorized access to your computer, up to full control over the system and loss of all files.
+:warning: **Warning!** Do not run Open Server Panel on public IP without additional protection and prior careful configuration, this is extremely dangerous and can lead to unauthorized access to your computer, up to full control over the system and loss of all files.
 
 Be sure to set strong passwords for all users (if the module has such an opportunity) and configure remote access rights before you launch any module on a public IP (if you plan to).
 
@@ -342,7 +342,7 @@ If an extension is not available for a certain version of PHP, it means that the
 
 ### Features of connecting PHP extensions ###
 
-:warning: **Important!** Do not change the order of connection of extensions in the PHP configuration template. Extensions are connected in the order of dependence on each other and may not work if the order of their activation is changed.
+:warning: **Warning!** Do not change the order of connection of extensions in the PHP configuration template. Extensions are connected in the order of dependence on each other and may not work if the order of their activation is changed.
 
 | Extension | Dependence | Incompatibility |
 | :---: | :---: | :---: |
