@@ -48,7 +48,7 @@ It is recommended to use a system based on Windows 10 or a newer version of Wind
 
 Do not use the Open Server Panel on USB flash drives (fast wear and extremely slow operation) and on external storage media with an old USB 2.0 interface (extremely slow operation).
 
-:information_source: **Attention:** Do not run the program with administrator rights, this is potentially unsafe and is not a prerequisite for the operation of the Open Server Panel. Administrator rights will be requested only when the System Preparation Tool is started.
+:information_source: **Attention!** Do not run the program with administrator rights, this is potentially unsafe and is not a prerequisite for the operation of the Open Server Panel. Administrator rights will be requested only when the System Preparation Tool is started.
 
 **Step #1**
 
@@ -72,7 +72,7 @@ Run the program and make sure that in the [notification area](https://en.wikiped
 
 If during the installation (unpacking) of the program you missed the launch of the System Preparation Tool, then after launching the program, click on its icon in the notification area and launch the System Preparation Tool by selecting the menu item `System Preparation Tool`, this can also be done by launching the CLI interface and executing the `sysprep` command there. Prepare the system and be sure to restart the computer. After restarting the computer, the program is ready for use, you can activate the necessary modules.
 
-:information_source: **Important!** Without system preparation using the System Preparation Tool, the correct operation of the Open Server Panel on your computer will be impossible! 
+:information_source: **Attention!** Without system preparation using the System Preparation Tool, the correct operation of the Open Server Panel on your computer will be impossible! 
 
 **Step #5**
 
@@ -87,7 +87,7 @@ By default, no modules are enabled. Before you start working with the Open Serve
 
 All modules are configured to use only local IP addresses (except Bind and Unbound), standard ports for them and standard logins, passwords or any restrictions are not used by default. You can always change these settings yourself at your discretion.
 
-:information_source: **Attention:** It is not possible to run PostgreSQL modules with account Control (UAC) disabled or with Administrator rights!
+:information_source: **Attention!** It is not possible to run PostgreSQL modules with account Control (UAC) disabled or with Administrator rights!
 
 :warning: **Warning!** Do not run Open Server Panel on public IP without additional protection and prior careful configuration, this is extremely dangerous and can lead to unauthorized access to your computer, up to full control over the system and loss of all files.
 
