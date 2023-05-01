@@ -1,3 +1,109 @@
+### Connecting ###
+
+To connect to modules from PHP scripts and any third-party software, use the standard port of the module and the name of the module itself as the address (host, server), examples:
+
+**Connecting to MySQL-5.7**
+
+Host: MySQL-5.7 (you can also use the hostname in any case and with the ending and .local, for example: mysql-5.7.local)
+<br>Port: 3306
+<br>Username: root
+<br>Password: (empty)
+
+**Connecting to PostgreSQL-12**
+
+Host: PostgreSQL-12
+<br>Port: 5432
+<br>Username: postgres
+<br>Password: (empty)
+
+**Connecting to MongoDB-4.4**
+
+Host: MongoDB-4.4
+<br>Port: 27017
+<br>Username: (empty)
+<br>Password: (empty)
+
+**Connecting to Redis-5.0**
+
+Host: Redis-5.0
+<br>Port: 6379
+
+etc...
+
+For those scripts and software that check the correctness of the domain name, you can use the domain zone as the connection address.local, for example: `MySQL-5.7.local`.
+
+### Working in the console ###
+
+For all modules in the Open Server Panel, the environment variables have been pre-configured, and the shell/cli shell, if any, can be quickly launched. To launch the shell/cli shell of a module (if available), it is not necessary to activate or attach its environment, it is enough to use the command `osp shell ...`.
+
+To switch between web projects in the console, create a new environment each time using separate `osp set ...` and `osp add ...` commands is not necessary, it is enough to use the command `osp project ...`, which immediately activates the project environment (the domain engine module + modules specified in the variable `project_add_modules`) and performs a transition to its root directory.
+
+PHP modules are combined, they combine Apache and PHP, and also use the Perl module environment, so when activating the environment of any PHP module, Apache and Perl utilities will also be available to you.
+
+Modules of different types can be combined into one common environment (the `osp add ...` command) when working in the console. When combining module environments and matching variable names in such a combined environment, the value of the variable of the module that is connected last becomes final (except for the PATH variable, whose values are combined).
+
+Example of enabling multiple modules:
+
+```
+osp on PHP-7.4
+osp on MySQL-5.7
+osp on Redis-7.0
+```
+
+Example of a combination of environments of these modules without isolation from Windows (not recommended method):
+
+```
+osp reset
+osp add PHP-7.4
+osp add MySQL-5.7
+osp add Redis-7.0
+```
+
+Example of a combination of environments of these modules with complete isolation from Windows (recommended method):
+
+```
+osp set PHP-7.4
+osp add MySQL-5.7
+osp add Redis-7.0
+```
+
+You will get something like this output to the console:
+
+```
+PHP-7.4: The module workflow has been successfully launched
+MySQL-5.7: The module workflow has been successfully launched
+Redis-7.0: The module workflow has been successfully launched
+Current environment: PHP-7.4
+Current environment: PHP-7.4 + MySQL-5.7
+Current environment: PHP-7.4 + MySQL-5.7 + Redis-7.0
+```
+
+The current environment will allow you to simultaneously work with PHP-7.4, Apache-2.4 and Perl (since PHP is a combined module), as well as with MySQL—5.7 and Redis-7.0, for example:
+
+```
+php -v
+httpd -V
+perl -v
+mysql -V
+redis-cli -v
+```
+
+### Working with Composer ###
+
+Composer is installed and available "out of the box", no configuration is required. To work with Composer in the console, it is enough to activate the environment of any PHP module. It is worth considering that each PHP module has its own version of Composer and a separate home directory for Composer.
+
+Example of installing Zephyr in PHP 7.4 using Composer:
+
+In the php.ini PHP 7.4 template `.\config\PHP-7.4\default\templates\php.ini`, we uncomment the zephir_parser extension and save the changes. Then all actions are performed in the console (Menu->Command Line Interface).
+
+```
+osp restart php-7.4
+osp set php-7.4
+cd %COMPOSER_HOME%
+composer require phalcon/zephir
+zephir help
+```
+
 Third-party extensions
 ------------
 We have added 104 PHP extensions and 14 Apache extensions from third-party developers to the distribution. All these extensions are disabled by default, to activate the extension, it is enough to comment it out in the Apache/PHP configuration template and restart the Apache/PHP module.
