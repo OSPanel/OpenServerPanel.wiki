@@ -164,11 +164,11 @@ osp log main 20             Output to the console of the last 20 lines from the 
 osp reset & osp add git     Combining the system environment with the Git environment
 ```
 
-### Служебные аргументы ###
+### Service arguments ###
 
-Для команд `add`, `project`, `reset` и `set` можно использовать третий аргумент `silent`, который подавляет вывод информационных сообщений.  
+For the commands `add`, `project`, `reset` and `set`, you can use the third argument `silent`, which suppresses the output of informational messages.
 
-Для команд `init`, `off`, `on`, `restart`, `status` и `log` вместо имени модуля можно использовать аргумент `all`. Используйте его только если вы точно уверены в том, что вы делаете.
+For the `init`, `off`, `on`, `restart`, `status` and `log` commands, the `all` argument can be used instead of the module name. Use it only if you are sure exactly what you are doing.
 
 Working with modules
 ------------
