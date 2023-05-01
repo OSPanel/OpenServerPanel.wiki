@@ -15,6 +15,16 @@ The web interface is under development, so at the moment the program management 
 Working with modules
 ------------
 
+By default, no modules are enabled. Before you start working with the Open Server Panel, make sure that you have enabled the modules you need.
+
+All modules are configured to use only local IP addresses (except Bind and Unbound), standard ports for them and standard logins, passwords or any restrictions are not used by default. You can always change these settings yourself at your discretion.
+
+:information_source: **Attention:** It is not possible to run PostgreSQL modules with account Control (UAC) disabled or with Administrator rights!
+
+:warning: **Important!** Do not run Open Server Panel on public IP without additional protection and prior careful configuration, this is extremely dangerous and can lead to unauthorized access to your computer, up to full control over the system and loss of all files.
+
+Be sure to set strong passwords for all users (if the module has such an opportunity) and configure remote access rights before you launch any module on a public IP (if you plan to).
+
 ### Types of modules ###
 
 The Open Server Panel includes active (startup) and passive (non-startup) modules. Passive modules (Git, Perl, etc.) are used as add-ons for active modules or for the working environment in the console.
@@ -29,12 +39,12 @@ When the program starts, all available modules are initialized, during which the
 %%{init: {'theme':'forest'}}%%
 graph TD;
 
-      A(Запуск<br>Open Server Panel)-->B(Initializing the module);
+      A(Launching<br>the Open Server Panel)-->B(Initializing the module);
       B-->|"&nbsp;Failure&nbsp;"| C(Status<br>'Error');
       B-->|"&nbsp;Success&nbsp;"| D(Determining the module type);
       D-->|"&nbsp;Passive module&nbsp;"| E(Status<br>'Initialized');
       D-->|"&nbsp;Active module&nbsp;"| F(Status<br>'Disabled');
-      F-->|"&nbsp;If enabled&nbsp;"| G(Launch);
+      F-->|"&nbsp;If enabled&nbsp;"| G(Launching);
       G-->|"&nbsp;Failure&nbsp;"| C;
       G-->|"&nbsp;Success&nbsp;"| H(Status<br>'Enabled');
       H-->|"&nbsp;If the process died&nbsp;<br>&nbsp;during the probation period&nbsp;"| C;
