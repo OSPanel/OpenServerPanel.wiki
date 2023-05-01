@@ -211,7 +211,7 @@ The section contains global module settings. They are used if the value auto (de
 | `time_zone` | Time zone (time zone). As the value of this parameter, you must specify the time zone in the Etc/GMT format (for example: `Etc/GMT-3`). You can use the value `system`, in this case the system time zone will be used.<br><br>Attention! The Etc/GMT format differs from UTC in reverse order, for example: `Etc/GMT-3`=`UTC/GMT+3`=`UTC+03:00`=`Europe/Moscow`. |
 
 ### Section `[environment]` ###
-The section is used to manage the variables of the general environment. The variables set here apply to all modules, to the processes being started, and to the program itself, but do not affect the Windows environment variables.<br><br>For any module, these variables can be redefined/supplemented/deleted in its settings file `.\config\<module_name>\<profile_name>\settings.ini`.<br><br>To remove a variable from the environment, set an empty value or use a special filter (see `allowed_env_vars').
+The section is used to manage the variables of the general environment. The variables set here apply to all modules, to the processes being started, and to the program itself, but do not affect the Windows environment variables.<br><br>For any module, these variables can be redefined/supplemented/deleted in its settings file `.\config\<module_name>\<profile_name>\settings.ini`.<br><br>To remove a variable from the environment, set an empty value or use a special filter (see `allowed_env_vars`).
 
 The following template variables are available:
 
