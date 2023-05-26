@@ -284,7 +284,7 @@ You can also use the special values `domains`, `modules`, `domains\domain_name` 
 
 | Parameter | Description |
 | :---: | :--- |
-| `command` | The command that will be executed when this menu item is selected.<br><br>If the command starts with `http://` or `https://`, then it will be processed as a bookmark to a web page. For example `command = https://www.google.com/search ?q=web`<br><br>If the command is not specified, the menu item will be used as a bookmark to the local directory (see `work_directory'). In all other cases, a system call will be made to execute the command.<br><br>Default value: (empty) |
+| `command` | The command that will be executed when this menu item is selected.<br><br>If the command starts with `http://` or `https://`, then it will be processed as a bookmark to a web page. For example `command = https://www.google.com/search ?q=web`<br><br>If the command is not specified, the menu item will be used as a bookmark to the local directory (see `work_directory`). In all other cases, a system call will be made to execute the command.<br><br>Default value: (empty) |
 | `enabled` | Display this menu item or not.<br><br>Default value: `on` |
 | `hide` | Hide the window of the called application.<br><br>The option affects only the called subroutine and does not affect new processes created by the called subroutine in any way.<br><br>The option does not work when the value for `command` is not set or is a web link.<br><br>Default value: `off` |
 | `hr_after` | Horizontal separator under the menu item.<br><br>Default value: `off` |
