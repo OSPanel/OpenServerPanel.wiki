@@ -313,8 +313,8 @@ The following template variables are available for the `command` and `work_direc
 | `{root_path}` | The path to the root directory of the program |
 | `{web_panel_url}` | URL of the web interface |
 | **Special variables** | Available only when the shortcut path starts with `domains` or `domains\domain_name` |
-| `{host}` | Domain name |
-| `{host_menu_name}` | Domain name (as in the menu, Punycode format is not used for internationalized domains) |
+| `{host}` | Domain name (Punycode format is used for internationalized domains) |
+| `{host_decoded}` | Domain display name (Punycode format is not used for internationalized domains) |
 | `{host_root_dir}` | Domain root directory |
 | `{host_cgi_dir}` | Domain directory for CGI and Perl scripts |
 | `{host_engine}` | Domain PHP module |
