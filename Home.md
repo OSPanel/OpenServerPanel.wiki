@@ -187,11 +187,20 @@ The section contains the main settings of the program.
 | `hosts_file` | Use the HOSTS file (`on`/`off`). If disabled, the following features will become unavailable: using module names as domains (connection will be possible only by IP), using local domains (localhost only), including using a local domain to access the control panel (see `domain`).<br><br>Default value: `on` |
 | `hosts_file_encoding` | Encoding of the HOSTS file. Acceptable encoding values: `UTF8`, `ANSI`, `ASCII`.<br><br>Default value: `UTF8` |
 | `lang` | The language of the program. As a value, use the name of any language file from the directory `.\system\lang`.<br><br>You can use the value `auto` (default), in this case the system language will be used (if there is such a language file). |
-| `projects_in_submenu` | Show the project menu in a separate submenu.<br><br>Default value: `off` |
 | `start_browser_command` | The command to call the browser. The path to the browser executable + template variable `{url}`, for example: `"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" {url}`. In the course of its work, the program will open various URLs, including calling the web interface from the tray menu using this command.<br><br>If this option is empty (by default), the program will open all links in the system browser (if it is set in the system settings). |
 | `terminal_ansi_fix` | Activating support for ANSI codes for color management in the console. If your terminal natively supports ANSI codes or artifacts are observed in its operation, then disable this option.<br><br>Default value: `on` |
-| `tray_icon` | Show the program icon. Disable this option if you are running the program in the [Windows Server Core environment](https://en.wikipedia.org/wiki/Server_Core) or plan to use the autorun type of the program that does not require a Windows user login (Windows Task Scheduler -> Startup when the computer boots).<br><br>Default value: `on` |
-| `tray_menu_dark_theme` | Use a dark theme for the program menu.<br><br>Default value: `off` |
+
+### Section `[menu]` ###
+
+The section contains the settings of the program menu.
+
+| Parameter | Description |
+| :---: | :--- |
+| `show_modules_in_groups` | Group modules in the menu<br><br>Default value: `on` |
+| `show_modules_in_submenu` | Display the menu of modules in a separate submenu.<br><br>Default value: `on` |
+| `show_projects_in_submenu` | Display the menu of projects in a separate submenu.<br><br>Default value: `off` |
+| `show_tray_icon` | Show the program icon. Disable this option if you are running the program in the [Windows Server Core environment](https://en.wikipedia.org/wiki/Server_Core) or plan to use the autorun type of the program that does not require a Windows user login (Windows Task Scheduler -> Startup when the computer boots).<br><br>Default value: `on` |
+| `use_dark_theme` | Use a dark theme for the program menu.<br><br>Default value: `off` |
 
 ### Section `[modules]` ###
 
