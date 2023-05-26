@@ -188,8 +188,7 @@ The section contains the main settings of the program.
 | `hosts_file_encoding` | Encoding of the HOSTS file. Acceptable encoding values: `UTF8`, `ANSI`, `ASCII`.<br><br>Default value: `UTF8` |
 | `lang` | The language of the program. As a value, use the name of any language file from the directory `.\system\lang`.<br><br>You can use the value `auto` (default), in this case the system language will be used (if there is such a language file). |
 | `projects_in_submenu` | Show the project menu in a separate submenu.<br><br>Default value: `off` |
-| `start_browser_command` | The command to call the browser. The path to the browser executable + template variable `{url}`, for example: `"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" {url}`. In the course of its work, the program will open various URLs, including calling the web interface from the tray menu using this command.<br><br>If this option is empty (by default), the program will open all links in the system browser. |
-| `start_terminal_command` | Command to call the command line interface from the program menu. When forming a command, use the template variable `{command}`.<br><br>Default value: `"%COMSPEC%" /k "{command}"` |
+| `start_browser_command` | The command to call the browser. The path to the browser executable + template variable `{url}`, for example: `"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" {url}`. In the course of its work, the program will open various URLs, including calling the web interface from the tray menu using this command.<br><br>If this option is empty (by default), the program will open all links in the system browser (if it is set in the system settings). |
 | `terminal_ansi_fix` | Activating support for ANSI codes for color management in the console. If your terminal natively supports ANSI codes or artifacts are observed in its operation, then disable this option.<br><br>Default value: `on` |
 | `tray_icon` | Show the program icon. Disable this option if you are running the program in the [Windows Server Core environment](https://en.wikipedia.org/wiki/Server_Core) or plan to use the autorun type of the program that does not require a Windows user login (Windows Task Scheduler -> Startup when the computer boots).<br><br>Default value: `on` |
 | `tray_menu_dark_theme` | Use a dark theme for the program menu.<br><br>Default value: `off` |
@@ -272,6 +271,62 @@ The following template variables are available:
 | `{root_dir}` | The root directory of the program (full path) |
 | `{root_drive}` | Root directory disk |
 | `{root_path}` | The path to the root directory of the program |
+
+Menu Settings
+------------
+
+Additional menu items are set in the file `.\config\menu.ini'. To create a new menu item, add a new section with the name of the item and its settings to this file. To apply the changes, you need to restart the program.
+
+### Section `[menu_item_name]` ###
+The section contains the main settings of the menu item, all the parameters of this section are optional. You can use language constants in the section name, for example: `{lang_xxx}`, and specify a path with a nesting level of no more than two, for example: `My Bookmarks\Work\menu_item_name'. If the path is not specified in the section name, a new item will be created at the root of the menu.
+
+You can also use the special values `domains`, `modules`, `domains\domain_name` or `modules\module_name'. In the first case, a new item will be added to the menu of actions on domains or modules, and in the second only for a specific domain or module.
+
+| Parameter | Description |
+| :---: | :--- |
+| `command` | The command that will be executed when this menu item is selected.<br><br>If the command starts with `http://` or `https://`, then it will be processed as a bookmark to a web page. For example `command = https://www.google.com/search ?q=web`<br><br>If the command is not specified, the menu item will be used as a bookmark to the local directory (see `work_directory'). In all other cases, a system call will be made to execute the command.<br><br>Default value: (empty) |
+| `enabled` | Display this menu item or not.<br><br>Default value: `on` |
+| `hide` | Hide the window of the called application.<br><br>The option affects only the called subroutine and does not affect new processes created by the called subroutine in any way.<br><br>The option does not work when the value for `command` is not set or is a web link.<br><br>Default value: `off` |
+| `hr_after` | Horizontal separator under the menu item.<br><br>Default value: `off` |
+| `hr_before` | Horizontal separator in front of the menu item.<br><br>Default value: `off` |
+| `need_active_state` | Show this menu item only when the module indicated in the parent menu item or used as a domain engine is in the active state, i.e. enabled. This option only works when the shortcut path starts with `domains`, `modules`, `domains\domain_name` or `modules\module_name`.<br><br>Default value: `off` |
+| `need_active_type` | Show the menu item for modules of the active type only (with the possibility of launching).<br><br>Default value: `off` |
+| `need_inactive_state` | Show this menu item only when the module indicated in the parent menu item or used as a domain engine is in an inactive state, i.e. turned off. This option only works when the shortcut path starts with `domains`, `modules`, `domains\domain_name` or `modules\module_name`.<br><br>Default value: `off` |
+| `need_module_shell` | Show this menu item only when the module designated in the parent menu item or used as a domain engine has the ability to launch its shell/cli shell. This option only works when the shortcut path starts with `modules` or `modules\module_name`.<br><br>Default value: `off` |
+| `work_directory` | Working directory. Used when executing commands or as a directory to be opened in Explorer.<br><br>Attention! When executing some commands (`osp project ...` etc.) the current directory may change, i.e. it does not match the directory specified in `work_directory`.<br><br>Default value: `{root_dir}\bin` |
+
+The following template variables are available for the `command` and `work_directory` parameters:
+
+| Variable | Description |
+| :---: | :--- |
+| `{root_dir}` | The root directory of the program (full path) |
+| `{root_drive}` | Root directory disk |
+| `{root_path}` | The path to the root directory of the program |
+| `{web_panel_url}` | URL of the web interface |
+| **Special variables** | Available only when the shortcut path starts with `domains` or `domains\domain_name` |
+| `{host}` | Domain name |
+| `{host_menu_name}` | Domain name (as in the menu, Punycode format is not used for internationalized domains) |
+| `{host_root_dir}` | Domain root directory |
+| `{host_cgi_dir}` | Domain directory for CGI and Perl scripts |
+| `{host_engine}` | Domain PHP module |
+| **Special variables** | Available only when the shortcut path starts with `modules` or `modules\module_name` |
+| `{module_name}` | Module name |
+| `{module_profile_name}` | Name of the current module settings profile |
+
+In addition to template variables for the `command` and `work_directory` parameters you can use any Windows environment variables, for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` и т.д.
+
+### Usage examples ###
+
+```
+[domains\Open in PHPStrom]
+
+command              = "%COMSPEC%" /k "osp project {host} & start "" "C:\Program Files\JetBrains\PhpStorm 2018.2\bin\phpstorm64.exe" "{host_root_dir}""
+hide                 = on
+
+[My Bookmarks\Search\Google]
+
+command              = https://google.com
+```
 
 Configuring Modules
 ------------
@@ -386,7 +441,7 @@ In the source code of template files described in similar sections, you can use 
 | `{root_dir}` | The root directory of the program (full path) |
 | `{root_drive}` | Root directory disk |
 | `{root_path}` | The path to the root directory of the program |
-| **Special variables:** | Available only if specified in the `[main]` section of the module settings file |
+| **Special variables** | Available only if specified in the `[main]` section of the module settings file |
 | `{ip}` | IP address(s) of the module |
 | `{port}` | Module port |
 | `{log_level}` | Logging level |
@@ -394,9 +449,10 @@ In the source code of template files described in similar sections, you can use 
 | `{shell_command}` | Command to run shell/cli module shell |
 | `{terminal_codepage}` | Console encoding |
 | `{time_zone}` | Time zone in Etc/GMT format |
-| **Service variables:** | Only for module writing specialists |
+| **Service variables** | Only for module writing specialists |
 | `{cmd_api_url}` | URL for accessing the API via the command line interface |
 | `{web_api_url}` | URL for accessing the API via the web interface |
+| `{web_panel_url}` | URL of the web interface |
 | `{default_environment}` | Program environment (initial, generated by default) |
 | `{environment}` | Module environment generation block (Batch script format) |
 | `{lang_N}` | A text string with the number (N) from the language file (currently used language) |
