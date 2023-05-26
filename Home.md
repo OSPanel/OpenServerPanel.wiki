@@ -278,9 +278,9 @@ Menu Settings
 Additional menu items are set in the file `.\config\menu.ini'. To create a new menu item, add a new section with the name of the item and its settings to this file. To apply the changes, you need to restart the program.
 
 ### Section `[menu_item_name]` ###
-The section contains the main settings of the menu item, all the parameters of this section are optional. You can use language constants in the section name, for example: `{lang_xxx}`, and specify a path with a nesting level of no more than two, for example: `My Bookmarks\Work\menu_item_name'. If the path is not specified in the section name, a new item will be created at the root of the menu.
+The section contains the main settings of the menu item, all the parameters of this section are optional. You can use language constants in the section name, for example: `{lang_xxx}`, and specify a path with a nesting level of no more than two, for example: `My Bookmarks\Work\menu_item_name`. If the path is not specified in the section name, a new item will be created at the root of the menu.
 
-You can also use the special values `domains`, `modules`, `domains\domain_name` or `modules\module_name'. In the first case, a new item will be added to the menu of actions on domains or modules, and in the second only for a specific domain or module.
+You can also use the special values `domains`, `modules`, `domains\domain_name` or `modules\module_name`. In the first case, a new item will be added to the menu of actions on domains or modules, and in the second only for a specific domain or module.
 
 | Parameter | Description |
 | :---: | :--- |
