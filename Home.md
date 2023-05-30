@@ -245,6 +245,10 @@ TEMP                  = {root_dir}\temp
 TMP                   = {root_dir}\temp
 ```
 
+Some of the basic settings and commands can be performed using the program menu.
+
+:information_source: **Attention!** When changing the current PHP version of the domain or the current settings profile of the module using the program menu, the affected modules are automatically initialized or restarted! Keep this in mind if any long-term operation is being performed on the server at the time of changing the settings.
+
 Setting up domains
 ------------
 Domains and their settings are set in the file `.\config\domains.ini`. To create a domain, add a new section with the domain name and its settings to this file. To apply the changes, you need to restart the program or PHP module that you specified in the domain settings, and, if necessary, clear the DNS cache in the browser.
