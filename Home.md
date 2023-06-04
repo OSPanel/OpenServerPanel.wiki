@@ -294,7 +294,7 @@ You can also use the special values `domains`, `modules`, `domains\domain_name` 
 
 | Parameter | Description |
 | :---: | :--- |
-| `command` | The command that will be executed when this menu item is selected.<br><br>If the command starts with `http://` or `https://`, then it will be processed as a bookmark to a web page. For example `command = https://www.google.com/search ?q=web`<br><br>If the command is not specified, the menu item will be used as a bookmark to the local directory (see `work_directory`). In all other cases, a system call will be made to execute the command.<br><br>Default value: (empty) |
+| `command` | The command that will be executed when this menu item is selected.<br><br>If the command starts with `http://` or `https://`, then it will be processed as a bookmark to a web page. For example `command = https://www.google.com/search ?q=web`<br><br>If the command is not specified, the menu item will be ignored.<br><br>Default value: (empty) |
 | `enabled` | Display this menu item or not.<br><br>Default value: `on` |
 | `hide` | Hide the window of the called application.<br><br>The option affects only the called subroutine and does not affect new processes created by the called subroutine in any way.<br><br>The option does not work when the value for `command` is not set or is a web link.<br><br>Default value: `off` |
 | `hr_after` | Horizontal separator under the menu item.<br><br>Default value: `off` |
@@ -303,7 +303,7 @@ You can also use the special values `domains`, `modules`, `domains\domain_name` 
 | `need_active_type` | Show the menu item for modules of the active type only (with the possibility of launching).<br><br>Default value: `off` |
 | `need_inactive_state` | Show this menu item only when the module indicated in the parent menu item or used as a domain engine is in an inactive state, i.e. turned off. This option only works when the shortcut path starts with `domains`, `modules`, `domains\domain_name` or `modules\module_name`.<br><br>Default value: `off` |
 | `need_module_shell` | Show this menu item only when the module designated in the parent menu item or used as a domain engine has the ability to launch its shell/cli shell. This option only works when the shortcut path starts with `modules` or `modules\module_name`.<br><br>Default value: `off` |
-| `work_directory` | Working directory. Used when executing commands or as a directory to be opened in Explorer.<br><br>Attention! When executing some commands (`osp project ...` etc.) the current directory may change, i.e. it does not match the directory specified in `work_directory`.<br><br>Default value: `{root_dir}\bin` |
+| `work_directory` | The working directory where the command will be executed (see `command`).<br><br>Attention! When executing some commands (`osp project ...` etc.) the current directory may change, i.e. it does not match the directory specified in `work_directory`.<br><br>Default value: `{root_dir}\bin` |
 
 The following template variables are available for the `command` and `work_directory` parameters:
 
