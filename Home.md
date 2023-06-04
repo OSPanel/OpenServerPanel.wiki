@@ -282,10 +282,14 @@ The following template variables are available:
 | `{root_drive}` | Root directory disk |
 | `{root_path}` | The path to the root directory of the program |
 
-Menu Settings
+Program menu
 ------------
 
-Additional menu items are set in the file `.\config\menu.ini`. To create a new menu item, add a new section with the name of the item and its settings to this file. To apply the changes, you need to restart the program.
+Using the program menu, you can perform some of the basic settings (selecting the PHP version, selecting a profile, etc.) and commands (restarting modules, launching shell, etc.).
+
+:information_source: **Attention!** When changing the current PHP version of the domain or the current settings profile of the module, the affected modules are automatically initialized or restarted! Keep this in mind if any long-term operation is being performed on the server at the time of changing the settings.
+
+The menu configuration is located in the file `.\config\menu.ini`, you can also create additional menu items there. To create a new menu item, add a new section with the name of the item and its settings to this file. To apply the changes, you need to restart the program.
 
 ### Section `[menu_item_name]` ###
 The section contains the main settings of the menu item, all the parameters of this section are optional. You can use language constants in the section name, for example: `{lang_xxx}`, and specify a path with a nesting level of no more than two, for example: `My Bookmarks\Work\menu_item_name`. If the path is not specified in the section name, a new item will be created at the root of the menu.
@@ -338,13 +342,6 @@ hide                 = on
 
 command              = https://google.com
 ```
-
-Using the menu
-------------
-
-Some of the basic settings and commands can be performed using the program menu in the notification area. To use the menu correctly, make sure that the "default browser" is configured in the system, otherwise specify the browser launch command using `start_browser_command` in the program settings.
-
-:information_source: **Attention!** When changing the current PHP version of the domain or the current settings profile of the module using the program menu, the affected modules are automatically initialized or restarted! Keep this in mind if any long-term operation is being performed on the server at the time of changing the settings.
 
 Configuring Modules
 ------------
