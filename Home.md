@@ -436,6 +436,7 @@ Sections of this type describe working with templates of configuration files and
 | `enabled` | no | Enabling/disabling the use of this configuration file. Set the value to `off` if this file is temporarily not required for the module to work (by silence `on`). |
 | `encoding` | no | Encoding of the configuration file (by default `UTF8`).<br>Valid values are `UTF8`, `ANSI`, `ASCII`. |
 | `path_separator` | yes | The separator character used in the names of paths to the necessary resources. |
+| `source_dir` | no | Directory to search for the source template file. If the directory is not specified (by default), then the template file is searched in the `.\config\<module_name>\<profile_name>\templates` directory. |
 
 The following template variables are available:
 
