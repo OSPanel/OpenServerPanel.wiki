@@ -294,7 +294,7 @@ The menu configuration is located in the file `.\config\menu.ini`, you can also 
 ### Section `[menu_item_name]` ###
 The section contains the main settings of the menu item, all the parameters of this section are optional. You can use language constants in the section name, for example: `{lang_xxx}`, and specify a path with a nesting level of no more than two, for example: `My Bookmarks\Work\menu_item_name`. If the path is not specified in the section name, a new item will be created at the root of the menu.
 
-You can also use the special values `domains`, `modules`, `domains\domain_name` or `modules\module_name`. In the first case, a new item will be added to the menu of actions on domains or modules, and in the second only for a specific domain or module.
+You can also use special values in the section name: `domains`, `modules`, `domains\domain_name` or `modules\module_name`. In the first case, a new item will be added to the menu of actions on domains or modules, and in the second there, but only for a specific domain or module.
 
 | Parameter | Description |
 | :---: | :--- |
@@ -303,10 +303,12 @@ You can also use the special values `domains`, `modules`, `domains\domain_name` 
 | `hide` | Hide the window of the called application.<br><br>The option affects only the called subroutine and does not affect new processes created by the called subroutine in any way.<br><br>The option does not work when the value for `command` is not set or is a web link.<br><br>Default value: `off` |
 | `hr_after` | Horizontal separator under the menu item.<br><br>Default value: `off` |
 | `hr_before` | Horizontal separator in front of the menu item.<br><br>Default value: `off` |
-| `need_active_state` | Show this menu item only when the module indicated in the parent menu item or used as a domain engine is in the active state, i.e. enabled. This option only works when the shortcut path starts with `domains`, `modules`, `domains\domain_name` or `modules\module_name`.<br><br>Default value: `off` |
+| `need_active_state` | Show this menu item only when the module indicated in the parent menu item or used as a domain engine is in the active state, i.e. enabled. This option only works when the section name starts with `domains`, `modules`, `domains\domain_name` or `modules\module_name`.<br><br>Default value: `off` |
 | `need_active_type` | Show the menu item for modules of the active type only (with the possibility of launching).<br><br>Default value: `off` |
-| `need_inactive_state` | Show this menu item only when the module indicated in the parent menu item or used as a domain engine is in an inactive state, i.e. turned off. This option only works when the shortcut path starts with `domains`, `modules`, `domains\domain_name` or `modules\module_name`.<br><br>Default value: `off` |
-| `need_module_shell` | Show this menu item only when the module designated in the parent menu item or used as a domain engine has the ability to launch its shell/cli shell. This option only works when the shortcut path starts with `modules` or `modules\module_name`.<br><br>Default value: `off` |
+| `need_inactive_state` | Show this menu item only when the module indicated in the parent menu item or used as a domain engine is in an inactive state, i.e. turned off. This option only works when the section name starts with `domains`, `modules`, `domains\domain_name` or `modules\module_name`.<br><br>Default value: `off` |
+| `need_module_class` | Show the menu item only for those modules that correspond to the specified class. This option only works when the section name starts with `modules` or `modules\module_name`.<br><br>Default value: (empty) |
+| `need_module_category` | Show the menu item only for those modules that correspond to the specified category. This option only works when the section name starts with `modules` or `modules\module_name`.<br><br>Default value: (empty) |
+| `need_module_shell` | Show this menu item only when the module designated in the parent menu item or used as a domain engine has the ability to launch its shell/cli shell. This option only works when the section name starts with `modules` or `modules\module_name`.<br><br>Default value: `off` |
 | `work_directory` | The working directory where the command will be executed (see `command`).<br><br>Attention! When executing some commands (`osp project ...` etc.) the current directory may change, i.e. it does not match the directory specified in `work_directory`.<br><br>Default value: `{root_dir}\bin` |
 
 The following template variables are available for the `command` and `work_directory` parameters:
@@ -318,13 +320,13 @@ The following template variables are available for the `command` and `work_direc
 | `{root_path}` | The path to the root directory of the program |
 | `{web_panel_url}` | URL of the web interface |
 | `{default_browser}` | The path to the "default browser" executable file (if it is set in the system settings) |
-| **Special variables** | Available only when the shortcut path starts with `domains` or `domains\domain_name` |
+| **Special variables** | Available only when the section name starts with `domains` or `domains\domain_name` |
 | `{host}` | Domain name (Punycode format is used for internationalized domains) |
 | `{host_decoded}` | Domain display name (Punycode format is not used for internationalized domains) |
 | `{host_root_dir}` | Domain root directory |
 | `{host_cgi_dir}` | Domain directory for CGI and Perl scripts |
 | `{host_engine}` | Domain PHP module |
-| **Special variables** | Available only when the shortcut path starts with `modules` or `modules\module_name` |
+| **Special variables** | Available only when the section name starts with `modules` or `modules\module_name` |
 | `{module_name}` | Module name |
 | `{module_profile_name}` | Name of the current module settings profile |
 
