@@ -309,7 +309,7 @@ You can also use special values in the section name: `domains`, `modules`, `doma
 | `need_module_class` | Show the menu item only for those modules that correspond to the specified class. This option only works when the section name starts with `modules` or `modules\module_name`.<br><br>Default value: (empty) |
 | `need_module_category` | Show the menu item only for those modules that correspond to the specified category. This option only works when the section name starts with `modules` or `modules\module_name`.<br><br>Default value: (empty) |
 | `need_module_shell` | Show this menu item only when the module designated in the parent menu item or used as a domain engine has the ability to launch its shell/cli shell. This option only works when the section name starts with `modules` or `modules\module_name`.<br><br>Default value: `off` |
-| `work_directory` | The working directory where the command will be executed (see `command`).<br><br>Attention! When executing some commands (`osp project ...` etc.) the current directory may change, i.e. it does not match the directory specified in `work_directory`.<br><br>Default value: `{root_dir}\bin` |
+| `work_directory` | The working directory where the command will be executed (see `command`).<br><br>Attention! When executing some commands (`osp project ...` etc.) the current directory may change, i.e. it does not match the directory specified in `work_directory`.<br><br>Default value: `{root_dir}` |
 
 The following template variables are available for the `command` and `work_directory` parameters:
 
