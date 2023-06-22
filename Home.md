@@ -12,12 +12,14 @@ The software package can be managed through two control panels: the web interfac
 
 The web interface is under development, so at the moment the program management is available only in console mode, and changing the settings is possible only by manually editing the configuration files.
 
-Open Server Panel 6
+Please let us know about any problems that have arisen while working with the program, as well as about your ideas for improving/changing the functionality and interface. Join our group [Telegram](https://t.me/ospanel_chat) and read about the new versions first!
+
+Features
 ------------
 
 Open Server Panel 6 is, in fact, a new software product, the source code of which was written by us from scratch without regard to old developments.
 
-The main differences of the new version of Open Server Panel:
+The main differences between OSPanel 6 and OSPanel 5:
 
 - Full user access to the entire configuration of modules
 - Program management in console mode and via the web interface
@@ -28,8 +30,6 @@ The main differences of the new version of Open Server Panel:
 - Pre-configured environment for each module (up to the entry into the shell/cli with one command)
 - 100% stable operation without bugs/freezes and encoding problems
 - Public access to all settings/templates/languages/documentation on GitHub
-
-Please let us know about any errors or inconveniences that have arisen while working with the program, as well as about your ideas for improving/changing the functionality and interface. If necessary, you can contact our team for consultations via [Telegram](https://t.me/ospanel_chat).
 
 System requirements
 ------------
