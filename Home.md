@@ -12,7 +12,7 @@ The software package can be managed through two control panels: the web interfac
 
 The web interface is under development, so at the moment the program management is available only in console mode, and changing the settings is possible only by manually editing the configuration files.
 
-Testing
+Open Server Panel 6
 ------------
 
 Open Server Panel 6 is, in fact, a new software product, the source code of which was written by us from scratch without regard to old developments.
@@ -29,7 +29,7 @@ The main differences of the new version of Open Server Panel:
 - 100% stable operation without bugs/freezes and encoding problems
 - Public access to all settings/templates/languages/documentation on GitHub
 
-For testing purposes, we suggest that you check the operation of all available Open Server Panel functions on several computers with different versions of Windows and a set of installed software, if possible. Please let us know about any inconveniences or oddities in the operation of the program, as well as about your ideas for improving/changing the functionality and interface.
+Please let us know about any errors or inconveniences that have arisen while working with the program, as well as about your ideas for improving/changing the functionality and interface. If necessary, you can contact our team for consultations via [Telegram](https://t.me/ospanel_chat).
 
 System requirements
 ------------
