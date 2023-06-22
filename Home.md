@@ -120,7 +120,7 @@ info                        Show information about the current environment
 project <DOMAIN>            Activate the project environment and go to its root directory
 reset   [init]              Reset the current environment (original system environment)
                             Use the "init" flag to initialize the command line interface
-set     <MODULE>            Apply the module environment
+use     <MODULE>            Apply the module environment
                             If the module is disabled, then working with some of its utilities or
                             commands, including working with data (databases), may not be available!
 
@@ -129,7 +129,7 @@ Module management:
 init    <MODULE> [PROFILE]  Re-read the module settings and recreate temporary files (configs)
                             If necessary, specify a new active module settings profile
                             This command is not available for enabled (running) modules!
-                            Apply the module environment again (the "set" or "add" command)
+                            Apply the module environment again (the "use" or "add" command)
                             if it is currently active and the settings/profile have changed!
 off     <MODULE>            Disable the module
 on      <MODULE> [PROFILE]  Enable the module (if necessary, specify a new active profile)
@@ -157,7 +157,7 @@ version                     Show information about the program version
 Usage examples:
 
 osp exit & ospanel          Restarting the program
-osp set PostgreSQL-9.6      Using the PostgreSQL-9.6 module environment in the console
+osp use PostgreSQL-9.6      Using the PostgreSQL-9.6 module environment in the console
 osp on bind myprofile       Enabling the Bind module with changing the settings profile to MyProfile
 osp restart mysql-8.0       Restarting the MySQL-8.0 module (the module name is accepted in any case)
 osp log main 20             Output to the console of the last 20 lines from the program log
@@ -166,7 +166,7 @@ osp reset & osp add git     Combining the system environment with the Git enviro
 
 ### Service arguments ###
 
-For the commands `add`, `project`, `reset` and `set`, you can use the third argument `silent`, which suppresses the output of informational messages.
+For the commands `add`, `project`, `reset` and `use`, you can use the third argument `silent`, which suppresses the output of informational messages.
 
 For the `init`, `off`, `on`, `restart`, `status` and `log` commands, the `all` argument can be used instead of the module name. Use it only if you are sure exactly what you are doing.
 
@@ -558,7 +558,7 @@ For those scripts and software that check the correctness of the domain name, yo
 
 For all modules in the Open Server Panel, the environment variables have been pre-configured, and the shell/cli shell, if any, can be quickly launched. To launch the shell/cli shell of a module (if available), it is not necessary to activate or attach its environment, it is enough to use the command `osp shell ...`.
 
-To switch between web projects in the console, create a new environment each time using separate `osp set ...` and `osp add ...` commands is not necessary, it is enough to use the command `osp project ...`, which immediately activates the project environment (the domain engine module + modules specified in the variable `project_add_modules`) and performs a transition to its root directory.
+To switch between web projects in the console, create a new environment each time using separate `osp use ...` and `osp add ...` commands is not necessary, it is enough to use the command `osp project ...`, which immediately activates the project environment (the domain engine module + modules specified in the variable `project_add_modules`) and performs a transition to its root directory.
 
 PHP modules are combined, they combine Apache and PHP, and also use the Perl module environment, so when activating the environment of any PHP module, Apache and Perl utilities will also be available to you.
 
@@ -584,7 +584,7 @@ osp add Redis-7.0
 Example of a combination of environments of these modules with complete isolation from Windows (recommended method):
 
 ```
-osp set PHP-7.4
+osp use PHP-7.4
 osp add MySQL-5.7
 osp add Redis-7.0
 ```
@@ -620,7 +620,7 @@ In the php.ini PHP 7.4 template `.\config\PHP-7.4\default\templates\php.ini`, we
 
 ```
 osp restart php-7.4
-osp set php-7.4
+osp use php-7.4
 cd %COMPOSER_HOME%
 composer require phalcon/zephir
 zephir help
