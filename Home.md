@@ -238,12 +238,13 @@ Section values set "by default":
 ```
 [environment]
 
-PATH                  = {root_dir}\bin;%SYSTEMROOT%\system32;%SYSTEMROOT%;%SYSTEMROOT%\System32\Wbem
-HOMEDRIVE             = {root_drive}
-HOMEPATH              = {root_path}\user
-OSP_HOME              = {root_dir}\user
-TEMP                  = {root_dir}\temp
-TMP                   = {root_dir}\temp
+HOMEDRIVE      = {root_drive}
+HOMEPATH       = {root_path}\user
+OSP_HOME       = {root_dir}\user
+PATH           = {root_dir}\bin;%SYSTEMROOT%\system32;%SYSTEMROOT%;%SYSTEMROOT%\System32\Wbem;%SYSTEMROOT%\System32\WindowsPowerShell\v1.0
+SSL_CERT_FILE  = {root_dir}\data\ssl\cacert.pem
+TEMP           = {root_dir}\temp
+TMP            = {root_dir}\temp
 ```
 
 Setting up domains
@@ -337,7 +338,7 @@ In addition to template variables for the `command` and `work_directory` paramet
 ```
 [domains\Open in PHPStrom]
 
-command              = "%COMSPEC%" /k "osp project {host} & start "" "C:\Program Files\JetBrains\PhpStorm 2018.2\bin\phpstorm64.exe" "{host_root_dir}""
+command              = "%COMSPEC%" /k "osp reset init silent & osp project {host} & start "" "C:\Program Files\JetBrains\PhpStorm 2018.2\bin\phpstorm64.exe" "{host_root_dir}""
 hide                 = on
 
 [My Bookmarks\Search\Google]
@@ -562,7 +563,7 @@ To switch between web projects in the console, create a new environment each tim
 
 PHP modules are combined, they combine Apache and PHP, and also use the Perl module environment, so when activating the environment of any PHP module, Apache and Perl utilities will also be available to you.
 
-Modules of different types can be combined into one common environment (the `osp add ...` command) when working in the console. When combining module environments and matching variable names in such a combined environment, the value of the variable of the module that is connected last becomes final (except for the PATH variable, whose values are combined).
+Working in the console, modules of different types can be easily combined into one common environment with the command `osp add ...`. When combining module environments and matching variable names in such a combined environment, the value of the variable of the module that is connected last becomes final (except for the PATH variable, whose values are combined).
 
 Example of enabling multiple modules:
 
