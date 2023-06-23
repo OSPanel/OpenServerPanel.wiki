@@ -10,10 +10,6 @@ Open Server Panel can work without installation, only preliminary preparation of
 
 The software package can be managed through two control panels: the web interface and the command line interface (CLI). Both control panels interact with the program via the API over the HTTP protocol, while the program itself works unnoticed by the user.
 
-The web interface is under development, so at the moment the program management is available only in console mode, and changing the settings is possible only by manually editing the configuration files.
-
-Please let us know about any problems that have arisen while working with the program, as well as about your ideas for improving/changing the functionality and interface. Join our group [Telegram](https://t.me/ospanel_chat) and read about the new versions first!
-
 Features
 ------------
 
@@ -30,6 +26,10 @@ The main differences between OSPanel 6 and OSPanel 5:
 - Pre-configured environment for each module (up to the entry into the shell/cli with one command)
 - 100% stable operation without bugs/freezes and encoding problems
 - Public access to all settings/templates/languages/documentation on GitHub
+
+The web interface is under development, so at the moment the program management is available only in console mode, and changing the settings is possible only by manually editing the configuration files.
+
+Please let us know about any problems that have arisen while working with the program, as well as about your ideas for improving/changing the functionality and interface. Join our group [Telegram](https://t.me/ospanel_chat) and read about the new versions first!
 
 System requirements
 ------------
