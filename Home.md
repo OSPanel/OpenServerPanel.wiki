@@ -70,7 +70,7 @@ Run the program and make sure that in the [notification area](https://en.wikiped
 
 ### Step #4 ###
 
-If during the installation (unpacking) of the program you missed the launch of the System Preparation Tool, then after launching the program, click on its icon in the notification area and launch the System Preparation Tool by selecting the menu item `System Preparation Tool`, this can also be done by launching the CLI interface and executing the `sysprep` command there. Prepare the system and be sure to restart the computer. After restarting the computer, the program is ready for use, you can activate the necessary modules.
+If during the installation (unpacking) of the program you missed the launch of the System Preparation Tool, then after launching the program, click on its icon in the notification area and launch the System Preparation Tool by selecting the menu item `System Preparation Tool`, this can also be done by launching the CLI interface and executing the `osp sysprep` command there. Prepare the system and be sure to restart the computer. After restarting the computer, the program is ready for use, you can activate the necessary modules.
 
 :information_source: **Attention!** Without system preparation using the System Preparation Tool, the correct operation of the Open Server Panel on your computer will be impossible! 
 
@@ -166,9 +166,11 @@ osp reset & osp add git     Combining the system environment with the Git enviro
 
 ### Service arguments ###
 
-For the commands `add`, `project`, `reset` and `use`, you can use the third argument `silent`, which suppresses the output of informational messages.
+For the commands `osp add`, `asp project`, `sp reset` and `osp use`, you can use the third argument `osp silent`, which suppresses the output of all informational messages except warnings and error messages.
 
-For the `init`, `off`, `on`, `restart`, `status` and `log` commands, the `all` argument can be used instead of the module name. Use it only if you are sure exactly what you are doing.
+For the `osp reset init` command, `noprint` can be used as the third argument instead of `silent` (do not output information about the environment).
+
+For the `osp init`, `osp off`, `osp on`, `osp restart`, `osp status` and `osp log` commands, the `all` argument can be used instead of the module name. Use it only if you are sure exactly what you are doing.
 
 Program setup
 ------------
