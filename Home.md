@@ -113,14 +113,12 @@ Environment management:
 
 add     <MODULE>            Merge the environment of the module with the current environment
                             Attention! Creating a common environment for several modules from the
-                            same group can lead to unpredictable errors in their work!
-                            Attention! Combining the environment of the module(s) with the Windows
-                            environment may lead to conflicts with similar modules in the system!
+                            same category can lead to unpredictable errors in their work!
 info                        Show information about the current environment
 project <DOMAIN>            Activate the project environment and go to its root directory
 reset   [init]              Reset the current environment (original system environment)
                             Use the "init" flag to initialize the command line interface
-use     <MODULE>            Apply the module environment
+use     <MODULE>            Apply the environment of the specified module
                             If the module is disabled, then working with some of its utilities or
                             commands, including working with data (databases), may not be available!
 
@@ -128,9 +126,9 @@ Module management:
 
 init    <MODULE> [PROFILE]  Re-read the module settings and recreate temporary files (configs)
                             If necessary, specify a new active module settings profile
-                            This command is not available for enabled (running) modules!
-                            Apply the module environment again (the "use" or "add" command)
-                            if it is currently active and the settings/profile have changed!
+                            This command is not available for modules in the active state!
+                            Apply the module environment again (the "use" or "add" command) if it
+                            is currently active and the settings/profile have changed!
 off     <MODULE>            Disable the module
 on      <MODULE> [PROFILE]  Enable the module (if necessary, specify a new active profile)
 restart <MODULE> [PROFILE]  Restart the module (if necessary, specify a new active profile)
@@ -141,7 +139,7 @@ Other commands:
 
 convert <DOMAIN>            Convert domain name from/to Punycode
 domains                     Show information about domains
-exit                        Shutting down the program
+exit                        Shutting down the program (the current environment will be reset)
 initssl                     Generate and install a root certificate (CA)
 log     <MODULE|main>  [N]  Show module/program log (last N lines, by default: 10)
 modules                     Show information about modules
@@ -149,7 +147,7 @@ sysprep [silent|ssd]        Launch the Operating System Preparation tool
                             Add the "silent" flag to start the system preparation in silent mode
                             The "ssd" flag is similar to "silent" (but with SSD settings optimized)
                             Preparation in silent mode occurs automatically and without tracking
-                            progress, and after the procedure is completed, a reboot will be performed!
+                            progress, and after its completion, a reboot will be performed!
                             To start the silent preparation process without a confirmation request
                             from Windows, the console must be started with Administrator rights
 version                     Show information about the program version
@@ -159,7 +157,7 @@ Usage examples:
 osp exit & ospanel          Restarting the program
 osp use PostgreSQL-9.6      Using the PostgreSQL-9.6 module environment in the console
 osp on bind myprofile       Enabling the Bind module with changing the settings profile to MyProfile
-osp restart mysql-8.0       Restarting the MySQL-8.0 module (the module name is accepted in any case)
+osp restart mysql-8.0       Restarting the MySQL-8.0 module (module name is accepted in any case)
 osp log main 20             Output to the console of the last 20 lines from the program log
 osp reset & osp add git     Combining the system environment with the Git environment
 ```
