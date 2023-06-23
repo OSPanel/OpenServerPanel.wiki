@@ -187,7 +187,7 @@ The section contains the main settings of the program.
 | `hosts_file` | Use the HOSTS file (`on`/`off`). If disabled, the following features will become unavailable: using module names as domains (connection will be possible only by IP), using local domains (localhost only), including using a local domain to access the control panel (see `domain`).<br><br>Default value: `on` |
 | `hosts_file_encoding` | Encoding of the HOSTS file. Acceptable encoding values: `UTF8`, `ANSI`, `ASCII`.<br><br>Default value: `UTF8` |
 | `lang` | The language of the program. As a value, use the name of any language file from the directory `.\system\lang`.<br><br>You can use the value `auto` (default), in this case the system language will be used (if there is such a language file). |
-| `terminal_ansi_fix` | Activation of support for ANSI color management codes in the console (`on`/`off`/`auto`). By default, the value `auto` is used:<br><br>- The fix is applied only to systems based on Windows 7, Windows 8, Windows 10 up to version 1903 and is not applied to newer versions of Windows, because they already have support for ANSI codes.<br>- The fix does not apply to some advanced terminal emulators: Windows Terminal, ConEmu and Cmder. |
+| `terminal_ansi_fix` | Activation of support for ANSI color management codes in the console (`on`/`off`/`auto`). By default, the value `auto` is used:<br><br>- The fix is applied only to systems based on Windows 7, Windows 8, Windows 10 up to version 1903 (inclusive) and is not applied to newer versions of Windows, because they already have support for ANSI codes.<br>- The fix does not apply to some advanced terminal emulators: Windows Terminal, ConEmu and Cmder. |
 
 ### Section `[menu]` ###
 
