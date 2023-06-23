@@ -91,9 +91,11 @@ Directory structure
     │   │   │   └── settings.ini  # Module settings for the Default profile
     │   │   └── module.ini        # Basic module settings (on/off + profile name)
     │   ├── domains.ini           # Domain settings
+    │   ├── menu.ini              # Menu settings
     │   └── program.ini           # Program settings
     ├── data                      # Data storage (databases, etc.)
     ├── home                      # User projects (domains)
+    ├── licenses                  # Licenses for third-party components
     ├── logs                      # Log files
     ├── modules                   # Modules
     │   └── <module_name>         # Main module directory
