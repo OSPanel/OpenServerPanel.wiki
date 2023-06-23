@@ -8,7 +8,7 @@ Open Server Panel is an advanced analog of such WAMP assemblies like Xampp, Denw
 
 Open Server Panel can work without installation, only preliminary preparation of the system is required. This means that you can safely transfer the program directory to any place on the disk or even copy it to another computer. The package already includes a tool for preparing Windows to work with the Open Server Panel — [System Preparation Tool](https://github.com/OSPanel/SysPrepTool).
 
-The software package can be managed through two control panels: the web interface and the command line interface (CLI). Both control panels interact with the program via the API over the HTTP protocol, while the program itself works unnoticed by the user.
+The software package can be managed via the web interface (in development), the command line interface (CLI), as well as using the tray menu.
 
 Features
 ------------
