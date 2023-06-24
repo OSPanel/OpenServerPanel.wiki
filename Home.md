@@ -285,7 +285,7 @@ The following template variables are available:
 | `{root_drive}` | Root directory disk |
 | `{root_path}` | The path to the root directory of the program |
 
-Program menu
+Menu Settings
 ------------
 
 Using the program menu, you can perform some of the basic settings (selecting the PHP version, selecting a profile, etc.) and commands (restarting modules, launching shell, etc.).
