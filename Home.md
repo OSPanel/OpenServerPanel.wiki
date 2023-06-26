@@ -348,7 +348,7 @@ hide                 = on
 command              = "{default_browser}" https://google.com
 ```
 
-Options: /c — run Command and then terminate, /k — run Command and then remain open, at the CMD prompt.
+Options: `/c` — run Command and then terminate, `/k` — run Command and then remain open, at the CMD prompt.
 
 Configuring Modules
 ------------
