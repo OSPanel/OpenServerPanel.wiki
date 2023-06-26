@@ -348,6 +348,8 @@ hide                 = on
 command              = "{default_browser}" https://google.com
 ```
 
+Options: /c — run Command and then terminate, /k — run Command and then remain open, at the CMD prompt.
+
 Configuring Modules
 ------------
 The settings of any of the modules in the Open Server Panel are set in the file `.\config\<module name>\<profile name>\settings.ini`. By default, the `Default` profile is used. The name of the working profile is set via the program control panel.<br><br>A backup copy of the original settings and the original configuration files of the module is stored in the directory `.\modules\<module_name>\ospanel_data\original` and in the future will be used in the control panel for the function of restoring the original configuration.
