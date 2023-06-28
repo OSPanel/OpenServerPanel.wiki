@@ -290,7 +290,7 @@ Menu Settings
 
 Using the program menu, you can perform some of the basic settings (selecting the PHP version, selecting a profile, etc.) and commands (restarting modules, launching shell, etc.).
 
-:information_source: **Attention!** When changing the current PHP version of the domain or the current settings profile of the module, the affected modules are automatically initialized or restarted! Keep this in mind if any long-term operation is being performed on the server at the time of changing the settings.
+:information_source: **Attention!** Along with changing the current PHP version of the domain or the current settings profile of the module, the affected modules are automatically initialized or restarted using the menu! Keep this in mind if any long-term operation is being performed on the server at the time of changing the settings.
 
 The menu configuration is located in the file `.\config\menu.ini`, you can also create additional menu items there. To create a new menu item, add a new section with the name of the item and its settings to this file. To apply the changes, you need to restart the program.
 
