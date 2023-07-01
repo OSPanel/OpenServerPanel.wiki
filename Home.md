@@ -197,6 +197,7 @@ The section contains the settings of the program menu.
 
 | Parameter | Description |
 | :---: | :--- |
+| `group_projects_by_tld` | Use grouping by domain zone in the projects menu<br><br>Default value: `off` |
 | `show_projects` | Show the project management menu<br><br>Default value: `on` |
 | `show_modules` | Show the module management menu<br><br>Default value: `on` |
 | `show_modules_in_groups` | Group modules in the menu<br><br>Default value: `on` |
