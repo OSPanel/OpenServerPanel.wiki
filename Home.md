@@ -340,7 +340,7 @@ In addition to template variables for the `command` and `work_directory` paramet
 ```
 [domains\Open in PHPStrom]
 
-command              = "%COMSPEC%" /c "osp reset init silent & osp project {host} & start "" "C:\Program Files\JetBrains\PhpStorm 2018.2\bin\phpstorm64.exe" "{host_root_dir}""
+command              = "%COMSPEC%" /c "osp project {host} & start "" "C:\Program Files\JetBrains\PhpStorm 2018.2\bin\phpstorm64.exe" "{host_root_dir}""
 hide                 = on
 
 [My Bookmarks\Search\Google]
