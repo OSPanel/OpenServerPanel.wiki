@@ -561,13 +561,13 @@ For those scripts and software that check the correctness of the domain name, yo
 
 ### Working in the console ###
 
-For all modules in the Open Server Panel, the environment variables have been pre-configured, and the shell/cli shell, if any, can be quickly launched. To launch the shell/cli shell of a module (if available), it is not necessary to activate or attach its environment, it is enough to use the command `osp shell ...`.
+All modules in the Open Server Panel have pre-configured environment variables, as well as the ability to quickly launch the shell/cli, if any. To launch the shell/cli of a module (if available), it is not necessary to activate or attach its environment, it is enough to use the command `osp shell ...`.
 
-To switch between web projects in the console, create a new environment each time using separate `osp use ...` and `osp add ...` commands is not necessary, it is enough to use the command `osp project ...`, which immediately activates the project environment (the domain engine module + modules specified in the variable `project_add_modules`) and performs a transition to its root directory.
+To switch between web projects in the console, it is enough to use the command `osp project ...`, which immediately activates the project environment (PHP domain module + modules specified in the variable `project_add_modules`) and performs a transition to its root directory.
 
 PHP modules are combined, they combine Apache and PHP, and also use the Perl module environment, so when activating the environment of any PHP module, Apache and Perl utilities will also be available to you.
 
-Working in the console, modules of different types can be easily combined into one common environment with the command `osp add ...`. When combining module environments and matching variable names in such a combined environment, the value of the variable of the module that is connected last becomes final (except for the PATH variable, whose values are combined).
+When working with the console, the current environment is always displayed in the window title (or in the tab name), for example: `PHP-8.0 + Git | Open Server Panel`. Modules of different types can be easily combined into one common environment with the command `osp add ...`. When combining among modules and matching variable names in such a combined environment, the value of the variable of the module that is connected last becomes final (except for the PATH variable, whose values are combined).
 
 Example of enabling multiple modules:
 
