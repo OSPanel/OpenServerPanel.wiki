@@ -631,6 +631,66 @@ composer require phalcon/zephir
 zephir help
 ```
 
+### How to create modules ###
+
+Before creating your first module, let's look at its intended structure. The minimum file structure of any module looks like this:
+
+    .
+    ├── data
+    │   └── <имя_модуля>              # Module data storage (optional directory)
+    └── modules
+        └── <имя_модуля>              # The main directory of the module
+            └── ospanel_data          # Service files (source files of settings and configs)
+                ├── default           # Directory of the initial profile (source)
+                │   ├── templates     # Directory for placing templates
+                │   └── settings.ini  # Module settings file
+                └── module.dat        # Descriptive module file
+
+Now you can create your own module using the above example directory structure.
+
+All manipulations for the initial configuration of the module must be performed in the directory `.\modules\<module_name>\ospanel_data\default`. Later, when your module is launched for the first time, this directory will be copied to `.\config\<module_name>`, where users will be able to work with the module's settings and template configs in normal mode.
+
+:warning: **Warning!** Never use the directory `.\modules\<module_name>\ospanel_data\default` for everyday work, because it won't have any effect. This directory is the repository of the original profile and is no longer used by the program. In the future, it will be used to restore the original profile when resetting the module settings.
+
+In order for the program to see the module you created, you need to create and fill in its descriptive file `module.dat`:
+
+| Variable | Description |
+| :---: | :--- |
+| `architecture` | Module architecture: `x64` or `x86` |
+| `category` | Module category (you can use categories of other modules or come up with your own) |
+| `class` | Module class (you can use classes of other modules or come up with your own) |
+| `ipv6_support` | IPv6 support: `yes` or `no` |
+| `ip_separator` | The sign of the IP address separator in the module configs (if multiple IP addresses are supported) |
+| `license` | Link to the module license |
+| `license_type` | Module license designation |
+| `min_windows_ver` | The minimum version of Windows supported by the module (see the list of versions below) |
+| `timestamp` | Timestamp of the release date/time of this version of the module |
+| `version` | Module version |
+
+When filling in the value of the variable `min_windows_ver`, follow the following table:
+
+| Version number | Traditional designation |
+| :---: | :--- |
+| `6.1.7601` | Windows 7 SP1 |
+| `6.2.9200` | Windows 8 |
+| `6.3.9600` | Windows 8.1 |
+| `10.0.10240` | Windows 10 1507 |
+| `10.0.10586` | Windows 10 1511 |
+| `10.0.14393` | Windows 10 1607 |
+| `10.0.15063` | Windows 10 1703 |
+| `10.0.16299` | Windows 10 1709 |
+| `10.0.17134` | Windows 10 1803 |
+| `10.0.17763` | Windows 10 1809 |
+| `10.0.18362` | Windows 10 1903 |
+| `10.0.18363` | Windows 10 1909 |
+| `10.0.19041` | Windows 10 2004 |
+| `10.0.19042` | Windows 10 20H2 |
+| `10.0.19043` | Windows 10 21H1 |
+| `10.0.19044` | Windows 10 21H2 |
+| `10.0.19045` | Windows 10 22H2 |
+| `10.0.22000` | Windows 11 21H2 |
+| `10.0.22621` | Windows 11 22H2 |
+
 Third-party extensions
 ------------
 We have added 104 PHP extensions and 14 Apache extensions from third-party developers to the distribution. All these extensions are disabled by default, to activate the extension, it is enough to comment it out in the Apache/PHP configuration template and restart the Apache/PHP module.
