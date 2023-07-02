@@ -70,13 +70,15 @@ Run the program and make sure that in the [notification area](https://en.wikiped
 
 ### Step #4 ###
 
-If during the installation (unpacking) of the program you missed the launch of the System Preparation Tool, then after launching the program, click on its icon in the notification area and launch the System Preparation Tool by selecting the menu item `System Preparation Tool`, this can also be done by launching the CLI interface and executing the `osp sysprep` command there. Prepare the system and be sure to restart the computer. After restarting the computer, the program is ready for use, you can activate the necessary modules.
+If during the installation (unpacking) of the program you missed the creation of the root CA certificate, then after launching the program, click on its icon in the notification area, launch the command line interface and execute the `osp initssl` command there.
+
+If during the installation (unpacking) of the program you missed the launch of the System Preparation Tool, then after launching the program, click on its icon in the notification area and launch the System Preparation Tool by selecting the menu item `System Preparation Tool`, this can also be done by launching the command line interface and executing the `osp sysprep` command there. Prepare the system and be sure to restart the computer. After restarting the computer, the program is ready for use, you can activate the necessary modules.
 
 :information_source: **Attention!** Without system preparation using the System Preparation Tool, the correct operation of the Open Server Panel on your computer will be impossible! 
 
 ### Step #5 ###
 
-Launch the Open Server Panel and open the command line interface. If, after launching the CLI interface, the console displays the message `The system cannot write to the specified device`, then set a font compatible with UTF-8 encoding in the console settings (for example: Consolas) and restart the CLI interface.
+Launch the Open Server Panel and open the command line interface. If, after launching the CLI, the console displays the message `The system cannot write to the specified device`, then set a font compatible with UTF-8 encoding in the console settings (for example: Consolas) and restart the command line interface.
 
 **Done!**
 
