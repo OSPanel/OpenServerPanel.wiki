@@ -653,7 +653,7 @@ All manipulations for the initial configuration of the module must be performed 
 
 :warning: **Warning!** Never use the directory `.\modules\<module_name>\ospanel_data\default` for everyday work, because it won't have any effect. This directory is the repository of the original profile and is no longer used by the program. In the future, it will be used to restore the original profile when resetting the module settings.
 
-In order for the program to see the module you created, you need to create and fill in its descriptive file `module.dat`:
+In order for the program to see the module you created, you need to create and fill in its descriptive file `module.dat`. The file format is similar to the format of .ini files, in it you need to create a section `[main]` with the following parameters:
 
 | Variable | Description |
 | :---: | :--- |
