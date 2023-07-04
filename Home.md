@@ -82,6 +82,8 @@ Launch the Open Server Panel and open the command line interface. If, after laun
 
 **Done!**
 
+If you forgot to install any modules, then you can always reinstall them by running the Open Server Panel installer again.
+
 Directory structure
 ------------
     .
@@ -168,7 +170,7 @@ osp reset & osp add git     Combining the system environment with the Git enviro
 
 ### Service arguments ###
 
-For the commands `osp add`, `asp project`, `sp reset` and `osp use`, you can use the third argument `osp silent`, which suppresses the output of all informational messages except warnings and error messages.
+For the commands `osp add ...`, `osp project ...`, `osp reset`, `osp reset init` and `osp use ...` you can use an additional argument `silent`, which suppresses the output of all informational messages except warnings and error messages.
 
 For the `osp reset init` command, `noprint` can be used as the third argument instead of `silent` (do not output information about the environment).
 
