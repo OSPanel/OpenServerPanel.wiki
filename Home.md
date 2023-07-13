@@ -395,6 +395,7 @@ The following template variables are available:
 | Variable | Description |
 | :---: | :--- |
 | `{module_name}` | Module name |
+| `{profile_name}` | Name of the active module settings profile |
 | `{root_dir}` | The root directory of the program (full path) |
 | `{root_drive}` | Root directory disk |
 | `{root_path}` | The path to the root directory of the program |
@@ -420,6 +421,7 @@ The following template variables are available:
 | Variable | Description |
 | :---: | :--- |
 | `{module_name}` | Module name |
+| `{profile_name}` | Name of the active module settings profile |
 | `{root_dir}` | The root directory of the program (full path) |
 | `{root_drive}` | Root directory disk |
 | `{root_path}` | The path to the root directory of the program |
@@ -453,7 +455,8 @@ The following template variables are available:
 
 | Variable | Description |
 | :---: | :--- |
-| `{ module_name}` | Module name |
+| `{module_name}` | Module name |
+| `{profile_name}` | Name of the active module settings profile |
 | `{root_dir}` | The root directory of the program (full path) |
 | `{root_drive}` | Root directory disk |
 | `{root_path}` | The path to the root directory of the program |
@@ -465,6 +468,7 @@ In the source code of template files described in similar sections, you can use 
 | Variable | Description |
 | :---: | :--- |
 | `{module_name}` | Module name |
+| `{profile_name}` | Name of the active module settings profile |
 | `{root_dir}` | The root directory of the program (full path) |
 | `{root_drive}` | Root directory disk |
 | `{root_path}` | The path to the root directory of the program |
