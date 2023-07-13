@@ -357,8 +357,9 @@ Options: `/c` — run Command and then terminate, `/k` — run Command and then 
 Configuring Modules
 ------------
 The settings of any of the modules in the Open Server Panel are set in the file `.\config\<module name>\<profile name>\settings.ini`. By default, the `Default` profile is used. The name of the working profile is set via the program control panel.<br><br>A backup copy of the original settings and the original configuration files of the module is stored in the directory `.\modules\<module_name>\ospanel_data\default` and in the future will be used in the control panel for the function of restoring the original configuration.
-<br><br>You can create additional module settings profiles yourself. To create a new profile, for example `MyProfile`, it is enough to create a copy of the directory of any other existing profile of the selected module, for example by copying the directory of the original profile `.\config\<modulename>\Default` to `.\config\<modulename>\MyProfile`. Valid characters in the profile name are: `A-Za-z0-9-+_.`. Using your own profiles can be useful in a number of cases, for example, when you need to test a new module configuration or you just want to experiment.
-<br><br>
+
+You can create additional module settings profiles yourself. To create a new profile, for example `MyProfile`, it is enough to create a copy of any existing profile of the selected module, for example by copying the directory of the original profile `.\config\<module_name>\Default` to `.\config\<module_name>\MyProfile`. If the module works with data in the `.\data` directory, then you will need to create a directory with data for the new profile, for example by copying the directory of the original profile `.\data\<module_name>\Default` to `.\data\<module_name>\MyProfile`. Instead of copying an existing profile, you can also use the original module settings and data storage (`.\modules\<module_name>\ospanel_data\default` and`.\modules\<module_name>\ospanel_data\default_data` respectively).
+
 :information_source: **Attention!** To apply the changes, the module must be restarted/reinitialized.
 <br><br>:warning: **Warning!** Do not edit the module's basic settings file `.\config\<module_name>\module.ini`. The process of working with it is fully automated and does not require user intervention.
 
