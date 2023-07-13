@@ -356,7 +356,7 @@ Options: `/c` — run Command and then terminate, `/k` — run Command and then 
 
 Configuring Modules
 ------------
-The settings of any of the modules in the Open Server Panel are set in the file `.\config\<module name>\<profile name>\settings.ini`. By default, the `Default` profile is used. The name of the working profile is set via the program control panel.<br><br>A backup copy of the original settings and the original configuration files of the module is stored in the directory `.\modules\<module_name>\ospanel_data\original` and in the future will be used in the control panel for the function of restoring the original configuration.
+The settings of any of the modules in the Open Server Panel are set in the file `.\config\<module name>\<profile name>\settings.ini`. By default, the `Default` profile is used. The name of the working profile is set via the program control panel.<br><br>A backup copy of the original settings and the original configuration files of the module is stored in the directory `.\modules\<module_name>\ospanel_data\default` and in the future will be used in the control panel for the function of restoring the original configuration.
 <br><br>You can create additional module settings profiles yourself. To create a new profile, for example `MyProfile`, it is enough to create a copy of the directory of any other existing profile of the selected module, for example by copying the directory of the original profile `.\config\<modulename>\Default` to `.\config\<modulename>\MyProfile`. Valid characters in the profile name are: `A-Za-z0-9-+_.`. Using your own profiles can be useful in a number of cases, for example, when you need to test a new module configuration or you just want to experiment.
 <br><br>
 :information_source: **Attention!** To apply the changes, the module must be restarted/reinitialized.
@@ -651,15 +651,16 @@ Before creating your first module, let's look at its intended structure. The min
                 ├── default           # Directory of the initial profile (source)
                 │   ├── templates     # Directory for placing templates
                 │   └── settings.ini  # Module settings file
+                ├── default_data      # Directory with initial profile data (if required)
                 └── module.dat        # Descriptive module file
 
 Now you can create your own module using the above example directory structure.
 
-All manipulations for the initial configuration of the module must be performed in the directory `.\modules\<module_name>\ospanel_data\default`. Later, when your module is launched for the first time, this directory will be copied to `.\config\<module_name>`, where users will be able to work with the module's settings and template configs in normal mode.
+The settings file `settings.ini` must be created in the directory `.\modules\<new_module_name>\ospanel_data\default`, and the configuration file templates must be placed in the directory `.\modules\<new_module_name>\ospanel_data\default\templates`. Place the initial data, if any (for example databases), in the directory `.\modules\<new_module_name>\ospanel_data\default_data`.
 
-:warning: **Warning!** Never use the directory `.\modules\<module_name>\ospanel_data\default` for everyday work, because it won't have any effect. This directory is the repository of the original profile and is no longer used by the program. In the future, it will be used to restore the original profile when resetting the module settings.
+:warning: **Warning!** Never use directories `.\modules\<new_module_name>\ospanel_data\default` and `.\modules\<new_module_name>\ospanel_data\default_data` for everyday work, because it won't have any effect. These directories are the repository of the original profile and are no longer used by the program. In the future, they will be used to restore the original profile when resetting the module settings.
 
-In order for the program to see the module you created, you need to create and fill in its descriptive file `module.dat`. The file format is similar to the format of .ini files, in it you need to create a section `[main]` with the following parameters:
+You also need to create and fill in a descriptive module file `.\modules\<new_module_name>\ospanel_data\module.dat`. The file format is similar to the format of .ini files, in it you need to create a section `[main]` with the following parameters:
 
 | Variable | Description |
 | :---: | :--- |
@@ -697,6 +698,8 @@ When filling in the value of the variable `min_windows_ver`, follow the followin
 | `10.0.19045` | Windows 10 22H2 |
 | `10.0.22000` | Windows 11 21H2 |
 | `10.0.22621` | Windows 11 22H2 |
+
+When everything is ready, create the `.\config\<new_module_name>\default` directory and copy the contents of the `.\modules\<new_module_name>\ospanel_data\default` directory there. If your module has initial data, then create the `.\data\<new_module_name>\default` directory and copy the contents of the `.\modules\<new_module_name>\ospanel_data\default_data` directory there. Now you can restart the program so that it sees the module you created.
 
 Third-party extensions
 ------------
