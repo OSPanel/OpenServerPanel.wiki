@@ -335,7 +335,7 @@ The following template variables are available for the `command` and `work_direc
 | `{host_engine}` | Domain PHP module |
 | **Special variables** | Available only when the section name starts with `modules` or `modules\module_name` |
 | `{module_name}` | Module name |
-| `{module_profile_name}` | Name of the current module settings profile |
+| `{profile_name}` | Name of the current module settings profile |
 
 In addition to template variables for the `command` and `work_directory` parameters you can use any Windows environment variables, for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` и т.д.
 
