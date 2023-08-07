@@ -166,7 +166,7 @@ osp use PostgreSQL-9.6      Using the PostgreSQL-9.6 module environment in the c
 osp on bind myprofile       Enabling the Bind module with changing the settings profile to MyProfile
 osp restart mysql-8.0       Restarting the MySQL-8.0 module (module name is accepted in any case)
 osp log main 20             Output to the console of the last 20 lines from the program log
-osp reset & osp add git     Combining the system environment with the Git environment
+osp reset & osp add bind    Combining the system environment with the Bind environment
 ```
 
 ### Service arguments ###
@@ -512,7 +512,7 @@ Be sure to set strong passwords for all users (if the module has such an opportu
 
 ### Types of modules ###
 
-The Open Server Panel includes active (startup) and passive (non-startup) modules. Passive modules (Git, Perl, etc.) are used as add-ons for active modules or for the working environment in the console.
+The Open Server Panel includes active (startup) and passive (non-startup) modules. Passive modules (Perl) are used as add-ons for active modules or for the working environment in the console.
 
 Any modules can be turned on in parallel and do not interfere with each other's work in any way. Each module has its own Windows-isolated environment and does not conflict with other similar software on your system. In parallel, even modules of the same type can be enabled, for example: MySQL-5.5 and MySQL-8.0.
 
@@ -578,7 +578,7 @@ To switch between web projects in the console, it is enough to use the command `
 
 PHP modules are combined, they combine Apache and PHP, and also use the Perl module environment, so when activating the environment of any PHP module, Apache and Perl utilities will also be available to you.
 
-When working with the console, the current environment is always displayed in the window title (or in the tab name), for example: `PHP-8.0 + Git | Open Server Panel`. Modules of different types can be easily combined into one common environment with the command `osp add ...`. When combining among modules and matching variable names in such a combined environment, the value of the variable of the module that is connected last becomes final (except for the PATH variable, whose values are combined).
+When working with the console, the current environment is always displayed in the window title (or in the tab name), for example: `PHP-8.0 + MySQL-5.7 | Open Server Panel`. Modules of different types can be easily combined into one common environment with the command `osp add ...`. When combining among modules and matching variable names in such a combined environment, the value of the variable of the module that is connected last becomes final (except for the PATH variable, whose values are combined).
 
 Example of enabling multiple modules:
 
