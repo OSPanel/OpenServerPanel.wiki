@@ -653,8 +653,8 @@ Before creating your first module, let's look at its intended structure. The min
         └── <имя_модуля>              # The main directory of the module
             └── ospanel_data          # Service files (source files of settings and configs)
                 ├── default           # Directory of the initial profile (source)
-                │   ├── templates     # Directory for placing templates
-                │   └── settings.ini  # Module settings file
+                │   ├── settings.ini  # Module settings file
+                │   └── templates     # Directory for placing templates
                 ├── default_data      # Directory with initial profile data (if required)
                 ├── module.dat        # Descriptive module file
                 └── lang              # Directory for placing language files (English.ini, Russian.ini, etc.)
