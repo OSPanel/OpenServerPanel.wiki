@@ -187,13 +187,15 @@ Program and module settings (global options) are set in the file `.\config\progr
 The section contains the main settings of the program.
 | Parameter | Description |
 | :---: | :--- |
-| `domain` | The local domain of the API and web interface. If the use of the HOSTS file is enabled, then the web interface will be available in the browser on the specified domain.<br>If a VPN/proxy is used in the browser, then an exception for this domain must be set in the VPN/proxy settings.<br><br>Default value: `ospanel` |
-| `ip` | IP address of the API and web interface. If a VPN/proxy is used in the browser, then an exception must be set for this IP in the VPN/proxy settings.<br><br>Default value: `127.127.127.127` |
-| `port` | API and Web interface port. The program will not be able to run if such a port is already in use.<br><br>Default value: `80` |
+| `api_domain` | The local domain of the API and web interface. If the use of the HOSTS file is enabled, then the web interface will be available in the browser on the specified domain.<br>If a VPN/proxy is used in the browser, then an exception for this domain must be set in the VPN/proxy settings.<br><br>Default value: `ospanel` |
+| `api_ip` | IP address of the API and web interface. If a VPN/proxy is used in the browser, then an exception must be set for this IP in the VPN/proxy settings.<br><br>Default value: `127.127.127.127` |
+| `api_port` | API and Web interface port. The program will not be able to run if such a port is already in use.<br><br>Default value: `80` |
 | `clear_dns_cache` | Clear the DNS system cache when changing the HOSTS file (`on`/`off`). Disable this option only if you have manually made changes to the HOST file, cleared the DNS cache and no longer plan to make changes to the program and modules settings. You can also disable this option if you use a single domain — localhost.<br><br>Default value: `on` |
 | `hosts_file` | Use the HOSTS file (`on`/`off`). If disabled, the following features will become unavailable: using module names as domains (connection will be possible only by IP), using local domains (localhost only), including using a local domain to access the control panel (see `domain`).<br><br>Default value: `on` |
 | `hosts_file_encoding` | Encoding of the HOSTS file. Acceptable encoding values: `UTF8`, `ANSI`, `ASCII`.<br><br>Default value: `UTF8` |
 | `lang` | The language of the program. As a value, use the name of any language file from the directory `.\system\lang`.<br><br>You can use the value `auto` (default), in this case the system language will be used (if there is such a language file). |
+| `log_max_filesize` | Maximum log size (`0` — disables the limit). The option sets limits for the following logs: program, api and mail server. If the size of any log exceeds the specified one, then the file of such a log will be automatically recreated.<br><br>The following designations are acceptable: `B` — bytes, `K` — kilobytes, `M` — megabytes, `G` — gigabytes, `T` — terabytes. To force the logs to be cleared at each start, set the value to `1` (`B` bytes are applied to numbers without symbols). |
+| `smtp_port` | Port of the built-in mail server.<br><br>Default value: `25` |
 | `terminal_ansi_fix` | Activation of support for ANSI color management codes in the console (`on`/`off`/`auto`). By default, the value `auto` is used:<br><br>- The fix is applied only to systems based on Windows 7, Windows 8, Windows 10 up to version 1903 (inclusive) and is not applied to newer versions of Windows, because they already have support for ANSI codes.<br>- The fix does not apply to some advanced terminal emulators: Windows Terminal, ConEmu and Cmder. |
 
 ### Section `[menu]` ###
@@ -484,16 +486,17 @@ In the source code of template files described in similar sections, you can use 
 | `{terminal_codepage}` | Console encoding |
 | `{time_zone}` | Time zone in Etc/GMT format |
 | **Service variables** | Only for module writing specialists |
+| `{active_modules_list}` | List of available active modules (separated by a colon) |
+| `{api_domain}` | API domain |
 | `{cmd_api_url}` | URL for accessing the API via the command line interface |
-| `{web_api_url}` | URL for accessing the API via the web interface |
-| `{web_panel_url}` | URL of the web interface |
 | `{environment}` | Module environment generation block (Batch script format) |
 | `{lang_N}` | A text string with the number (N) from the language file (currently used language) |
 | `{modules_list}` | List of available modules (separated by a colon) |
-| `{active_modules_list}` | List of available active modules (separated by a colon) |
-| `{passive_modules_list}` | List of available passive modules (separated by a colon) |
 | `{osp_version}` | Program version |
 | `{osp_version_datetime}` | Release date of the version (compilation date) |
+| `{passive_modules_list}` | List of available passive modules (separated by a colon) |
+| `{web_api_url}` | URL for accessing the API via the web interface |
+| `{web_panel_url}` | URL of the web interface |
 | `{windows_environment}` | Windows environment (original, formed at the time of the program launch) |
 
 Working with modules
@@ -709,7 +712,7 @@ When everything is ready, create the `.\config\<new_module_name>\default` direct
 
 Third-party extensions
 ------------
-We have added 104 PHP extensions and 14 Apache extensions from third-party developers to the distribution. All these extensions are disabled by default, to activate the extension, it is enough to comment it out in the Apache/PHP configuration template and restart the Apache/PHP module.
+We have added 118 PHP extensions and 14 Apache extensions from third-party developers to the distribution. All these extensions are disabled by default, to activate the extension, it is enough to comment it out in the Apache/PHP configuration template and restart the Apache/PHP module.
 
 ### PHP extensions ###
 
@@ -717,14 +720,14 @@ If an extension is not available for a certain version of PHP, it means that the
 
 | | Extension | PHP&nbsp;7.1<br><sub>VC14/TS</sub> | PHP&nbsp;7.2<br><sub>VC15/TS</sub> | PHP&nbsp;7.3<br><sub>VC15/TS</sub> | PHP&nbsp;7.4<br><sub>VC15/TS</sub> | PHP&nbsp;8.0<br><sub>VS16/TS</sub> | PHP&nbsp;8.1<br><sub>VS16/TS</sub> | PHP&nbsp;8.2<br><sub>VS16/TS</sub>
 :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---:
-[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php-amqp/php-amqp) | [amqp](https://pecl.php.net/package/amqp) | 1.9.4 | 1.10.2 | 1.11.0 | 1.11.0 | 1.11.0 | 1.11.0 | 2.0.0
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php-amqp/php-amqp) | [amqp](https://pecl.php.net/package/amqp) | 1.9.4 | 1.10.2 | 1.11.0 | 1.11.0 | 1.11.0 | 1.11.0 | 2.0.1
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/krakjoe/apcu) | [apcu](https://pecl.php.net/package/APCu) | 5.1.19 | 5.1.19 | 5.1.19 | 5.1.19 | 5.1.23 | 5.1.23 | 5.1.23
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/m6w6/ext-apfd) | [apfd](https://pecl.php.net/package/apfd) | 1.0.3 | 1.0.3 | 1.0.3 | 1.0.3 | 1.0.3 | 1.0.3 | 1.0.3
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/nikic/php-ast) | [ast](https://pecl.php.net/package/ast) | 1.0.16 | 1.1.1 | 1.1.1 | 1.1.1 | 1.1.1 | 1.1.1 | 1.1.1
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/awslabs/aws-crt-php) | [awscrt](https://pecl.php.net/package/awscrt) | | | | | 1.1.0 | 1.1.0 | 1.1.0
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-numbers-bitset) | [bitset](https://pecl.php.net/package/Bitset) | 3.0.1 | 3.0.1 | 3.0.1 | 3.0.1 | 3.0.1 | 3.0.1 |
 [![Blackfire.io](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/link.png)](https://www.blackfire.io/) | [blackfire](https://www.blackfire.io/) | 1.88.1 | 1.88.1 | 1.88.1 | 1.88.1 | 1.88.1 | 1.88.1 | 1.88.1
-[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/kjdev/php-ext-brotli) | [brotli](https://github.com/kjdev/php-ext-brotli) | 0.13.1 | 0.13.1 | 0.13.1 | 0.13.1 | 0.13.1 | 0.13.1 | 0.13.1
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/kjdev/php-ext-brotli) | [brotli](https://github.com/kjdev/php-ext-brotli) | 0.13.1 | 0.13.1 | 0.13.1 | 0.13.1 | 0.14.2 | 0.14.0 | 0.14.0
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/krakjoe/cmark) | [cmark](https://pecl.php.net/package/cmark) | 1.1.0 | 1.1.0 | 1.1.0 |   |   |   |
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/krakjoe/componere) | [componere](https://pecl.php.net/package/componere) | 3.1.1 | 3.1.2 | 3.1.2 | 3.1.2 |   |   |
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github-blue.png)](https://github.com/couchbase/php-couchbase) | [couchbase](https://pecl.php.net/package/couchbase) | 2.6.0 | 2.6.0 | 2.6.0 | 3.2.2 | 3.2.2 | 3.2.2 |
@@ -762,7 +765,7 @@ If an extension is not available for a certain version of PHP, it means that the
 [![phabricator.wikimedia.org](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/link.png)](https://phabricator.wikimedia.org/diffusion/MLUS/repository/master/) | [luasandbox](https://pecl.php.net/package/LuaSandbox) | | | 4.0.2 | 4.0.2 | 4.0.2 | 4.0.2 |
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/kjdev/php-ext-lz4) | [lz4](https://github.com/kjdev/php-ext-lz4) | 0.4.3 | 0.4.3 | 0.4.3 | 0.4.3 | 0.4.3 | 0.4.3 | 0.4.3
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-file_formats-lzf) | [lzf](https://pecl.php.net/package/lzf) | 1.6.8 | 1.6.8 | 1.6.8 | 1.6.8 | 1.6.8 | 1.6.8 | 1.6.8
-[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-mail-mailparse) | [mailparse](https://pecl.php.net/package/mailparse) | 3.1.3 | 3.1.3 | 3.1.5 | 3.1.5 | 3.1.5 | 3.1.6 | 3.1.6
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-mail-mailparse) | [mailparse](https://pecl.php.net/package/mailparse) | 3.1.3 | 3.1.3 | 3.1.5 | 3.1.5 | 3.1.7 | 3.1.7 | 3.1.7
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/maxmind/MaxMind-DB-Reader-php) | [maxminddb](https://pecl.php.net/package/maxminddb) | 1.6.0 | 1.11.0 | 1.11.0 | 1.11.0 | 1.11.0 | 1.11.0 | 1.11.0
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-encryption-mcrypt) | [mcypt](https://pecl.php.net/package/mcrypt) | built-in | 1.0.5 | 1.0.5 | 1.0.5 | 1.0.6 | 1.0.6 | 1.0.6
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/websupport-sk/pecl-memcache) | [memcache](https://pecl.php.net/package/memcache) | 4.0.5.2 | 8.2 | 8.2 | 8.2 | 8.2 | 8.2 | 8.2
@@ -789,8 +792,9 @@ If an extension is not available for a certain version of PHP, it means that the
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/m6w6/ext-raphf) | [raphf](https://pecl.php.net/package/raphf) | 2.0.1 | 2.0.1 | 2.0.1 | 2.0.1 | 2.0.1 | 2.0.1 | 2.0.1
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/cataphract/php-rar) | [rar](https://pecl.php.net/package/rar) | 4.2.0 | 4.2.0 | 4.2.0 | 4.2.0 | 4.2.0 | 4.2.0 | 4.2.0
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/arnaud-lb/php-rdkafka) | [rdkafka](https://pecl.php.net/package/rdkafka) | 3.1.2 | 4.1.2 | 5.0.2 | 5.0.2 | 5.0.2 | 6.0.1 | 6.0.3
-[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/phpredis/phpredis) | [redis](https://pecl.php.net/package/redis) | 5.3.7 | 6.0.0 | 6.0.0 | 6.0.0 | 6.0.0 | 6.0.0 | 6.0.0
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/phpredis/phpredis) | [redis](https://pecl.php.net/package/redis) | 5.3.7 | 6.0.0 | 6.0.0 | 6.0.0 | 6.0.1 | 6.0.0 | 6.0.0
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/pmjones/ext-request) | [request](https://pecl.php.net/package/request) | 1.0.0b2 | 1.0.0b2 | 2.0.0 | 2.0.0 | 2.0.0 | 2.0.0 | 2.0.0
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/rindow/rindow-openblas) | rindow_openblas |   | 0.3.0 | 0.3.0 | 0.3.0 | 0.3.0 | 0.3.0 | 0.3.0
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/krakjoe/sandbox) | [sandbox](https://pecl.php.net/package/sandbox) | 0.1.4 | 0.1.4 | 0.1.4 | 0.1.4 |   |   |
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/DomBlack/php-scrypt) | [scrypt](https://pecl.php.net/package/scrypt) | 1.4.2 | 1.4.2 | 1.4.2 | 1.4.2 |   |   |
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/SeasX/SeasLog) | [seaslog](https://pecl.php.net/package/SeasLog) | 2.0.2 | 2.1.0 | 2.2.0 | 2.2.0 | 2.2.0 | 2.2.0 |
@@ -808,6 +812,7 @@ If an extension is not available for a certain version of PHP, it means that the
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-system-sync) | [sync](https://pecl.php.net/package/sync) | 1.1.3 | 1.1.3 | 1.1.3 | 1.1.3 | 1.1.3 | 1.1.3 | 1.1.3
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/laruence/taint) | [taint](https://pecl.php.net/package/taint) | 2.1.1 | 2.1.1 | 2.1.1 | 2.1.1 |   |   |
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/TysonAndre/pecl-teds) | [teds](https://pecl.php.net/package/teds) |   |   |   |   | 1.2.3 | 1.2.3 |
+[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/RubixML/Tensor) | [tensor](https://pecl.php.net/package/Tensor) |  | 3.0.4 | 3.0.4 | 3.0.4 | 3.0.4 | 3.0.4 | 3.0.4
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-datetime-timezonedb) | [timezonedb](https://pecl.php.net/package/timezonedb) | 2023.3 | 2023.3 | 2023.3 | 2023.3 | 2023.3 | 2023.3 | 2023.3
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-math-trader) | [trader](https://pecl.php.net/package/trader) | 0.5.2 | 0.5.2 | 0.5.2 | 0.5.2 | 0.5.2 | 0.5.2 | 0.5.2
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/derickr/pecl-translit) | [translit](https://pecl.php.net/package/translit) | 0.7.1 | 0.7.1 | 0.7.1 | 0.7.1 | 0.7.1 | 0.7.1 | 0.7.1
@@ -833,6 +838,7 @@ If an extension is not available for a certain version of PHP, it means that the
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/pierrejoye/php_zip) | [zip](https://pecl.php.net/package/zip) | built-in | built-in | built-in | built-in | built-in | built-in | 1.21.1
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/zeromq/php-zmq) | [zmq](https://pecl.php.net/package/zmq) | 1.1.3 | 1.1.3 |  |  |  |  |
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/kjdev/php-ext-zstd) | [zstd](https://pecl.php.net/package/zstd) |   | 0.9.0 | 0.11.0 | 0.11.0 | 0.11.0 | 0.11.0 |
+
 
 ### Compatibility of PHP extensions ###
 
@@ -868,7 +874,7 @@ If an extension is not available for a certain version of PHP, it means that the
 
 ### Apache extensions ###
 
-| Расширение | Apache<br><sub>2.4.41/VC14<br>(PHP&nbsp;7.1.33)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.2.34)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.3.33)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.4.33)</sub> | Apache<br><sub>2.4.57/VS16<br>(PHP&nbsp;8.0.29)</sub> | Apache<br><sub>2.4.57/VS16<br>(PHP&nbsp;8.1.22)</sub> | Apache<br><sub>2.4.57/VS16<br>(PHP&nbsp;8.2.9)</sub>
+| Расширение | Apache<br><sub>2.4.41/VC14<br>(PHP&nbsp;7.1.33)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.2.34)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.3.33)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.4.33)</sub> | Apache<br><sub>2.4.57/VS16<br>(PHP&nbsp;8.0.30)</sub> | Apache<br><sub>2.4.57/VS16<br>(PHP&nbsp;8.1.23)</sub> | Apache<br><sub>2.4.57/VS16<br>(PHP&nbsp;8.2.10)</sub>
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | [mod_antiloris](https://www.monshouwer.eu/download/mod_antiloris/) | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 |
 | [mod_apreq2](https://httpd.apache.org/apreq/docs/libapreq2/group__mod__apreq2.html) | 2.15 | 2.16 | 2.16 | 2.16 | 2.16 | 2.16 | 2.16 |
