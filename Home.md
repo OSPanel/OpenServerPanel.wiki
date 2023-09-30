@@ -712,7 +712,7 @@ When everything is ready, create the `.\config\<new_module_name>\default` direct
 
 Third-party extensions
 ------------
-We have added 118 PHP extensions and 14 Apache extensions from third-party developers to the distribution. All these extensions are disabled by default, to activate the extension, it is enough to comment it out in the Apache/PHP configuration template and restart the Apache/PHP module.
+We have added 117 PHP extensions and 14 Apache extensions from third-party developers to the distribution. All these extensions are disabled by default, to activate the extension, it is enough to comment it out in the Apache/PHP configuration template and restart the Apache/PHP module.
 
 ### PHP extensions ###
 
@@ -777,7 +777,6 @@ If an extension is not available for a certain version of PHP, it means that the
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/pecl-web_services-oauth) | [oauth](https://pecl.php.net/package/oauth) | 2.0.8 | 2.0.8 | 2.0.8 | 2.0.8 | 2.0.8 | 2.0.8 | 2.0.8
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/php/php-src/tree/master/ext/oci8) | [oci8](https://pecl.php.net/package/oci8) | 10-12 | 10-12 | 10-12 | 10-12 | 10-12,19 | 10-12,19 | 21
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/census-instrumentation/opencensus-php) | [opencensus](https://pecl.php.net/package/opencensus) | 0.2.2 | 0.2.2 |   |   |   |   |
-[![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/krakjoe/parallel) | [parallel](https://pecl.php.net/package/parallel) | 0.8.3 | 1.1.4 | 1.1.4 | 1.1.4 | 1.2.2 | 1.2.2 | 1.2.2
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/weltling/parle) | [parle](https://pecl.php.net/package/parle) | 0.8.1 | 0.8.1 | 0.8.2 | 0.8.2 | 0.8.6 | 0.8.6 | 0.8.6
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/krakjoe/pcov) | [pcov](https://pecl.php.net/package/pcov) | 1.0.6 | 1.0.6 | 1.0.11 | 1.0.11 | 1.0.12 | 1.0.12 | 1.0.12
 [![GitHub](https://github.com/OSPanel/OpenServerPanel/raw/main/resources/images/github.png)](https://github.com/flaupretre/pecl-pcs) | [pcs](https://pecl.php.net/package/pcs) | 1.3.7 | 1.3.7 | 1.3.7 | 1.3.7 |   |   |
