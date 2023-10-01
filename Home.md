@@ -188,14 +188,14 @@ The section contains the main settings of the program.
 | Parameter | Description |
 | :---: | :--- |
 | `api_domain` | The local domain of the API and web interface. If the use of the HOSTS file is enabled, then the web interface will be available in the browser on the specified domain.<br>If a VPN/proxy is used in the browser, then an exception for this domain must be set in the VPN/proxy settings.<br><br>Default value: `ospanel` |
-| `api_ip` | IP address of the API and web interface. If a VPN/proxy is used in the browser, then an exception must be set for this IP in the VPN/proxy settings.<br><br>Default value: `127.127.127.127` |
+| `api_ip` | IPv4 address of the API and web interface. If a VPN/proxy is used in the browser, then an exception must be set for this IP in the VPN/proxy settings.<br><br>Default value: `127.127.127.127` |
 | `api_port` | API and Web interface port. The program will not be able to run if such a port is already in use.<br><br>Default value: `80` |
 | `clear_dns_cache` | Clear the DNS system cache when changing the HOSTS file (`on`/`off`). Disable this option only if you have manually made changes to the HOST file, cleared the DNS cache and no longer plan to make changes to the program and modules settings. You can also disable this option if you use a single domain — localhost.<br><br>Default value: `on` |
 | `hosts_file` | Use the HOSTS file (`on`/`off`). If disabled, the following features will become unavailable: using module names as domains (connection will be possible only by IP), using local domains (localhost only), including using a local domain to access the control panel (see `domain`).<br><br>Default value: `on` |
 | `hosts_file_encoding` | Encoding of the HOSTS file. Acceptable encoding values: `UTF8`, `ANSI`, `ASCII`.<br><br>Default value: `UTF8` |
 | `lang` | The language of the program. As a value, use the name of any language file from the directory `.\system\lang`.<br><br>You can use the value `auto` (default), in this case the system language will be used (if there is such a language file). |
 | `log_max_filesize` | Maximum log size (`0` — disables the limit). The option sets limits for the following logs: program, api and mail server. If the size of any log exceeds the specified one, then the file of such a log will be automatically recreated.<br><br>The following designations are acceptable: `B` — bytes, `K` — kilobytes, `M` — megabytes, `G` — gigabytes, `T` — terabytes. To force the logs to be cleared at each start, set the value to `1` (`B` bytes are applied to numbers without symbols). |
-| `smtp_port` | Port of the built-in mail server.<br><br>Default value: `25` |
+| `smtp_port` | Port of the built-in mail server (`0` — disables the mail server).<br><br>Default value: `25` |
 | `terminal_ansi_fix` | Activation of support for ANSI color management codes in the console (`on`/`off`/`auto`). By default, the value `auto` is used:<br><br>- The fix is applied only to systems based on Windows 7, Windows 8, Windows 10 up to version 1903 (inclusive) and is not applied to newer versions of Windows, because they already have support for ANSI codes.<br>- The fix does not apply to some advanced terminal emulators: Windows Terminal, ConEmu and Cmder. |
 
 ### Section `[menu]` ###
