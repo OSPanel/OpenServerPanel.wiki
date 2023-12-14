@@ -40,7 +40,21 @@ System requirements
 | **Mandatory software** | MSVC++ 2005-2022 Redistributable Packages (it is included) |
 | **File system** | NTFS (network drives are not supported) |
 
-You may need to limit the number of modules running at the same time if less than 3 GB of free RAM is available on your system. Owners of outdated and weak computers are recommended to run no more than one module of each type at a time.
+You may need to limit the number of modules running at the same time if less than 3 GB of free RAM is available on your system. Owners of low-performance computers are advised to run no more than one module of each type at a time.
+
+Running Open Server Panel is also possible on legacy operating systems with some reservations (not all modules are available, paths longer than 255 characters are not supported):
+
+| Operating system (x64) | Version number | Compatibility |
+| :--- | :---: | :---: |
+| Windows 7 SP1 | 6.1.7601 | limited support |
+| Windows Server 2008 R2 SP1 | 6.1.7601 | limited support |
+| Windows Home Server 2011 | 6.1.8400 | limited support |
+| Windows Server 2012 | 6.2.9200 | limited support |
+| Windows 8 | 6.2.9200 | limited support |
+| Windows 8.1 | 6.3.9600 | limited support |
+| Windows Server 2012 R2 | 6.3.9600 | limited support |
+| Windows 10 v1507 | 10.0.10240 | limited support |
+| Windows 10 v1511 | 10.0.10586 | limited support |
 
 Start of use
 ------------
