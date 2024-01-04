@@ -726,7 +726,7 @@ When everything is ready, create the `.\config\<new_module_name>\default` direct
 
 Third-party extensions
 ------------
-We have added 116 PHP extensions and 14 Apache extensions from third-party developers to the distribution. All these extensions are disabled by default, to activate the extension, it is enough to comment it out in the PHP configuration template and restart the PHP module.
+We have added 117 PHP extensions and 14 Apache extensions from third-party developers to the distribution. All these extensions are disabled by default, to activate the extension, it is enough to comment it out in the PHP configuration template and restart the PHP module.
 
 If an extension is not available for a certain version of PHP, it means that the extension developers either do not distribute, or have not developed, or have not compiled the windows version of the extension for this version of PHP.
 
