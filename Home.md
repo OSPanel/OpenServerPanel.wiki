@@ -529,6 +529,8 @@ All modules are configured to use only local IP addresses (except Bind and Unbou
 
 Be sure to set strong passwords for all users (if the module has such an opportunity) and configure remote access rights before you launch any module on a public IP (if you plan to).
 
+For all PHP modules, a mail server embedded in the program is available, letters sent from PHP are saved to the `.\logs\mail` directory.
+
 ### Initialization ###
 
 When the program starts, all available modules are initialized, during which their configuration is read and checked, temporary files are created and data is written to the HOSTS file. Thus, you can always use the console utilities and commands of the module, regardless of whether it is enabled now or not, but do not forget that some utilities and commands may not work when the module is turned off. This can be useful if you need to repair databases, update the data warehouse before starting the module, check the temporary configuration file for correctness, as well as in many other situations.
