@@ -180,7 +180,7 @@ osp use PostgreSQL-9.6      Using the PostgreSQL-9.6 module environment in the c
 osp on PHP-8.1 myprofile    Enabling the PHP-8.1 module with changing the settings profile to MyProfile
 osp restart mysql-8.0       Restarting the MySQL-8.0 module (module name is accepted in any case)
 osp log main 20             Output to the console of the last 20 lines from the program log
-osp reset & osp add perl    Combining the system environment with the Perl environment
+osp reset & osp add bind    Combining the system environment with the Bind environment
 ```
 
 ### Service arguments ###
@@ -519,6 +519,8 @@ Working with modules
 
 By default, no modules are enabled. Before you start working with the Open Server Panel, make sure that you have enabled the modules you need.
 
+Any modules can be turned on in parallel and do not interfere with each other's work in any way. Each module has its own Windows-isolated environment and does not conflict with other similar software on your system. In parallel, even modules of the same type can be enabled, for example: MySQL-5.5 and MySQL-8.0.
+
 All modules are configured to use only local IP addresses (except Bind and Unbound), standard ports for them and standard logins, passwords or any restrictions are not used by default. You can always change these settings yourself at your discretion.
 
 :information_source: **Attention!** It is not possible to run PostgreSQL modules with account Control (UAC) disabled or with Administrator rights!
@@ -526,12 +528,6 @@ All modules are configured to use only local IP addresses (except Bind and Unbou
 :warning: **Warning!** Do not run Open Server Panel on public IP without additional protection and prior careful configuration, this is extremely dangerous and can lead to unauthorized access to your computer, up to full control over the system and loss of all files.
 
 Be sure to set strong passwords for all users (if the module has such an opportunity) and configure remote access rights before you launch any module on a public IP (if you plan to).
-
-### Types of modules ###
-
-The Open Server Panel includes active (startup) and passive (non-startup) modules. Passive modules (Perl) are used as add-ons for active modules or for the working environment in the console.
-
-Any modules can be turned on in parallel and do not interfere with each other's work in any way. Each module has its own Windows-isolated environment and does not conflict with other similar software on your system. In parallel, even modules of the same type can be enabled, for example: MySQL-5.5 and MySQL-8.0.
 
 ### Initialization ###
 
@@ -593,7 +589,7 @@ All modules in the Open Server Panel have pre-configured environment variables, 
 
 To switch between web projects in the console, it is enough to use the command `osp project ...`, which immediately activates the project environment (PHP domain module + modules specified in the variable `project_add_modules`) and performs a transition to its root directory.
 
-PHP modules are combined, they combine Apache and PHP, and also use the Perl module environment, so when activating the environment of any PHP module, Apache and Perl utilities will also be available to you.
+PHP modules are combined, they combine Apache and PHP.
 
 When working with the console, the current environment is always displayed in the window title (or in the tab name), for example: `PHP-8.0 + MySQL-5.7 | Open Server Panel`. Modules of different types can be easily combined into one common environment with the command `osp add ...`. When combining among modules and matching variable names in such a combined environment, the value of the variable of the module that is connected last becomes final (except for the PATH variable, whose values are combined).
 
@@ -633,14 +629,14 @@ Current environment: PHP-7.4 + MySQL-5.7
 Current environment: PHP-7.4 + MySQL-5.7 + Redis-7.0
 ```
 
-The current environment will allow you to simultaneously work with PHP-7.4, Apache-2.4 and Perl (since PHP is a combined module), as well as with MySQL—5.7 and Redis-7.0, for example:
+The current environment will allow you to work simultaneously with PHP-7.4, Apache-2.4, MySQL-5.7, Redis-7.0 and Perl (since Perl is an add-on available in any module environment), for example:
 
 ```
 php -v
 httpd -V
-perl -v
 mysql -V
 redis-cli -v
+perl -v
 ```
 
 ### Working with Composer ###
