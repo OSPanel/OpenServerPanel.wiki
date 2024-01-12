@@ -540,7 +540,7 @@ graph TD;
       A(Launching<br>the Open Server Panel)-->B(Initializing the module);
       B-->|"&nbsp;Failure&nbsp;"| C(Status<br>'Error');
       B-->|"&nbsp;Success&nbsp;"| D(Checking the condition);
-      D-->|"&nbsp;If disabled&nbsp;"| F(Статус<br>'Disabled');
+      D-->|"&nbsp;If disabled&nbsp;"| F(Status<br>'Disabled');
       D-->|"&nbsp;If enabled&nbsp;"| G(Launching);
       G-->|"&nbsp;Failure&nbsp;"| C;
       G-->|"&nbsp;Success&nbsp;"| H(Status<br>'Enabled');
