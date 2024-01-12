@@ -539,10 +539,9 @@ graph TD;
 
       A(Launching<br>the Open Server Panel)-->B(Initializing the module);
       B-->|"&nbsp;Failure&nbsp;"| C(Status<br>'Error');
-      B-->|"&nbsp;Success&nbsp;"| D(Determining the module type);
-      D-->|"&nbsp;Passive module&nbsp;"| E(Status<br>'Initialized');
-      D-->|"&nbsp;Active module&nbsp;"| F(Status<br>'Disabled');
-      F-->|"&nbsp;If enabled&nbsp;"| G(Launching);
+      B-->|"&nbsp;Success&nbsp;"| D(Checking the condition);
+      D-->|"&nbsp;If disabled&nbsp;"| F(Статус<br>'Disabled');
+      D-->|"&nbsp;If enabled&nbsp;"| G(Launching);
       G-->|"&nbsp;Failure&nbsp;"| C;
       G-->|"&nbsp;Success&nbsp;"| H(Status<br>'Enabled');
       H-->|"&nbsp;If the process died&nbsp;<br>&nbsp;during the probation period&nbsp;"| C;
