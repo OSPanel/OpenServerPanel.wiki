@@ -722,6 +722,73 @@ When filling in the value of the variable `min_windows_ver`, follow the followin
 
 When everything is ready, create the `.\config\<new_module_name>\default` directory and copy the contents of the `.\modules\<new_module_name>\ospanel_data\default` directory there. If your module has initial data, then create the `.\data\<new_module_name>\default` directory and copy the contents of the `.\modules\<new_module_name>\ospanel_data\default_data` directory there. Now you can restart the program so that it sees the module you created.
 
+Task Scheduler
+------------
+The task scheduler built into the program works similarly to the Cron daemon (computer program in UNIX class systems). Regular actions are described by tasks placed in the `.\config\scheduler.ini` file. The name of the task is set in the name of the section.
+
+### Section `[task_name]` ###
+Each section in the `.\config\scheduler.ini` file describes a separate scheduler task.
+
+| Parameter | Required | Description |
+| :---: | :---: | :--- |
+| `task_command` | yes | A command that will be executed each time the task is activated.<br><br>Default value: (empty) |
+| `task_directory` | no | Working directory to run the job.<br><br>Default value: `{root_dir}` |
+| `task_enabled` | no | Enable/disable the task. Set to `off` to temporarily disable the task (default `on`). |
+| `task_plan` | no | Task execution plan.<br><br>Default value: `* * * * *` |
+
+The following template variables are available:
+
+| Variable | Description |
+| :---: | :--- |
+| `{root_dir}` | The root directory of the program (full path) |
+| `{root_drive}` | Root directory disk |
+| `{root_path}` | The path to the root directory of the program |
+
+In addition to template variables, you can use any Windows environment variables, for example: `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
+
+The task execution plan consists of 5 columns separated by spaces. The columns specify the execution time (minute, hour, day, month, day of the week), they can contain a number, a list of numbers separated by commas, a range of numbers separated by a hyphen, symbols `*` or `/`.
+
+```
+* * * * *
+- - - - -
+| | | | |
+| | | | ----- day of the week (1—7)
+| | | ------- month (1—12)
+| | --------- day (1—31)
+| ----------- hour (0—23)
+------------- minute (0—59)
+
+Examples:
+
+15 14 1 * *         # execute on the 1st of every month at 14:15
+0 22 * * 1-5        # every weekday at 22:00
+23 */2 * * *        # execute at 0:23, 2:23, 4:23, etc.
+5 4 * * 7           # execute at 4:05 on Sundays
+15 10,13 * * 1,4    # execute on Monday and Thursday at 10:15 and 13:15
+* * * * *           # execute every minute
+0-59/2 * * * *      # execute in even minutes
+1-59/2 * * * *      # execute at odd minutes
+*/5 * * * *         # execute every 5 minutes
+```
+
+Example `scheduler.ini` file
+
+```
+[example task 1]
+
+task_command        = wget.exe --secure-protocol=TLSv1_2 -q --no-cache https://example.local/cron.php -O nul
+task_directory      = {root_dir}\bin
+task_enabled        = off
+task_plan           = */10 * * * *
+
+[example task 2]
+
+task_command        = "%COMSPEC%" /c "osp reset init & osp use php-7.4 & php.exe -q -f cron.php"
+task_directory      = {root_dir}\home\example.local\public_html
+task_enabled        = off
+task_plan           = * * * * *
+```
+
 Third-party extensions
 ------------
 We have added 117 PHP extensions and 14 Apache extensions from third-party developers to the distribution. All these extensions are disabled by default, to activate the extension, it is enough to comment it out in the PHP configuration template and restart the PHP module.
