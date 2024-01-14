@@ -805,7 +805,7 @@ If an extension is not available for a certain version of PHP, it means that the
 
 | Extension | Dependence | Incompatibility |
 | :---: | :---: | :---: |
-| blackfire |  | opcache, opencensus, xdebug, xhprof<br>Requires `MaxConnectionsPerChild 10000` in httpd.conf |
+| blackfire |  | opcache, opencensus, xdebug, xhprof |
 | crypto | openssl | |
 | ev | openssl, sockets | |
 | event | openssl, sockets | |
