@@ -799,8 +799,6 @@ If an extension is not available for a certain version of PHP, it means that the
 
 ### Compatibility of PHP extensions ###
 
-:warning: **Warning!** When activating some PHP extensions, it is mandatory to set the zero value of `MaxConnectionsPerChild 0` (set by default) in the Apache configuration template file.<br>**Extensions:** `fann` `grpc` `http` `http_message` `mongodb` `oci8_*` `phalcon` `propro` `raphf` `rar` `yac` `yar` `zend_test`
-
 :warning: **Warning!** Do not change the order of connection of extensions in the PHP configuration template. Extensions are connected in the order of dependence on each other and may not work if the order of their activation is changed.
 
 | Extension | Dependence | Incompatibility |
