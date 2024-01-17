@@ -276,7 +276,7 @@ Domains and their settings are set in the file `.\config\domains.ini`. To create
 
 ### Section `[domain_name]` ###
 
-The section contains the main project settings, all parameters of this section are optional. Internationalized domain names must be specified exclusively in Punycode format. It is forbidden to specify an IP address as a domain name, and if you need direct access to the domain by IP, then the IP address can be specified as an alias (see `aliases`).
+The section contains the main project settings, all parameters of this section are optional. Internationalized domain names can be specified in both the regular and Punycode representation. It is forbidden to specify an IP address as a domain name, and if you need direct access to the domain by IP, then the IP address can be specified as an alias (see `aliases`).
 
 | Parameter | Description |
 | :---: | :--- |
