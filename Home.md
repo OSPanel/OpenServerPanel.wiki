@@ -212,6 +212,7 @@ The section contains the main settings of the program.
 | `smtp_port` | Port of the built-in mail server (`0` — disables the mail server).<br><br>Default value: `25` |
 | `task_scheduler` | Enable/disable the built-in task scheduler.<br><br>Default value: `on` |
 | `terminal_ansi_fix` | Activation of support for ANSI color management codes in the console (`on`/`off`/`auto`). By default, the value `auto` is used:<br><br>- The fix is applied only to systems based on Windows 7, Windows 8, Windows 10 up to version 1903 (inclusive) and is not applied to newer versions of Windows, because they already have support for ANSI codes.<br>- The fix does not apply to some advanced terminal emulators: Windows Terminal, ConEmu and Cmder. |
+| `update_check` | Enable update checking (Internet connection required)<br><br>Default value: `on` |
 
 ### Section `[menu]` ###
 
