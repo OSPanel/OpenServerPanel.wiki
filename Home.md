@@ -804,7 +804,7 @@ If an extension is not available for a certain version of PHP, it means that the
 
 | Extension | Dependence | Incompatibility |
 | :---: | :---: | :---: |
-| blackfire |  | opcache, opencensus, xdebug, xhprof |
+| blackfire |  | opcache, opencensus, pcov, xdebug, xhprof |
 | crypto | openssl | |
 | ev | openssl, sockets | |
 | event | openssl, sockets | |
@@ -815,8 +815,9 @@ If an extension is not available for a certain version of PHP, it means that the
 | mailparse | mbstring | |
 | memcached | igbinare | |
 | oauth | curl | |
-| opcache | | blackfire<br>When activating xdebug, Jit compilation is disabled! |
-| opencensus | | blackfire, xdebug, xhprof |
+| opcache | | blackfire<br>When activating xdebug or pcov, Jit compilation is disabled! |
+| opencensus | | blackfire, pcov, xdebug, xhprof |
+| pcov | | blackfire, opencensus, xdebug, xhprof |
 | phalcon | curl, fileinfo, gd2, gettext,<br>imagick, mbstring, openssl, pdo | |
 | rdkafka | | simple_kafka_client |
 | redis | igbinary | |
@@ -824,8 +825,8 @@ If an extension is not available for a certain version of PHP, it means that the
 | solr | curl | |
 | ssh2 | openssl | |
 | stomp | openssl | |
-| xdebug |  | blackfire, opencensus, xhprof |
-| xhprof |  | blackfire, opencensus, xdebug |
+| xdebug |  | blackfire, opencensus, pcov, xhprof |
+| xhprof |  | blackfire, opencensus, pcov, xdebug |
 | yac | | Simultaneous activation in several PHP modules is unacceptable! |
 | yar | curl | |
 
