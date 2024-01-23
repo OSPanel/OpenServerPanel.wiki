@@ -31,6 +31,20 @@ The web interface is under development, so at the moment the program management 
 
 Please let us know about any problems that have arisen while working with the program, as well as about your ideas for improving/changing the functionality and interface. Join our group [Telegram](https://t.me/ospanel_chat) and read about the new versions first!
 
+Why staying on version 5 is harmful and unsafe:
+
+- It is not possible to specify the PHP version for domains and use different versions of PHP at the same time
+- There is no way to configure the environment of the modules and to work normally with the modules in the console
+- It is not possible to add new atypical modules (the launch commands are embedded in the source code of the program!)
+- Modules may not start due to incorrect encoding of configs with incorrectly set settings in Windows
+- The possibility of database corruption when Windows shut down
+- Lack of stability in the operation of modules due to the outdated way they are launched in the system
+- Unsolvable compatibility issues with new versions of Windows
+- A meager set of extensions and a poorly tested Apache/PHP configuration
+- Lack of important file system checks and system settings
+- Failures during long-term operation of the task scheduler
+- There are many other reasons inherent in outdated software...
+
 System requirements
 ------------
 | Type | Description |
