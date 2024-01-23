@@ -220,7 +220,7 @@ The section contains the settings of the program menu.
 | Parameter | Description |
 | :---: | :--- |
 | `group_projects_by_tld` | Use grouping by domain zone in the projects menu<br><br>Default value: `off` |
-| `hide_select_if_one_opt` | Hide the PHP version selection menu for the domain and/or the profile selection menu for the module in situations with one PHP module or one module settings profile, respectively.<br><br>Default value: `on` |
+| `hide_selectors_if_one_opt` | Hide the PHP version selection menu for the domain and/or the profile selection menu for the module in situations with one PHP module or one module settings profile, respectively.<br><br>Default value: `on` |
 | `show_projects` | Show the project management menu<br><br>Default value: `on` |
 | `show_modules` | Show the module management menu<br><br>Default value: `on` |
 | `show_modules_in_groups` | Group modules in the menu<br><br>Default value: `on` |
