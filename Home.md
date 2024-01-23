@@ -268,18 +268,6 @@ The following template variables are available:
 
 In addition to template variables, you can use any Windows environment variables, for example: `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
-Section values set "by default":
-```
-[environment]
-
-CURL_CA_BUNDLE = {root_dir}\data\ssl\cacert.pem
-HOMEDRIVE      = {root_drive}
-HOMEPATH       = {root_path}\user
-PATH           = {root_dir}\bin;%SYSTEMROOT%\system32;%SYSTEMROOT%;%SYSTEMROOT%\System32\Wbem;%SYSTEMROOT%\System32\WindowsPowerShell\v1.0
-TEMP           = {root_dir}\temp
-TMP            = {root_dir}\temp
-```
-
 Setting up domains
 ------------
 Domains and their settings are set in the file `.\config\domains.ini`. To create a domain, add a new section with the domain name and its settings to this file. To apply the changes, you need to restart the program or PHP module that you specified in the domain settings, and, if necessary, clear the DNS cache in the browser.
