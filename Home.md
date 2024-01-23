@@ -39,10 +39,10 @@ Why staying on version 5 is harmful and unsafe:
 - Modules may not start due to incorrect encoding of configs with incorrectly set settings in Windows
 - The possibility of database corruption when Windows shut down
 - Lack of stability in the operation of modules due to the outdated way they are launched in the system
-- Unsolvable compatibility issues with new versions of Windows
 - A meager set of extensions and a poorly tested Apache/PHP configuration
 - Lack of important file system checks and system settings
 - Failures during long-term operation of the task scheduler
+- Unsolvable compatibility issues with new versions of Windows
 - There are many other reasons inherent in outdated software...
 
 System requirements
