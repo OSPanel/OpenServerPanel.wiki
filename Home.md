@@ -243,7 +243,7 @@ The section contains global module settings. They are used if the value auto (de
 | `terminal_codepage` | Encoding of the console when working with the module environment. You can use the value `system`, in this case the system encoding will be used.<br><br>If you set an empty value or do not set it at all, then the encoding in the console will not change when the module environment or its SHELL shell is activated (the current active encoding is used). |
 | `time_zone` | Time zone (time zone). As the value of this parameter, you must specify the time zone in the Etc/GMT format (for example: `Etc/GMT-3`). You can use the value `system`, in this case the system time zone will be used.<br><br>Attention! The Etc/GMT format differs from UTC in reverse order, for example: `Etc/GMT-3`=`UTC/GMT+3`=`UTC+03:00`=`Europe/Moscow`. |
 
-### Секция `[smtp]` ###
+### Section `[smtp]` ###
 The section contains settings for the built-in SMTP server.
 
 | Variable | Description |
