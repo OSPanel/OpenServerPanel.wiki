@@ -249,9 +249,9 @@ The section contains settings for the built-in SMTP server.
 | Variable | Description |
 | :---: | :--- |
 | `open_email_after_saving` | Open email messages after they are saved (you must have an email client installed, such as Microsoft Outlook).<br><br>Use this option with caution if you are testing email campaigns locally.<br><br>Default value: `off` |
-| `saved_email_extension` | File extension for saved email messages.<br><br>Default value: `.eml` |
-| `smtp_port` | Port of the built-in mail server.<br><br>Default value: `25` |
-| `smtp_server` | Enable/disable built-in SMTP server.<br><br>Default value: `on` |
+| `saved_email_extension` | File extension for saved email messages<br><br>Default value: `.eml` |
+| `smtp_port` | Port of the built-in mail server<br><br>Default value: `25` |
+| `smtp_server` | Enable/disable built-in SMTP server<br><br>Default value: `on` |
 
 ### Section `[environment]` ###
 The section contains global module environment variables.<br><br>For any module, these variables can be redefined/deleted in its settings file `.\config\<module_name>\<profile_name>\settings.ini`.<br><br>To remove a variable from the environment, set an empty value or use a special filter (see `allowed_env_vars`).
