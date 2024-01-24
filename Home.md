@@ -34,7 +34,7 @@ Please let us know about any problems that have arisen while working with the pr
 Why staying on version 5 is harmful and unsafe:
 
 - It is not possible to specify the PHP version for domains and use different versions of PHP at the same time
-- There is no way to configure the environment of the modules and to work normally with the modules in the console
+- It is not possible to configure the environment of the modules and normal operation with modules in the console
 - It is not possible to add new atypical modules (the launch commands are embedded in the source code of the program!)
 - Modules may not start due to incorrect encoding of configs with incorrectly set settings in Windows
 - The possibility of database corruption when Windows shut down
