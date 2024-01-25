@@ -26,7 +26,7 @@ The main differences between OSPanel 6 and OSPanel 5:
 - SSL and IPv6 support without additional configuration
 - Pre-configured environment for each module (up to the entry into the shell/cli with one command)
 - The ability to quickly change the current environment in the console with one command
-- A huge set of third-party extensions of PHP (more than 115! third-party extensions)
+- A huge set of third-party extensions of PHP (more than 115!)
 - Built-in task scheduler and SMTP-server
 - Correctly working Composer in all PHP modules
 - 100% stability of work without bugs / hangs and problems with encodings
