@@ -185,7 +185,7 @@ cacert  <init|show|deinit>  Generate and install | show | delete a root certific
 convert <DOMAIN>            Convert domain name from/to Punycode
 domains                     Show information about domains
 exit                        Shutting down the program (the current environment will be reset)
-log     <MODULE|main>  [N]  Show module/program log (last N lines, by default: 10)
+log     <MODULE|main>  [N]  Show module/program log (last N lines, by default: 15)
 modules                     Show information about modules
 sysprep [silent|ssd]        Launch the Operating System Preparation tool
                             Add the "silent" flag to start the system preparation in silent mode
