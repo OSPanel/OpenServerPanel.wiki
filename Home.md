@@ -99,7 +99,7 @@ If the firewall/antivirus is not configured correctly, then due to the continuou
 
 Run the program and make sure that in the [notification area](https://en.wikipedia.org/wiki/Taskbar#Taskbar_elements) Windows has a program icon. If the program does not start, then examine the contents of the file `.\logs\general.log`. Most often, program startup errors are associated with the inability to start the embedded web server:
 
-`Address already in use (#10048 in listen: Bind)` — the address is already in use. The error indicates that the ip:port pair is already being used by another service or program on your system. Change the ip/port settings in the OSPanel config, or in the settings of the service or program that occupies them.
+`Address already in use (#10048 in listen: Bind)` — the address is already in use. The error indicates that the ip:port pair is already being used by another service or program on your system. Change the ip/port [settings](https://github.com/OSPanel/OpenServerPanel/wiki#section-main) in the OSPanel config, or in the settings of the service or program that occupies them.
 
 `Permission denied (#10013 in listen: Bind)` — permission denied. The program was forbidden to take the required ip:port pair. Configure the system firewall to allow the program to access the network.
 
