@@ -77,7 +77,7 @@ Running Open Server Panel is also possible on legacy operating systems with some
 
 Start of use
 ------------
-It is recommended to use a system based on Windows 10 or a newer version of Windows. It is advisable to install on an SSD drive (if available), which will significantly increase the speed of modules.
+It is recommended to use a system based on Windows 10 or a newer version of Windows. If you have an SSD drive in your computer, install Open Server Panel on it - this will significantly increase the responsiveness of the modules.
 
 Do not use the Open Server Panel on USB flash drives (fast wear and extremely slow operation) and on external storage media with an old USB 2.0 interface (extremely slow operation).
 
