@@ -105,9 +105,7 @@ Run the program and make sure that in the [notification area](https://en.wikiped
 
 ### Step #4 ###
 
-Launch the Open Server Panel and open the command line interface. If, after launching the CLI, the console displays the message `The system cannot write to the specified device`, then set a font compatible with UTF-8 encoding in the console settings (for example: Consolas) and restart the command line interface.
-
-Open the file `.\logs\general.log` and make sure there are no errors and warnings there.
+Launch the Open Server Panel and open the command line interface. If, after launching the CLI, the console displays the message `The system cannot write to the specified device`, then set a font compatible with UTF-8 encoding in the console settings (for example: Consolas) and restart the command line interface. Run the `osp log main 1000` command in the console and make sure that there are no errors and warnings in the program log.
 
 **Done!**
 
