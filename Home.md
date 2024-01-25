@@ -120,6 +120,7 @@ If you forgot to install any modules, then you can always reinstall them by runn
 Directory structure
 ------------
     .
+    ├── addons                    # Addons
     ├── bin                       # Shared executables
     ├── config                    # Settings
     │   ├── <module_name>         # Module settings
@@ -129,11 +130,14 @@ Directory structure
     │   │   └── module.ini        # Basic module settings (on/off + profile name)
     │   ├── domains.ini           # Domain settings
     │   ├── menu.ini              # Menu settings
-    │   └── program.ini           # Program settings
+    │   ├── program.ini           # Program settings
+    │   └── scheduler.dat         # Task scheduler settings
     ├── data                      # Data storage (databases, etc.)
     ├── home                      # User projects (domains)
     ├── licenses                  # Licenses for third-party components
     ├── logs                      # Log files
+    │   ├── domains               # Domain log files
+    │   └── mail                  # Mail storage
     ├── modules                   # Modules
     │   └── <module_name>         # Main module directory
     │       └── ospanel_data      # Service files (source files of settings and configs)
