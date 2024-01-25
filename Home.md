@@ -85,7 +85,7 @@ Do not use the Open Server Panel on USB flash drives (fast wear and extremely sl
 
 ### Step #1 ###
 
-[Download the distribution](https://ospanel.io/download/) and install it in the selected directory (preferably in the root of the disk). Allowed characters in the path to the root directory with the program: `A-Za-z0-9-+_.\:`. At the end of the installation, agree to run the System Preparation Tool and prepare the system for working with the Open Server Panel. You will not need to run the System Preparation Tool only if the program has already been installed earlier and the installer was launched only to reinstall the missing modules.
+[Download the distribution](https://ospanel.io/download/) and install it in the selected directory (preferably in the root of the disk). Allowed characters in the path to the root directory with the program: `A-Za-z0-9-+_.\:`. At the end of the installation, agree to run the System Preparation Tool and prepare the system for working with the Open Server Panel. You will not need to run the System Preparation Tool only if the program has already been installed by you earlier and the installer was launched only to install missing modules.
 
 ### Step #2 ###
 
