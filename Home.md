@@ -81,7 +81,7 @@ It is recommended to use a system based on Windows 10 or a newer version of Wind
 
 Do not use the Open Server Panel on USB flash drives (fast wear and extremely slow operation) and on external storage media with an old USB 2.0 interface (extremely slow operation).
 
-:information_source: **Attention!** Do not run the program with administrator rights, this is potentially unsafe and is not a prerequisite for the operation of the Open Server Panel. Administrator rights will be requested only when the System Preparation Tool is started.
+:information_source: **Attention!** Never run the program with administrator rights, this is potentially unsafe and is not a prerequisite for the operation of the Open Server Panel. Administrator rights will be requested only when the System Preparation Tool is started.
 
 ### Step #1 ###
 
