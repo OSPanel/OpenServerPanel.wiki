@@ -23,8 +23,13 @@ The main differences between OSPanel 6 and OSPanel 5:
 - The possibility of parallel operation of any modules (you can turn on at least all at the same time)
 - Ability to create module configuration profiles (including configuration files)
 - Personalization of settings for each domain (from IP to PHP version)
+- SSL and IPv6 support without additional configuration
 - Pre-configured environment for each module (up to the entry into the shell/cli with one command)
-- 100% stable operation without bugs/freezes and encoding problems
+- The ability to quickly change the current environment in the console with one command
+- A huge set of third-party extensions of PHP (more than 115! third-party extensions)
+- Built-in task scheduler and SMTP-server
+- Correctly working Composer in all PHP modules
+- 100% stability of work without bugs / hangs and problems with encodings
 - Public access to all settings/templates/languages/documentation on GitHub
 
 The web interface is under development, so at the moment the program management is available only in console mode, and changing the settings is possible only by manually editing the configuration files.
@@ -34,8 +39,8 @@ Please let us know about any problems that have arisen while working with the pr
 Why staying on version 5 is harmful and unsafe:
 
 - It is not possible to specify the PHP version for domains and use different versions of PHP at the same time
-- It is not possible to configure the environment of the modules and normal operation with modules in the console
-- It is not possible to add new atypical modules (the launch commands are embedded in the source code of the program!)
+- There are no opportunities for setting the environment of modules and normal operation with modules in the console
+- It is impossible to add new atypical modules (launch commands are sewn into the source code of the program!)
 - Modules may not start due to incorrect encoding of configs with incorrectly set settings in Windows
 - The possibility of database corruption when Windows shut down
 - Lack of stability in the operation of modules due to the outdated way they are launched in the system
