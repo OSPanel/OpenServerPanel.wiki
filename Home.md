@@ -85,11 +85,13 @@ Do not use the Open Server Panel on USB flash drives (fast wear and extremely sl
 
 ### Step #1 ###
 
-[Download the distribution](https://github.com/OSPanel/OpenServerPanel/releases) and install it in the selected directory (preferably in the root of the disk). Allowed characters in the path to the root directory with the program: `A-Za-z0-9-+_.\:`. At the end of the installation, run the System Preparation Tool and prepare the system to work with the Open Server Panel.
+[Download the distribution](https://ospanel.io/download/) and install it in the selected directory (preferably in the root of the disk). Allowed characters in the path to the root directory with the program: `A-Za-z0-9-+_.\:`. At the end of the installation, run the System Preparation Tool and prepare the system to work with the Open Server Panel.
 
 ### Step #2 ###
 
-Before starting work, be sure to add the program directory to the exceptions of your firewall/antivirus and remove protection from the HOSTS file (if your firewall/antivirus has such a protective function and it does not take into account directories and programs added to exceptions).
+Before starting work, be sure to add the program directory to the exceptions of your firewall/antivirus. If your firewall/antivirus has a [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file protection function and it does not take into account directories and programs added to exceptions, then such protection must also be disabled.
+
+ and remove protection from the HOSTS file (if your firewall/antivirus has such a protective function and it does not take into account directories and programs added to exceptions).
 
 If the firewall/antivirus is not configured correctly, then due to the continuous scanning of files accessed by working modules, the Open Server Panel will work noticeably slower. On outdated and weak computers with HDD disks instead of SSD, a drop in performance as a result of excessive activity of the antivirus program can completely paralyze the normal operation of the software package.
 
