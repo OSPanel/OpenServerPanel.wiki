@@ -180,7 +180,7 @@ status  <MODULE>            Show module status information
 
 Other commands:
 
-cacert  <init|show|deinit>  Generate and install | show | delete a root certificate (CA)
+cacert  <init|show|deinit>  Generate and install|show|delete a root certificate (CA)
                             When installing a new one, all old root certificates (CA) will be deleted
 convert <DOMAIN>            Convert domain name from/to Punycode
 domains                     Show information about domains
