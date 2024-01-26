@@ -185,7 +185,8 @@ cacert  <init|show|deinit>  Generate and install | show | delete a root certific
 convert <DOMAIN>            Convert domain name from/to Punycode
 domains                     Show information about domains
 exit                        Shutting down the program (the current environment will be reset)
-log     <MODULE|main>  [N]  Show module/program log (last N lines, by default: 15)
+log     <MODULE|...>   [N]  Show module/component log (last N lines, by default: 15)
+                            Possible arguments: api, general, scheduler, smtp
 modules                     Show information about modules
 sysprep [silent|ssd]        Launch the Operating System Preparation tool
                             Add the "silent" flag to start the system preparation in silent mode
@@ -756,6 +757,7 @@ Each section in the `.\config\scheduler.ini` file describes a separate scheduler
 | `task_command` | yes | A command that will be executed each time the task is activated.<br><br>Default value: (empty) |
 | `task_directory` | no | Working directory to run the job.<br><br>Default value: `{root_dir}` |
 | `task_enabled` | no | Enable/disable the task. Set to `off` to temporarily disable the task (default `on`). |
+| `task_max_runs` | нет | The maximum number of job runs. The value `0` removes the restriction (default `0`). |
 | `task_plan` | no | Task execution plan.<br><br>Default value: `* * * * *` |
 
 The following template variables are available:
