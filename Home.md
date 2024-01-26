@@ -186,7 +186,7 @@ convert <DOMAIN>            Convert domain name from/to Punycode
 domains                     Show information about domains
 exit                        Shutting down the program (the current environment will be reset)
 log     <MODULE|...>   [N]  Show module/component log (last N lines, by default: 15)
-                            Possible arguments: api, general, scheduler, smtp
+                            Other possible arguments: api, general, scheduler, smtp
 modules                     Show information about modules
 sysprep [silent|ssd]        Launch the Operating System Preparation tool
                             Add the "silent" flag to start the system preparation in silent mode
