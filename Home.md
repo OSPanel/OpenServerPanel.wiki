@@ -756,8 +756,8 @@ Each section in the `.\config\scheduler.ini` file describes a separate scheduler
 | :---: | :---: | :--- |
 | `task_command` | yes | A command that will be executed each time the task is activated.<br><br>Default value: (empty) |
 | `task_directory` | no | Working directory to run the job.<br><br>Default value: `{root_dir}` |
-| `task_enabled` | no | Enable/disable the task. Set to `off` to temporarily disable the task (default `on`). |
-| `task_max_runs` | нет | The maximum number of job runs. The value `0` removes the restriction (default `0`). |
+| `task_enabled` | no | Enable/disable the task. Set to `off` to disable the task.<br><br>Default value: `on` |
+| `task_max_runs` | нет | The maximum number of job runs. The value `0` removes the restriction.<br><br>Default value: `0` |
 | `task_plan` | no | Task execution plan.<br><br>Default value: `* * * * *` |
 
 The following template variables are available:
