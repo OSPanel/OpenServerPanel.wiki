@@ -215,6 +215,22 @@ For the `osp reset init` command, `noprint` can be used as the third argument in
 
 For the `osp init`, `osp off`, `osp on`, `osp restart`, `osp status` and `osp log` commands, the `all` argument can be used instead of the module name. Use it only if you are sure exactly what you are doing.
 
+Environment
+------------
+The process environment is essentially a set of variables and their values that determine the behavior and settings of the operating system, as well as other programs running in this environment. Variables can be used to store information that is used by various applications and to configure system parameters.
+
+If you are in the console, you can find out the details of the environment with the `set` command, which will give you a list of variables and their values set in the current environment.
+
+The Open Server Panel inherits the environment of the parent process (usually it is explorer.exe , i.e. the standard system environment) at the time of startup and stores it until the program is turned off. Therefore, all processes (but not modules) that are started by the program using the menu, console, or task scheduler also inherit this environment. Keep this in mind, if the environment settings on your system have changed while working with the Open Server Panel, you may need to restart the program.
+
+All modules work in their own isolated environment. This environment is formed by filtering the system environment (see [allowed_env_vars](https://github.com/OSPanel/OpenServerPanel/wiki#section-modules)) after that, variables from the section [environment](https://github.com/OSPanel/OpenServerPanel/wiki#section-environment) of program settings are added to the filtered environment.
+
+### Environment in the console ###
+
+When activating the module environment with the command `osp use...` the console uses an isolated module environment. Other system programs, for example git.exe or ssh.exe , are not available at the same time. To access both the system environment and the module environment at the same time, you need to activate the system environment with the command `osp reset`, and then add the environment of the selected module to it with the command `osp add ...`. To get the required environment, use the command `osp add...` can be applied repeatedly.
+
+When activating the project environment with the `osp project ...` command the console uses a combined environment from the system environment, the environment of the PHP module of the project (see [engine](https://github.com/OSPanel/OpenServerPanel/wiki#section-domain_name)) and additional modules of the project (see [project_add_modules](https://github.com/OSPanel/OpenServerPanel/wiki#section-domain_name)). If the project settings specify `project_use_sys_env = off`, then the system environment is not applied, respectively, you will not have access to the programs installed in the system, for example git.exe or ssh.exe.
+
 Program setup
 ------------
 Program and module settings (global options) are set in the file `.\config\program.ini`.
