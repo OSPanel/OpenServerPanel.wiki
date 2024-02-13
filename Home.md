@@ -572,14 +572,14 @@ When the program starts, all available modules are initialized, during which the
 graph TD;
 
       A(Launching<br>the Open Server Panel)-->B(Initializing the module);
-      B-->|"&nbsp;Failure&nbsp;"| C(Status<br>'Error');
-      B-->|"&nbsp;Success&nbsp;"| D(Checking the condition);
-      D-->|"&nbsp;If disabled&nbsp;"| F(Status<br>'Disabled');
-      D-->|"&nbsp;If enabled&nbsp;"| G(Launching);
-      G-->|"&nbsp;Failure&nbsp;"| C;
-      G-->|"&nbsp;Success&nbsp;"| H(Status<br>'Enabled');
-      H-->|"&nbsp;If the process died&nbsp;<br>&nbsp;during the probation period&nbsp;"| C;
-      H-->|"&nbsp;If the process has died&nbsp;"| G;
+      B-->|"Failure"| C(Status<br>'Error');
+      B-->|"Success"| D(Checking the condition);
+      D-->|"If disabled"| F(Status<br>'Disabled');
+      D-->|"If enabled"| G(Launching);
+      G-->|"Failure"| C;
+      G-->|"Success"| H(Status<br>'Enabled');
+      H-->|"If the process died<br>during the probation period"| C;
+      H-->|"If the process has died"| G;
 ```
 
 ### Connecting ###
