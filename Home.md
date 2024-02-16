@@ -534,11 +534,13 @@ In the source code of template files described in similar sections, you can use 
 | `{time_zone}` | Time zone in Etc/GMT format |
 | **Service variables** | Only for module writing specialists |
 | `{active_modules_list}` | List of available active modules (separated by a colon) |
+| `{apache_hosts}` | The host configuration block for Apache |
 | `{api_domain}` | API domain |
 | `{cmd_api_url}` | URL for accessing the API via the command line interface |
 | `{environment}` | Module environment generation block (Batch script format) |
 | `{lang_N}` | A text string with the number (N) from the language file (currently used language) |
 | `{modules_list}` | List of available modules (separated by a colon) |
+| `{nginx_hosts}` | The host configuration block for Nginx |
 | `{osp_version}` | Program version |
 | `{osp_version_datetime}` | Release date of the version (compilation date) |
 | `{passive_modules_list}` | List of available passive modules (separated by a colon) |
