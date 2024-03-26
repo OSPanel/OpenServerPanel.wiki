@@ -823,9 +823,9 @@ task_enabled        = off
 task_plan           = * * * * *
 ```
 
-Third-party extensions
+PHP extensions
 ------------
-We have added more than 115 PHP extensions and 14 Apache extensions from third-party developers to the distribution. All these extensions are disabled by default, to activate the extension, it is enough to comment it out in the PHP configuration template and restart the PHP module.
+We have added more than 115 PHP extensions to the distribution, all of these extensions are disabled by default. To activate the extension, it is enough to uncomment it in the PHP configuration template and restart the PHP module.
 
 **PHPINFO:** [PHP 7.2](https://ospanel.io/phpinfo/php72.html) | [PHP 7.3](https://ospanel.io/phpinfo/php73.html) | [PHP 7.4](https://ospanel.io/phpinfo/php74.html) | [PHP 8.0](https://ospanel.io/phpinfo/php80.html) | [PHP 8.1](https://ospanel.io/phpinfo/php81.html) | [PHP 8.2](https://ospanel.io/phpinfo/php82.html) | [PHP 8.3](https://ospanel.io/phpinfo/php83.html)
 
@@ -863,7 +863,8 @@ If an extension is not available for a certain version of PHP, it means that the
 | yac | | Simultaneous activation in several PHP modules is unacceptable! |
 | yar | curl | |
 
-### Apache extensions ###
+Apache modules
+------------
 
 | Extension | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.2.34)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.3.33)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.4.33)</sub> | Apache<br><sub>2.4.58/VS17<br>(PHP&nbsp;8.0.30)</sub> | Apache<br><sub>2.4.58/VS17<br>(PHP&nbsp;8.1.27)</sub> | Apache<br><sub>2.4.58/VS17<br>(PHP&nbsp;8.2.14)</sub> | Apache<br><sub>2.4.58/VS17<br>(PHP&nbsp;8.3.1)</sub>
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -881,3 +882,8 @@ If an extension is not available for a certain version of PHP, it means that the
 | mod_view | 2.2 | 2.2 | 2.2 | 2.2 | 2.2 | 2.2 | 2.2 |
 | [mod_watch](https://github.com/pld-linux/apache-mod_watch) | 4.3P | 4.3P | 4.3P | 4.3P | 4.3P | 4.3P | 4.3P |
 | [mod_xsendfile](https://tn123.org/mod_xsendfile/) | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 |
+
+Nginx modules
+------------
+
+The following Nginx modules have been added to the distribution (missing from the original Nginx package): brotli_module, http_geoip_module, http_geoip2_module, http_image_filter_module, poll_module, stream_geoip_module, stream_realip_module, stream_ssl_preread_module.
