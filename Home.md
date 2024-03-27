@@ -532,7 +532,6 @@ In the source code of template files described in similar sections, you can use 
 | `{terminal_codepage}` | Console encoding |
 | `{time_zone}` | Time zone in Etc/GMT format |
 | **Service variables** | Only for module writing specialists |
-| `{active_modules_list}` | List of available active modules (separated by a colon) |
 | `{apache_hosts}` | The host configuration block for Apache |
 | `{api_domain}` | API domain |
 | `{cmd_api_url}` | URL for accessing the API via the command line interface |
@@ -542,7 +541,6 @@ In the source code of template files described in similar sections, you can use 
 | `{nginx_hosts}` | The host configuration block for Nginx |
 | `{osp_version}` | Program version |
 | `{osp_version_datetime}` | Release date of the version (compilation date) |
-| `{passive_modules_list}` | List of available passive modules (separated by a colon) |
 | `{web_api_url}` | URL for accessing the API via the web interface |
 | `{web_panel_url}` | URL of the web interface |
 | `{windows_environment}` | Windows environment (original, formed at the time of the program launch) |
