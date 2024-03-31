@@ -718,8 +718,11 @@ You also need to create and fill in a descriptive module file `.\modules\<new_mo
 | `architecture` | Module architecture: `x64` or `x86` |
 | `category` | Module category (you can use categories of other modules or come up with your own) |
 | `class` | Module class (you can use classes of other modules or come up with your own) |
+| `fast_start` | Quick start of the module (without waiting for the process console to initialize) |
+| `fast_stop` | Quick stop of the module (forced closing of the process) |
 | `ipv6_support` | IPv6 support: `yes` or `no` |
 | `ip_separator` | The sign of the IP address separator in the module configs (if multiple IP addresses are supported) |
+| `kill_names` | A list of processes to be forcibly closed when the module cannot stop them on its own (for example: `epmd.exe test.exe`) |
 | `license` | Link to the module license |
 | `license_type` | Module license designation |
 | `min_windows_ver` | The minimum version of Windows supported by the module (see the list of versions below) |
