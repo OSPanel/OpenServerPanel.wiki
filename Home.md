@@ -300,7 +300,11 @@ In addition to template variables, you can use any Windows environment variables
 
 Setting up domains
 ------------
-Domains and their settings are set in the file `.\config\domains.ini`. To create a domain, add a new section with the domain name and its settings to this file. To apply the changes, you need to restart the program or PHP module that you specified in the domain settings, and, if necessary, clear the DNS cache in the browser.
+Domains and their settings are set in the file `.\config\domains.ini`. To create a domain, add a new section with the domain name and its settings to this file. To apply the changes, you need to restart the program or PHP/Nginx modules that you specified in the domain settings, and, if necessary, clear the DNS cache in the browser.
+
+:warning: **Warning!** Browsers running on the Chrome engine (Chrome, Edge, Vivaldi, Yandex Browser, etc.) do not see local domains with IPv6 addresses in the absence of IPv6 access to the global Internet. To work with such domains, use the Firefox browser, or refuse to use IPv6 addresses for PHP/Nginx modules and domains.
+
+:warning: **Warning!** If you use a VPN or proxy, then local domains may not be available in your browser. To access local domains, you need to add all local domains to the exceptions of your VPN client.
 
 ### Section `[domain_name]` ###
 
