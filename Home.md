@@ -180,6 +180,7 @@ status  <MODULE>            Show module status information
 
 Other commands:
 
+addons                      Show information about add-ons
 cacert  <init|show|deinit>  Generate and install|show|delete a root certificate (CA)
                             When installing a new one, all old root certificates (CA) will be deleted
 convert <DOMAIN>            Convert domain name from/to Punycode
@@ -203,7 +204,6 @@ osp exit & ospanel          Restarting the program
 osp use PostgreSQL-9.6      Using the PostgreSQL-9.6 module environment in the console
 osp on PHP-8.1 myprofile    Enabling the PHP-8.1 module with changing the settings profile to MyProfile
 osp restart mysql-8.0       Restarting the MySQL-8.0 module (module name is accepted in any case)
-osp log main 20             Output to the console of the last 20 lines from the program log
 osp reset & osp add bind    Combining the system environment with the Bind environment
 ```
 
