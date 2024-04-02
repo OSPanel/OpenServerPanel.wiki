@@ -619,7 +619,7 @@ For those scripts and software that check the correctness of the domain name, yo
 
 ### Working in the console ###
 
-All modules in the Open Server Panel have pre-configured environment variables, as well as the ability to quickly launch the shell/cli, if any. To launch the shell/cli of a module (if available), it is not necessary to activate or attach its environment, it is enough to use the command `osp shell ...`.
+For all modules and add-ons in the Open Server Panel, the environment has been pre-configured, this environment is available by the command `osp use ...`. Also, the modules have the ability to quickly launch the shell/cli shell, if available. To run the shell/cli shell of a module, it is not necessary to activate or attach its environment, it is enough to use the command `osp shell ...`.
 
 To switch between web projects in the console, it is enough to use the command `osp project ...`, which immediately activates the project environment (PHP domain module + modules specified in the variable `project_add_modules`) and performs a transition to its root directory.
 
