@@ -251,6 +251,7 @@ The section contains the main settings of the program.
 | `task_scheduler` | Enable/disable the built-in task scheduler.<br><br>Default value: `on` |
 | `terminal_ansi_fix` | Activation of support for ANSI color management codes in the console (`on`/`off`/`auto`). By default, the value `auto` is used:<br><br>- The fix is applied only to systems based on Windows 7, Windows 8, Windows 10 up to version 1903 (inclusive) and is not applied to newer versions of Windows, because they already have support for ANSI codes.<br>- The fix does not apply to some advanced terminal emulators: Windows Terminal, ConEmu and Cmder. |
 | `update_check` | Enable update checking (Internet connection required)<br><br>Default value: `on` |
+| `use_windows_terminal` | Enable the use of Windows Terminal. Windows Terminal must be normally installed in the system and correctly detected by the system environment.<br><br>Default value: `off` |
 
 ### Section `[menu]` ###
 
@@ -546,6 +547,19 @@ In the source code of template files described in similar sections, you can use 
 | `{web_api_url}` | URL for accessing the API via the web interface |
 | `{web_panel_url}` | URL of the web interface |
 | `{windows_environment}` | Windows environment (original, formed at the time of the program launch) |
+
+### Section `[services]` ###
+This section describes the configuration of system services required by the module. The section is used only to check the status of Windows services before starting the module, the configuration does not affect the actual state of the services themselves in any way and does not control the services.
+
+Example of filling (service name = its required state):
+
+```
+[services]
+
+Dhcp     = on
+EMDMgmt  = off
+SysMain  = on
+```
 
 Working with modules
 ------------
