@@ -271,6 +271,9 @@ The section contains the settings of the program menu.
 | `show_projects_in_groups` | Use grouping by domain zone in the projects menu<br><br>Default value: `off` |
 | `show_projects_in_submenu` | Display the menu of projects in a separate submenu.<br><br>Default value: `off` |
 | `show_tray_icon` | Show the program icon. Disable this option if you are running the program in the [Windows Server Core environment](https://en.wikipedia.org/wiki/Server_Core) or plan to use the autorun type of the program that does not require a Windows user login (Windows Task Scheduler -> Startup when the computer boots).<br><br>Default value: `on` |
+| `show_hr_after_addons` | Show the line after the add-ons menu<br><br>Default value: `on` |
+| `show_hr_after_modules` | Show the line after the module menu<br><br>Default value: `on` |
+| `show_hr_after_projects` | Show the line after the project menu<br><br>Default value: `on` |
 
 ### Section `[domains]` ###
 The section contains global domain settings. They are used if no other value is set in the domain settings. These values can be overridden in the domain settings file, see the file `.\config\domains.ini`. For more information about the parameters of this section, see [Setting up domains](https://github.com/OSPanel/OpenServerPanel/wiki#setting-up-domains).
