@@ -154,14 +154,14 @@ Using: osp <command> [<arguments>]
 
 Environment management:
 
-add     <MODULE>            Merge the environment of the module with the current environment
+add     <MODULE|ADDON>      Merge the environment of the module/add-on with the current environment
                             Attention! Creating a common environment for several modules from the
                             same category can lead to unpredictable errors in their work!
 info                        Show information about the current environment
 project <DOMAIN>            Activate the project environment and go to its root directory
 reset   [init]              Reset the current environment (original system environment)
                             Use the "init" flag to initialize the command line interface
-use     <MODULE>            Apply the environment of the specified module
+use     <MODULE|ADDON>      Apply the environment of the specified module or add-on
                             If the module is disabled, then working with some of its utilities or
                             commands, including working with data (databases), may not be available!
 
@@ -251,7 +251,7 @@ The section contains the main settings of the program.
 | `task_scheduler` | Enable/disable the built-in task scheduler.<br><br>Default value: `on` |
 | `terminal_ansi_fix` | Activation of support for ANSI color management codes in the console (`on`/`off`/`auto`). By default, the value `auto` is used:<br><br>- The fix is applied only to systems based on Windows 7, Windows 8, Windows 10 up to version 1903 (inclusive) and is not applied to newer versions of Windows, because they already have support for ANSI codes.<br>- The fix does not apply to some advanced terminal emulators: Windows Terminal, ConEmu and Cmder. |
 | `update_check` | Enable update checking (Internet connection required)<br><br>Default value: `on` |
-| `use_windows_terminal` | Enable the use of Windows Terminal. Windows Terminal must be normally installed in the system and correctly detected by the system environment.<br><br>Default value: `off` |
+| `use_win_terminal` | Enable the use of Windows Terminal. Windows Terminal must be normally installed in the system and correctly detected by the system environment.<br><br>Default value: `off` |
 
 ### Section `[menu]` ###
 
@@ -261,10 +261,13 @@ The section contains the settings of the program menu.
 | :---: | :--- |
 | `group_projects_by_tld` | Use grouping by domain zone in the projects menu<br><br>Default value: `off` |
 | `hide_useless_selectors` | Hide the PHP version selection menu for the domain and/or the profile selection menu for the module in situations with one PHP module or one module settings profile, respectively.<br><br>Default value: `on` |
-| `show_projects` | Show the project management menu<br><br>Default value: `on` |
+| `show_addons` | Show the add-on menu<br><br>Default value: `on` |
+| `show_addons_in_groups` | Group add-ons in the menu<br><br>Default value: `on` |
+| `show_addons_in_submenu` | Show the add-on menu in a separate submenu<br><br>Default value: `on` |
 | `show_modules` | Show the module management menu<br><br>Default value: `on` |
 | `show_modules_in_groups` | Group modules in the menu<br><br>Default value: `on` |
 | `show_modules_in_submenu` | Display the menu of modules in a separate submenu.<br><br>Default value: `on` |
+| `show_projects` | Show the project management menu<br><br>Default value: `on` |
 | `show_projects_in_submenu` | Display the menu of projects in a separate submenu.<br><br>Default value: `off` |
 | `show_tray_icon` | Show the program icon. Disable this option if you are running the program in the [Windows Server Core environment](https://en.wikipedia.org/wiki/Server_Core) or plan to use the autorun type of the program that does not require a Windows user login (Windows Task Scheduler -> Startup when the computer boots).<br><br>Default value: `on` |
 
@@ -349,23 +352,23 @@ Using the program menu, you can perform some of the basic settings (selecting th
 
 The menu configuration is located in the file `.\config\menu.ini`, you can also create additional menu items there. To create a new menu item, add a new section with the name of the item and its settings to this file. To apply the changes, you need to restart the program.
 
-### Section `[menu_item_name]` ###
-The section contains the main settings of the menu item, all the parameters of this section are optional. You can use language constants in the section name, for example: `{lang_xxx}`, and specify a path with a nesting level of no more than two, for example: `My Bookmarks\Work\menu_item_name`. If the path is not specified in the section name, a new item will be created at the root of the menu.
+### Section `[ID]` ###
+The section contains the settings of the menu item, all the parameters of this section are optional. You need to set a number as the section ID, it will be used to sort the items when creating the menu.
 
-You can also use special values in the section name: `domains`, `modules`, `domains\domain_name` or `modules\module_name`. In the first case, a new item will be added to the menu of actions on domains or modules, and in the second there, but only for a specific domain or module.
+:warning: **Warning!** Do not use the same IDs in the names of sections, this will lead to incorrect operation of the menu!
 
 | Parameter | Description |
 | :---: | :--- |
-| `command` | The command that will be executed when this menu item is selected.<br><br>If the command is not specified, the menu item will be ignored.<br><br>Default value: (empty) |
+| `caption` | The text of the menu item. You can use language constants in the text, for example: `{lang_xxx}`.<br><br>Default value: (empty) |
+| `category` | The category of the menu item. You can use language constants in the category name, for example: `{lang_xxx}`. Along with the category, you can specify a subcategory with a nesting level of no more than one, for example: `My Bookmarks\Work`. If the category is not specified, the item will be created at the root of the menu.<br><br>You can also use special values as a category: `domains`, `modules`, `addons` and `domains\<domain name>`, `modules\<module name>`, `addons\<extension name>`. In the first case, the item will be added to the menu of actions on domains, modules or add-ons, and in the second there, but only for a specific domain, module or add-on.<br><br>Default value: (empty) |
+| `command` | The command that will be executed when this menu item is selected. If the command is not specified, the menu item will be ignored.<br><br>Default value: (empty) |
 | `enabled` | Display this menu item or not.<br><br>Default value: `on` |
 | `hide` | Hide the window of the called application.<br><br>The option affects only the called subroutine and does not affect new processes created by the called subroutine in any way.<br><br>The option does not work when the value for `command` is not set or is a web link.<br><br>Default value: `off` |
 | `hr_after` | Horizontal separator under the menu item.<br><br>Default value: `off` |
 | `hr_before` | Horizontal separator in front of the menu item.<br><br>Default value: `off` |
-| `need_active_state` | Show this menu item only when the module indicated in the parent menu item or used as a domain PHP engine is in the active state, i.e. enabled. This option only works when the section name starts with `domains`, `modules`, `domains\domain_name` or `modules\module_name`.<br><br>Default value: `off` |
-| `need_active_type` | Show the menu item for modules of the active type only (with the possibility of launching).<br><br>Default value: `off` |
-| `need_inactive_state` | Show this menu item only when the module indicated in the parent menu item or used as a domain PHP engine is in an inactive state, i.e. turned off. This option only works when the section name starts with `domains`, `modules`, `domains\domain_name` or `modules\module_name`.<br><br>Default value: `off` |
-| `need_module_category` | Show the menu item only for those modules that correspond to the specified category. This option only works when the section name starts with `modules` or `modules\module_name`.<br><br>Default value: (empty) |
-| `need_module_shell` | Show this menu item only when the module designated in the parent menu item or used as a domain PHP engine has the ability to launch its shell/cli shell. This option only works when the section name starts with `modules` or `modules\module_name`.<br><br>Default value: `off` |
+| `need_state` | Show the menu item only when the module designated in the parent menu item, or the module designated as the PHP engine of the domain, is in the desired state. This option only works when the section name starts with `domains`, `modules`, `domains\<domain name>` or `modules\<module name>`.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
+| `need_module_category` | Show the menu item only for those modules that correspond to a given category (MySQL, PHP, etc.), do not confuse it with the category of the menu item. This option only works for the menu categories `modules` or `modules\<module_name>`.<br><br>Default value: (empty) |
+| `need_module_shell` | Show the menu item only when the presence of the shell/cli shell of the module designated in the parent menu item, or the module designated as the PHP engine of the domain, corresponds to the value of the option. This option only works for the `modules` or `modules\<module_name>` categories.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
 | `work_directory` | The working directory where the command will be executed (see `command`).<br><br>Attention! When executing some commands (`osp project ...` etc.) the current directory may change, i.e. it does not match the directory specified in `work_directory`.<br><br>Default value: `{root_dir}` |
 
 The following template variables are available for the `command` and `work_directory` parameters:
@@ -376,8 +379,7 @@ The following template variables are available for the `command` and `work_direc
 | `{root_drive}` | Root directory disk |
 | `{root_path}` | The path to the root directory of the program |
 | `{web_panel_url}` | URL of the web interface |
-| `{default_browser}` | The path to the "default browser" executable file (if it is set in the system settings) |
-| **Special variables** | Available only when the section name starts with `domains` or `domains\domain_name` |
+| **Special variables** | Available only when the section name starts with `domains` or `domains\<domain_name>` |
 | `{cgi_dir}` | Domain directory for CGI and Perl scripts |
 | `{host}` | Domain name (Punycode format is used for internationalized domains) |
 | `{host_decoded}` | Domain display name (Punycode format is not used for internationalized domains) |
@@ -385,7 +387,9 @@ The following template variables are available for the `command` and `work_direc
 | `{php_engine}` | Domain PHP module |
 | `{project_home_dir}` | The root directory of the project |
 | `{public_dir}` | Domain public directory |
-| **Special variables** | Available only when the section name starts with `modules` or `modules\module_name` |
+| **Special variables** | Available only when the section name starts with `addons` or `addons\<addon_name>` |
+| `{addon_name}` | Addon name |
+| **Special variables** | Available only when the section name starts with `modules` or `modules\<module_name>` |
 | `{module_name}` | Module name |
 | `{profile_name}` | Name of the current module settings profile |
 
@@ -394,14 +398,19 @@ In addition to template variables for the `command` and `work_directory` paramet
 ### Usage examples ###
 
 ```
-[domains\Open in PHPStrom]
+[21]
 
+caption              = Open in PHPStrom
+category             = domains
 command              = "%COMSPEC%" /c "osp project {host} & start "" "C:\Program Files\JetBrains\PhpStorm 2018.2\bin\phpstorm64.exe" "{project_home_dir}""
 hide                 = on
 
-[My Bookmarks\Search\Google]
+[22]
 
-command              = "{default_browser}" https://google.com
+caption              = Google
+category             = My Bookmarks\Search
+command              = "%COMSPEC%" /c "start "" "https://google.com""
+hide                 = on
 ```
 
 Options: `/c` — run Command and then terminate, `/k` — run Command and then remain open, at the CMD prompt.
