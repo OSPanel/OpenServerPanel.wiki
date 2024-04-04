@@ -355,6 +355,8 @@ The menu configuration is located in the file `.\config\menu.ini`, you can also 
 ### Section `[ID]` ###
 The section contains the settings of the menu item, all the parameters of this section are optional. Any unique value must be set as the section ID. The menu items are sorted in the same order as the sections describing them in the `.\config\menu.ini` file.
 
+:warning: **Warning!** Do not use the same IDs in the names of sections, this will lead to incorrect operation of the menu!
+
 | Parameter | Description |
 | :---: | :--- |
 | `caption` | The text of the menu item. You can use language constants in the text, for example: `{lang_xxx}`.<br><br>Default value: (empty) |
