@@ -353,9 +353,7 @@ Using the program menu, you can perform some of the basic settings (selecting th
 The menu configuration is located in the file `.\config\menu.ini`, you can also create additional menu items there. To create a new menu item, add a new section with the name of the item and its settings to this file. To apply the changes, you need to restart the program.
 
 ### Section `[ID]` ###
-The section contains the settings of the menu item, all the parameters of this section are optional. You need to set a number as the section ID, it will be used to sort the items when creating the menu.
-
-:warning: **Warning!** Do not use the same IDs in the names of sections, this will lead to incorrect operation of the menu!
+The section contains the settings of the menu item, all the parameters of this section are optional. Any unique value must be set as the section ID. The menu items are sorted in the same order as the sections describing them in the `.\config\menu.ini` file.
 
 | Parameter | Description |
 | :---: | :--- |
