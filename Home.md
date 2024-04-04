@@ -259,6 +259,7 @@ The section contains the settings of the program menu.
 
 | Parameter | Description |
 | :---: | :--- |
+| `do_not_group_single_item` | Do not group lists of a single element (see `show_addons_in_groups`, `show_modules_in_groups` and `show_projects_in_groups`)<br><br>Default value: `on` |
 | `hide_useless_selectors` | Hide the PHP version selection menu for the domain and/or the profile selection menu for the module in situations with one PHP module or one module settings profile, respectively.<br><br>Default value: `on` |
 | `show_addons` | Show the add-on menu<br><br>Default value: `on` |
 | `show_addons_in_groups` | Group add-ons in the menu<br><br>Default value: `on` |
