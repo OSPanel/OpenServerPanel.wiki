@@ -225,7 +225,7 @@ All modules work in their own isolated environment. This environment is formed b
 
 When activating the module environment with the command `osp use...` the console uses an isolated module environment. Other system programs, for example git.exe or ssh.exe , are not available at the same time. To access both the system environment and the module environment at the same time, you need to activate the system environment with the command `osp reset`, and then add the environment of the selected module to it with the command `osp add ...`. To get the required environment, use the command `osp add...` can be applied repeatedly.
 
-When activating the project environment with the `osp project ...` command the console uses a combined environment from the system environment, the environment of the PHP module of the project (see [php_engine](https://github.com/OSPanel/OpenServerPanel/wiki#section-domain_name)) and additional modules of the project (see [project_add_modules](https://github.com/OSPanel/OpenServerPanel/wiki#section-domain_name)). If the project settings specify `project_use_sys_env = off`, then the system environment is not applied, respectively, you will not have access to the programs installed in the system, for example git.exe or ssh.exe.
+When activating the project environment with the `osp project ...` command the console uses a combined environment from the system environment, the environment of the PHP/Nginx modules of the project (see [project_env](https://github.com/OSPanel/OpenServerPanel/wiki#section-domain_name)).
 
 Program setup
 ------------
