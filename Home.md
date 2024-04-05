@@ -34,16 +34,16 @@ The main differences between OSPanel 6 and OSPanel 5:
 
 Why staying on version 5 is harmful and unsafe:
 
-- It is not possible to specify the PHP version for domains and use different versions of PHP at the same time
-- There are no opportunities for setting the environment of modules and normal operation with modules in the console
-- It is impossible to add new atypical modules (launch commands are sewn into the source code of the program!)
-- Modules may not start due to incorrect encoding of configs with incorrectly set settings in Windows
-- The possibility of database corruption when Windows shut down
+- You can't use different versions of PHP for your projects at the same time
+- It is not possible to configure the environment of the modules and therefore there is no normal work with the modules in the console
+- It is impossible to add new atypical modules (launch commands are embedded in the source code of the program!)
+- Modules may not start due to incorrect encoding of configs under certain settings in Windows
+- There is a possibility of database corruption when Windows shut down
 - Lack of stability in the operation of modules due to the outdated way they are launched in the system
-- A meager set of extensions and a poorly tested Apache/PHP configuration
-- Lack of important file system checks and system settings
-- Failures during long-term operation of the task scheduler
-- Unsolvable compatibility issues with new versions of Windows
+- A meager set of PHP module extensions and a poorly tested Apache and PHP configuration
+- Important checks of the file system and system settings are missing
+- There are failures when the task scheduler is running for a long time
+- There are unsolvable compatibility issues with new versions of Windows
 - There are many other reasons inherent in outdated software...
 
 System requirements
