@@ -10,8 +10,6 @@ Open Server Panel can work without installation, only preliminary preparation of
 
 The software package can be managed via the web interface (in development), the command line interface (CLI), as well as using the tray menu.
 
-Join our group [Telegram](https://t.me/ospanel_chat) and read about the new versions first! We will be happy to discuss any of your ideas with you, and an army of experienced users is always ready to help.
-
 Features
 ------------
 
