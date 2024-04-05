@@ -54,7 +54,7 @@ System requirements
 ------------
 | Type | Description |
 | ---: | :--- |
-| **Operating system** | Windows 10 v1607 / Windows Server 2016 or later<br>There are no versions for Linux and macOS<br>32-bit systems are not supported |
+| **Operating system** | Windows 10 v1607 / Windows Server 2016 or later<br>32-bit systems are not supported<br>There are no versions for Linux and macOS |
 | **Free hardware resources** | from 3 GB of RAM and from 10 GB of disk space |
 | **Mandatory software** | MSVC++ 2005-2022 Redistributable Packages (it is included) |
 | **File system** | NTFS (network drives are not supported) |
