@@ -332,7 +332,7 @@ The section contains the main project settings, all parameters of this section a
 | `project_commands` | A set of commands executed when activating the project environment. Usually this option is not set (empty) or is equal to `cd ..` (to clarify the working directory of the project). The encoding is "default" during command execution = 65001 (UTF-8), it can be changed with the command `chcp <ENCODING>`.<br><br>**Important!** To call subroutines, be sure to use `call`!<br><br>Example of **incorrect** command: `cd .. & {root_dir}\home\{host}\test.bat`<br>Example of a **correct** command: `cd .. & call {root_dir}\home\{host}\test.bat`<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
 | `project_dir` | The root directory of the project used by the command `osp project <DOMAIN>`. If an empty value is set, the value of the `public_dir` option is used<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
 | `project_env` | A list of add-ons and modules (separated by a space), among which they join the project environment when activated by the `osp project <DOMAIN>` command. The default value is `System`, which allows you to use the programs installed on the system, for example git.exe or ssh.exe . Disable `System` only if there is a conflict with the software installed in the system when working with the project environment in the console. The environments of the modules specified in `php_engine` and `nginx_engine` are always connected and do not require additional indication in `project_env`.<br><br>The value `System` is unique and represents the original Windows environment system. If the parameter is not specified, the global value from the main program settings is used. |
-| `terminal_codepage` | The encoding of the console when working with the project environment (for example, 65001 or 1251). If the parameter is not specified, the encoding specified for the PHP module environment will be used, or, if additional modules are specified for the project, the last activated module from the `project_add_modules` list. If the encoding is specified, it is activated AFTER executing all service commands, including `project_add_commands`.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
+| `terminal_codepage` | The encoding of the console when working with the project environment (for example, 65001 or 1251). If the parameter is not specified, the encoding specified for the PHP module environment will be used. If the encoding is specified, it is activated AFTER executing all service commands, including `project_commands`.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
 
 The following template variables are available:
 
@@ -385,7 +385,7 @@ The following template variables are available for the `command` and `work_direc
 | `{host_decoded}` | Domain display name (Punycode format is not used for internationalized domains) |
 | `{nginx_engine}` | Domain PHP module |
 | `{php_engine}` | Domain PHP module |
-| `{project_home_dir}` | The root directory of the project |
+| `{project_dir}` | The root directory of the project |
 | `{public_dir}` | Domain public directory |
 | **Special variables** | Available only when the section name starts with `addons` or `addons\<addon_name>` |
 | `{addon_name}` | Addon name |
@@ -402,7 +402,7 @@ In addition to template variables for the `command` and `work_directory` paramet
 
 caption              = Open in PHPStrom
 category             = domains
-command              = "%COMSPEC%" /c "osp project {host} & start "" "C:\Program Files\JetBrains\PhpStorm 2018.2\bin\phpstorm64.exe" "{project_home_dir}""
+command              = "%COMSPEC%" /c "osp project {host} & start "" "C:\Program Files\JetBrains\PhpStorm 2018.2\bin\phpstorm64.exe" "{project_dir}""
 hide                 = on
 
 [22]
