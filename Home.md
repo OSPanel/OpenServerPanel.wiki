@@ -18,10 +18,10 @@ Open Server Panel 6 is, in fact, a new software product, the source code of whic
 The main differences between OSPanel 6 and OSPanel 5:
 
 - Full user access to the entire configuration of modules
-- Program management in console mode and via the web interface
+- Program management in console mode and via the web interface (under development)
 - Full control over processes (including monitoring and recovery after a failure)
-- The possibility of parallel operation of any modules (you can turn on at least all at the same time)
-- Ability to create module configuration profiles (including configuration files)
+- The possibility of parallel operation of any modules (you can enable all at the same time)
+- Ability to create module configuration profiles (including configuration files and data)
 - Personalization of settings for each domain (from IP to PHP version)
 - SSL and IPv6 support without additional configuration
 - Pre-configured environment for each module (up to the entry into the shell/cli with one command)
