@@ -4,7 +4,7 @@ This documentation has been translated into English using machine technologies. 
 
 About the program
 ------------
-Open Server Panel is an advanced analog of such WAMP assemblies like Xampp, Denwer, Vertrigo, Wampserver and other similar programs. If you have previously worked with such software, then it will not be difficult for you to quickly master the Open Server Panel. 
+Open Server Panel is an advanced analog of such WAMP assemblies like Xampp, Wampserver, Herd, Denwer, Vertrigo and other similar programs. If you have previously worked with such software, then it will not be difficult for you to quickly master the Open Server Panel.
 
 Open Server Panel can work without installation, only preliminary preparation of the system is required. This means that you can safely transfer the program directory to any place on the disk or even copy it to another computer. The package already includes a tool for preparing Windows to work with the Open Server Panel — [System Preparation Tool](https://github.com/OSPanel/SysPrepTool).
 
