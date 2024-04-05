@@ -10,6 +10,8 @@ Open Server Panel can work without installation, only preliminary preparation of
 
 The software package can be managed via the web interface (in development), the command line interface (CLI), as well as using the tray menu.
 
+Please let us know about any problems that have arisen while working with the program, as well as about your ideas for improving/changing the functionality and interface. Join our group [Telegram](https://t.me/ospanel_chat) and read about the new versions first!
+
 Features
 ------------
 
@@ -31,10 +33,6 @@ The main differences between OSPanel 6 and OSPanel 5:
 - Correctly working Composer in all PHP modules
 - 100% stability of work without bugs / hangs and problems with encodings
 - Public access to all settings/templates/languages/documentation on GitHub
-
-The web interface is under development, so at the moment the program management is available only in console mode, and changing the settings is possible only by manually editing the configuration files.
-
-Please let us know about any problems that have arisen while working with the program, as well as about your ideas for improving/changing the functionality and interface. Join our group [Telegram](https://t.me/ospanel_chat) and read about the new versions first!
 
 Why staying on version 5 is harmful and unsafe:
 
