@@ -644,11 +644,11 @@ For those scripts and software that check the correctness of the domain name, yo
 
 For all modules and add-ons in the Open Server Panel, the environment has been pre-configured, this environment is available by the command `osp use ...`. Also, the modules have the ability to quickly launch the shell/cli shell, if available. To run the shell/cli shell of a module, it is not necessary to activate or attach its environment, it is enough to use the command `osp shell ...`.
 
-To switch between web projects in the console, it is enough to use the command `osp project ...`, which immediately activates the project environment (PHP domain module + modules specified in the variable `project_add_modules`) and performs a transition to its root directory.
+To switch between web projects in the console, it is enough to use the command `osp project ...`, which immediately activates the project environment (PHP/Nginx module + modules and add-ons specified in `project_env`) and navigates to its root directory.
 
 PHP modules are combined (except FCGI modules), they combine Apache and PHP.
 
-When working with the console, the current environment is always displayed in the window title (or in the tab name), for example: `PHP-8.0 + MySQL-5.7 | Open Server Panel`. Modules of different types can be easily combined into one common environment with the command `osp add ...`. When combining among modules and matching variable names in such a combined environment, the value of the variable of the module that is connected last becomes final (except for the PATH variable, whose values are combined).
+When working with the console, the current environment is always displayed in the window title (or in the tab name), for example: `PHP-8.0 + MySQL-5.7 | Open Server Panel`. Modules of different types can be easily combined into one common environment with the command `osp add ...`. If there are variables with the same names inside different environments, the final value of the variable becomes the value from the environment of the module that was last connected (except for the PATH variable, whose values are combined).
 
 Example of enabling multiple modules:
 
@@ -686,14 +686,13 @@ Current environment: PHP-7.4 + MySQL-5.7
 Current environment: PHP-7.4 + MySQL-5.7 + Redis-7.0
 ```
 
-The current environment will allow you to work simultaneously with PHP-7.4, Apache-2.4, MySQL-5.7, Redis-7.0 and Perl (since Perl is an add-on available in any module environment), for example:
+The current environment will allow you to work simultaneously with PHP-7.4, Apache-2.4, MySQL-5.7 and Redis-7.0, for example:
 
 ```
 php -v
 httpd -V
 mysql -V
 redis-cli -v
-perl -v
 ```
 
 ### Working with Composer ###
