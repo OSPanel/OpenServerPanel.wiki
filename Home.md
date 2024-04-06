@@ -730,11 +730,14 @@ Before creating your first module, let's look at its intended structure. The min
                 │   └── templates     # Directory for placing templates
                 ├── default_data      # Directory with initial profile data (if required)
                 ├── module.dat        # Descriptive module file
+                ├── menu.ini          # The file with the module menu settings (additional items)
                 └── lang              # Directory for placing language files (English.ini, Russian.ini, etc.)
 
 Now you can create your own module using the above example directory structure.
 
 Language files can be placed in the directory `.\modules\<new_module_name>\ospanel_data\lang` and should contain only module constants in the `[main]` section. If your module will include language files, be sure to use a unique prefix in the name of all constants inside such files, for example: `mymod_...`.
+
+An additional module menu (if necessary) is specified in the file `.\modules\<newmodule name>\ospanel_data\menu.ini`. The IDs of the sections with settings in this file must be unique and not match the IDs from the main menu settings file `.\config\menu.ini`. When generating an ID, it is recommended to use a unique prefix equal to the module name.
 
 The settings file `settings.ini` must be created in the directory `.\modules\<new_module_name>\ospanel_data\default`, and the configuration file templates must be placed in the directory `.\modules\<new_module_name>\ospanel_data\default\templates`. Place the initial data, if any (for example databases), in the directory `.\modules\<new_module_name>\ospanel_data\default_data`.
 
