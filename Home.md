@@ -257,6 +257,7 @@ The section contains the settings of the program menu.
 | :---: | :--- |
 | `do_not_group_single_item` | Do not group lists of a single element (see `show_addons_in_groups`, `show_modules_in_groups` and `show_projects_in_groups`)<br><br>Default value: `on` |
 | `hide_useless_selectors` | Hide the PHP version selection menu for the domain and/or the profile selection menu for the module in situations with one PHP module or one module settings profile, respectively.<br><br>Default value: `on` |
+| `show_icons` | Show icons in the program menu<br><br>Default value: `on` |
 | `show_addons` | Show the add-on menu<br><br>Default value: `on` |
 | `show_addons_in_groups` | Group add-ons in the menu<br><br>Default value: `on` |
 | `show_addons_in_submenu` | Show the add-on menu in a separate submenu<br><br>Default value: `on` |
@@ -366,6 +367,7 @@ The section contains the settings of the menu item, all the parameters of this s
 | `hide` | Hide the window of the called application.<br><br>The option affects only the called subroutine and does not affect new processes created by the called subroutine in any way.<br><br>The option does not work when the value for `command` is not set or is a web link.<br><br>Default value: `off` |
 | `hr_after` | Horizontal separator under the menu item.<br><br>Default value: `off` |
 | `hr_before` | Horizontal separator in front of the menu item.<br><br>Default value: `off` |
+| `icon` | The name of the icon from the Font Awesome Free Solid set<br><br>Default value: (empty) |
 | `need_state` | Show the menu item only when the module designated in the parent menu item, or PHP/Nginx (if specified) the module designated as the domain engine is in the desired state. This option only works when the section name starts with `domains`, `modules`, `domains\<domain_name>` or `modules\<module_name>`.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
 | `need_category` | Show the menu item only for those modules or addons that correspond to a given category (MySQL, PHP, etc.), do not confuse it with the category of the menu item. This option only works for the `modules`, `addons`, `modules\<module_name>`, `addons\<addon_name>` menu categories.<br><br>Default value: (empty) |
 | `need_module_shell` | Show the menu item only when the presence of the shell/cli shell of the module designated in the parent menu item, or the module designated as the PHP engine of the domain, corresponds to the value of the option. This option only works for the `modules` or `modules\<module_name>` categories.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
