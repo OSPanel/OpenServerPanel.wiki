@@ -154,7 +154,8 @@ add     <MODULE|ADDON>      Merge the environment of the module/add-on with the 
                             Attention! Creating a common environment for several modules from the
                             same category can lead to unpredictable errors in their work!
 info                        Show information about the current environment
-project <DOMAIN>            Activate the project environment and go to its root directory
+project <DOMAIN>   [start]  Activate the project environment and go to its root directory
+                            Use the "start" flag to start the project (if configured)
 reset   [init]              Reset the current environment (original system environment)
                             Use the "init" flag to initialize the command line interface
 use     <MODULE|ADDON>      Apply the environment of the specified module or add-on
