@@ -404,6 +404,7 @@ caption              = Open in PHPStrom
 category             = domains
 command              = "%COMSPEC%" /c "osp project {host} & start "" "C:\Program Files\JetBrains\PhpStorm 2018.2\bin\phpstorm64.exe" "{project_dir}""
 hide                 = on
+icon                 = code
 
 [22]
 
@@ -411,6 +412,7 @@ caption              = Google
 category             = My Bookmarks\Search
 command              = "%COMSPEC%" /c "start "" "https://google.com""
 hide                 = on
+icon                 = bookmark
 ```
 
 Options: `/c` — run Command and then terminate, `/k` — run Command and then remain open, at the CMD prompt.
