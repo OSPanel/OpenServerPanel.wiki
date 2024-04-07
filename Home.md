@@ -950,7 +950,7 @@ Features of the work
 
 ### Console ###
 
-By default, the Open Server Panel uses CMD.exe (command line interpreter). It is recommended to install and use Windows Terminal, which is a new, modern terminal application for users of command—line shells such as Command Prompt, PowerShell and WSL. See the `use_win_terminal` option.
+By default, the Open Server Panel uses CMD.exe (command line interpreter). It is recommended to install and use Windows Terminal, which is a new, modern terminal application for command—line shells such as Command Prompt, PowerShell and WSL. See the `use_win_terminal` option.
 
 It is not recommended to change the configuration of the Open Server Panel menu to use programs such as ConEmu and CMDer (based on ConEmu), because the ConEmu project is actually abandoned by the developer and has more than 1000 open issues on GitHub.
 
