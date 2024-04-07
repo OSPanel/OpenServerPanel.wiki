@@ -146,18 +146,16 @@ Directory structure
 Management (CLI)
 ------------
 ```
-Using: osp <command> [<arguments>]
+Usage: osp <command> [<arguments>]
 
 Environment management:
 
 add     <MODULE|ADDON>      Merge the environment of the module/add-on with the current environment
-                            Attention! Creating a common environment for several modules from the
-                            same category can lead to unpredictable errors in their work!
 info                        Show information about the current environment
 project <DOMAIN>   [start]  Activate the project environment and go to its root directory
-                            Use the "start" flag to start the project (if configured)
+                            Use [start] to start the project (if configured)
 reset   [init]              Reset the current environment (original system environment)
-                            Use the "init" flag to initialize the command line interface
+                            Use [init] to initialize the command line interface
 use     <MODULE|ADDON>      Apply the environment of the specified module or add-on
                             If the module is disabled, then working with some of its utilities or
                             commands, including working with data (databases), may not be available!
@@ -177,6 +175,7 @@ status  <MODULE>            Show module status information
 
 Node.js management:
 
+node    add     <N>         Merge the Node environment with the current environment
 node    install <N> [ARCH]  Install the version Node.js. As the version number <N>, you can
                             specify a specific version, "latest" for the latest current version,
                             or "lts" for the latest LTS version. Set the [ARCH] parameter to
@@ -184,7 +183,7 @@ node    install <N> [ARCH]  Install the version Node.js. As the version number <
                             specify "all" to install both versions of Node.js at the same time.
 node    list   [available]  Show a list of installed Node.js versions
                             Use the [available] flag to view the available Node.js versions
-node    mode   <N>  [ARCH]  Show the current bit depth of the Node.js version <N>
+node    mode    <N> [ARCH]  Show the current bit depth of the Node.js version <N>
                             Set [ARCH] to 32 or 64 to change the current bit depth
 node    node_mirror  [URL]  Set the node mirror. By default: https://nodejs.org/dist/
                             Leave [URL] blank to set the default URL
@@ -193,34 +192,32 @@ node    npm_mirror   [URL]  Set the npm mirror. By default: https://github.com/n
 node    proxy        [URL]  Set the proxy server to use when loading Node.js
                             Leave [URL] empty to view the current proxy
                             Set [URL] to "none" to disable the proxy
-node    uninstall      <N>  Deleting a previously installed version of Node.js
-node    use            <N>  Apply the specified version environment Node.js
+node    uninstall <N>       Deleting a previously installed version of Node.js
+node    use       <N>       Apply the specified version environment Node.js
 
 Other commands:
 
 addons                      Show information about add-ons
 cacert  <init|show|deinit>  Generate and install|show|delete a root certificate (CA)
-                            When installing a new one, all old root certificates (CA) will be deleted
+                            When installing a new one, all old root certificates will be deleted
 convert <DOMAIN>            Convert domain name from/to Punycode
 domains                     Show information about domains
 exit                        Shutting down the program (the current environment will be reset)
-log     <MODULE|...>   [N]  Show module/component log (last N lines, by default: 15)
+log     <MODULE|...>   [N]  Show the module/component log (last N lines, by default: 15)
                             Other possible arguments: api, general, scheduler, smtp
 modules                     Show information about modules
 sysprep [silent|ssd]        Launch the Operating System Preparation tool
-                            Add the "silent" flag to start the system preparation in silent mode
-                            The "ssd" flag is similar to "silent" (but with SSD settings optimized)
+                            Add [silent] to start the system preparation in silent mode
+                            The [ssd] flag is similar to [silent] (but with SSD settings optimized)
                             Preparation in silent mode occurs automatically and without tracking
                             progress, and after its completion, a reboot will be performed!
-                            To start the silent preparation process without a confirmation request
-                            from Windows, the console must be started with Administrator rights
 version                     Show information about the program version
 
 Usage examples:
 
 osp exit & ospanel          Restarting the program
-osp use PostgreSQL-9.6      Using the PostgreSQL-9.6 module environment in the console
-osp on PHP-8.1 myprofile    Enabling the PHP-8.1 module with changing the settings profile to MyProfile
+osp use PostgreSQL-9.6      Usage the PostgreSQL-9.6 module environment in the console
+osp on PHP-8.1 myprofile    Enabling PHP-8.1 with changing the settings profile to MyProfile
 osp restart mysql-8.0       Restarting the MySQL-8.0 module (module name is accepted in any case)
 osp reset & osp add bind    Combining the system environment with the Bind environment
 ```
