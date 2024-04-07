@@ -175,7 +175,7 @@ restart <MODULE> [PROFILE]  Restart the module (if necessary, specify a new acti
 shell   <MODULE>            Launch the shell or command line interface of the module (if available)
 status  <MODULE>            Show module status information
 
-NVM Management:
+Node.js management:
 
 node    install <N> [ARCH]  Install the version Node.js. As the version number <N>, you can
                             specify a specific version, "latest" for the latest current version,
