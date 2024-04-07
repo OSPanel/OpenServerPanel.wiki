@@ -956,3 +956,8 @@ It is not recommended to change the configuration of the Open Server Panel menu 
 Node Version Manager (NVM) is included in the Open Server Panel distribution and is installed as an add-on. NVM is not directly accessible to the user, all interaction with it takes place through a special layer in the form of the command `osp node ...`.
 
 Since working with NVM occurs through a layer, the user should only take note of error messages from NVM. Do not accept and ignore the NVM output tips for using the `nvm ...` commands - they are unavailable. This use of NVM is forced, because the original NVM cannot use multiple versions of Node.js is simultaneous and can only switch between them.
+
+For convenient application launch, it is recommended to use **nodemon** ([more details](https://www.digitalocean.com/community/tutorials/workflow-nodemon)). The application launch command can be set in the domain settings using the `project_start_command` option, for example:
+```
+project_start_command = nodemon app.js
+```
