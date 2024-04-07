@@ -944,3 +944,18 @@ Nginx modules
 ------------
 
 The following Nginx modules have been added to the distribution (missing from the original Nginx package): brotli_module, http_geoip_module, http_geoip2_module, http_image_filter_module, poll_module, stream_geoip_module, stream_realip_module, stream_ssl_preread_module.
+
+Features of the work
+------------
+
+### Console ###
+
+By default, the program uses CMD.exe (command line interpreter). It is recommended to install and use Windows Terminal, which is a new, modern terminal application for users of command—line shells such as Command Prompt, PowerShell and WSL. See the `use_win_terminal` option.
+
+It is not recommended to change the configuration of the Open Server Panel menu to use programs such as ConEmu and CMDer (based on ConEmu), because the ConEmu project is actually abandoned by the developer and has more than 1000 open issues on GitHub.
+
+### NVM ###
+
+Node Version Manager (NVM) is included in the Open Server Panel distribution and is installed as an add-on. NVM is not directly accessible to the user, all interaction with it takes place through a special layer in the form of the command `osp node ...`.
+
+Since working with NVM occurs through a layer, the user should only take note of error messages from NVM. Do not accept and ignore the NVM output tips for using the `nvm ...` commands - they are unavailable.
