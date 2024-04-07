@@ -175,6 +175,27 @@ restart <MODULE> [PROFILE]  Restart the module (if necessary, specify a new acti
 shell   <MODULE>            Launch the shell or command line interface of the module (if available)
 status  <MODULE>            Show module status information
 
+NVM Management:
+
+node    install <N> [ARCH]  Install the version Node.js. As the version number <N>, you can
+                            specify a specific version, "latest" for the latest current version,
+                            or "lts" for the latest LTS version. Set the [ARCH] parameter to
+                            32 or 64 to install the 32-bit or 64-bit version (by default), or
+                            specify "all" to install both versions of Node.js at the same time.
+node    list   [available]  Show a list of installed Node.js versions
+                            Use the [available] flag to view the available Node.js versions
+node    mode   <N>  [ARCH]  Show the current bit depth of the Node.js version <N>
+                            Set [ARCH] to 32 or 64 to change the current bit depth
+node    node_mirror  [URL]  Set the node mirror. By default: https://nodejs.org/dist/
+                            Leave [URL] blank to set the default URL
+node    npm_mirror   [URL]  Set the npm mirror. By default: https://github.com/npm/cli/archive/
+                            Leave [URL] blank to set the default URL
+node    proxy        [URL]  Set the proxy server to use when loading Node.js
+                            Leave [URL] empty to view the current proxy
+                            Set [URL] to "none" to disable the proxy
+node    uninstall      <N>  Deleting a previously installed version of Node.js
+node    use            <N>  Apply the specified version environment Node.js
+
 Other commands:
 
 addons                      Show information about add-ons
