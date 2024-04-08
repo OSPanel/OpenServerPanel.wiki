@@ -325,9 +325,9 @@ Setting up domains
 ------------
 Domains and their settings are set in the file `.\config\domains.ini`. To create a domain, add a new section with the domain name and its settings to this file. To apply the changes, you need to restart the program or PHP/Nginx modules that you specified in the domain settings, and, if necessary, clear the DNS cache in the browser. When selecting PHP and Nginx versions using the project management menu, all necessary restarts and initializations are performed automatically.
 
-:warning: **Warning!** Browsers running on the Chrome engine (Chrome, Edge, Vivaldi, Yandex Browser, etc.) do not see local domains with IPv6 addresses in the absence of IPv6 access to the global Internet. To work with such domains, use the Firefox browser, or refuse to use IPv6 addresses for PHP/Nginx modules and domains.
+**Important!** Browsers running on the Chrome engine (Chrome, Edge, Vivaldi, Yandex Browser, etc.) do not see local domains with IPv6 addresses in the absence of IPv6 access to the global Internet. To work with such domains, use the Firefox browser, or refuse to use IPv6 addresses for PHP/Nginx modules and domains.
 
-:warning: **Warning!** If you use a VPN or proxy, then local domains may not be available in your browser. To access local domains, you need to add all local domains to the exceptions of your VPN client.
+**Important!** If you use a VPN or proxy, then local domains may not be available in your browser. To access local domains, you need to add all local domains to the exceptions of your VPN client.
 
 ### Section `[domain_name]` ###
 
@@ -375,7 +375,7 @@ The menu configuration is located in the file `.\config\menu.ini`, you can also 
 ### Section `[ID]` ###
 The section contains the settings of the menu item, all the parameters of this section are optional. Any unique value must be set as the section ID. The menu items are sorted in the same order as the sections describing them in the `.\config\menu.ini` file.
 
-:warning: **Warning!** Do not use the same IDs in the names of sections, this will lead to incorrect operation of the menu!
+**Important!** Do not use the same IDs in the names of sections, this will lead to incorrect operation of the menu!
 
 | Parameter | Description |
 | :---: | :--- |
@@ -447,7 +447,7 @@ The settings of any of the modules in the Open Server Panel are set in the file 
 You can create additional module settings profiles yourself. To create a new profile, for example `MyProfile`, it is enough to create a copy of any existing profile of the selected module, for example by copying the directory of the original profile `.\config\<module_name>\Default` to `.\config\<module_name>\MyProfile`. If the module works with data in the `.\data` directory, then you will need to create a directory with data for the new profile, for example by copying the directory of the original profile `.\data\<module_name>\Default` to `.\data\<module_name>\MyProfile`. Instead of copying an existing profile, you can also use the original module settings and data storage (`.\modules\<module_name>\ospanel_data\default` and`.\modules\<module_name>\ospanel_data\default_data` respectively).
 
 :information_source: **Attention!** To apply the changes, the module must be restarted/reinitialized.
-<br><br>:warning: **Warning!** Do not edit the module's basic settings file `.\config\<module_name>\module.ini`. The process of working with it is fully automated and does not require user intervention.
+<br><br>**Important!** Do not edit the module's basic settings file `.\config\<module_name>\module.ini`. The process of working with it is fully automated and does not require user intervention.
 
 ### Section `[main]` ###
 The section contains the basic settings of the module, all parameters of this section are optional.
@@ -606,7 +606,7 @@ All modules are configured to use only local IP addresses (except Bind and Unbou
 
 :information_source: **Attention!** It is not possible to run PostgreSQL modules with account Control (UAC) disabled or with Administrator rights!
 
-:warning: **Warning!** Do not run Open Server Panel on public IP without additional protection and prior careful configuration, this is extremely dangerous and can lead to unauthorized access to your computer, up to full control over the system and loss of all files.
+**Important!** Do not run Open Server Panel on public IP without additional protection and prior careful configuration, this is extremely dangerous and can lead to unauthorized access to your computer, up to full control over the system and loss of all files.
 
 Be sure to set strong passwords for all users (if the module has such an opportunity) and configure remote access rights before you launch any module on a public IP (if you plan to).
 
@@ -762,7 +762,7 @@ An additional module menu (if necessary) is specified in the file `.\modules\<ne
 
 The settings file `settings.ini` must be created in the directory `.\modules\<new_module_name>\ospanel_data\default`, and the configuration file templates must be placed in the directory `.\modules\<new_module_name>\ospanel_data\default\templates`. Place the initial data, if any (for example databases), in the directory `.\modules\<new_module_name>\ospanel_data\default_data`.
 
-:warning: **Warning!** Never use directories `.\modules\<new_module_name>\ospanel_data\default` and `.\modules\<new_module_name>\ospanel_data\default_data` for everyday work, because it won't have any effect. These directories are the repository of the original profile and are no longer used by the program. In the future, they will be used to restore the original profile when resetting the module settings.
+**Important!** Never use directories `.\modules\<new_module_name>\ospanel_data\default` and `.\modules\<new_module_name>\ospanel_data\default_data` for everyday work, because it won't have any effect. These directories are the repository of the original profile and are no longer used by the program. In the future, they will be used to restore the original profile when resetting the module settings.
 
 You also need to create and fill in a descriptive module file `.\modules\<new_module_name>\ospanel_data\module.dat`. The file format is similar to the format of .ini files, in it you need to create a section `[main]` with the following parameters:
 
@@ -886,7 +886,7 @@ If an extension is not available for a certain version of PHP, it means that the
 
 ### Compatibility of PHP extensions ###
 
-:warning: **Warning!** Do not change the order of connection of extensions in the PHP configuration template. Extensions are connected in the order of dependence on each other and may not work if the order of their activation is changed.
+**Important!** Do not change the order of connection of extensions in the PHP configuration template. Extensions are connected in the order of dependence on each other and may not work if the order of their activation is changed.
 
 | Extension | Dependence | Incompatibility |
 | :---: | :---: | :---: |
