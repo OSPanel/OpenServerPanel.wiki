@@ -175,12 +175,13 @@ status  <MODULE>            Show module status information
 
 Node.js management:
 
-node    add     <N>         Merge the Node environment with the current environment
 node    install <N> [ARCH]  Install the version Node.js. As the version number <N>, you can
                             specify a specific version, "latest" for the latest current version,
                             or "lts" for the latest LTS version. Set the [ARCH] parameter to
                             32 or 64 to install the 32-bit or 64-bit version (by default), or
-                            specify "all" to install both versions of Node.js at the same time.
+                            specify "all" to install both versions at the same time. To work with
+                            the environment of the new Node use the commands "osp use Node-x.x.x"
+                            and "osp add Node-x.x.x", indicating the version number with a prefix.
 node    list   [available]  Show a list of installed Node.js versions
                             Use the [available] flag to view the available Node.js versions
 node    mode    <N> [ARCH]  Show the current bit depth of the Node.js version <N>
@@ -193,7 +194,6 @@ node    proxy        [URL]  Set the proxy server to use when loading Node.js
                             Leave [URL] empty to view the current proxy
                             Set [URL] to "none" to disable the proxy
 node    uninstall <N>       Deleting a previously installed version of Node.js
-node    use       <N>       Apply the specified version environment Node.js
 
 Other commands:
 
@@ -349,7 +349,7 @@ The section contains the main project settings, all parameters of this section a
 | `ssl_auto_cert` | Automatic generation and use of SSL certificate files. The value of the option is always `off` if it is not enabled in the settings of the module that is assigned to the domain as an PHP engine (see `php_engine`) or an Nginx engine (see `nginx_engine`). The domain itself, all its aliases and IP addresses are registered in the certificate. If you missed importing the ROOT certificate during the installation of the Open Server Panel, or if the ROOT certificate was lost (deleted), then run the `osp cacert init` command in the Open Server Panel console.<br><br>If your browser does not use the Windows Certificate Store (for example, Firefox browser), then you need to import it into the browser yourself (for Firefox: Settings->Certificates->View certificates...-> "Certificate Authorities" tab->Import...) the root certificate of the program: `data\ssl\root\cert.crt`. Do not forget to do a similar import after each re-creation of the root certificate with the command `osp cacert init`.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: `on` |
 | `ssl_cert_file` | Certificate file. Template variables can be used.<br><br>Default value if the `ssl_auto_cert` option is enabled: `{root_dir}\data\ssl\domains\{host}\cert.crt`<br><br>Default value if the `ssl_auto_cert` option is disabled: `{root_dir}\user\ssl\default\cert.crt` |
 | `ssl_key_file` | Key file. Template variables can be used.<br><br>Default value if the `ssl_auto_cert` option is enabled: `{root_dir}\data\ssl\domains\{host}\cert.key`<br><br>Default value if the `ssl_auto_cert` option is disabled: `{root_dir}\user\ssl\default\cert.key` |
-| `project_command` | The command to launch the project. For example: `nodemon app.js`<br><br>The encoding is "default" during command execution = 65001 (UTF-8), it can be changed with the command `chcp <ENCODING>`.<br><br>**Important!** To call subroutines .bat or .cmd be sure to use `call`!<br><br>Example of **incorrect** command: `cd .. & {root_dir}\home\{host}\test.bat`<br>Example of a **correct** command: `cd .. & call {root_dir}\home\{host}\test.bat`<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
+| `project_command` | The command to launch the project. For example: `nodemon app.js`<br><br>The encoding is "default" during command execution = 65001 (UTF-8), it can be changed with the command `chcp <ENCODING>`.<br><br>**Important!** To call subroutines .bat or .cmd be sure to use `call`!<br><br>Example of **incorrect** command: `{root_dir}\home\{host}\test.bat`<br>Example of a **correct** command: `{root_dir}\home\{host}\test.bat`<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
 | `project_dir` | The root directory of the project used by the command `osp project <DOMAIN>`. If an empty value is set, the value of the `public_dir` option is used<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
 | `project_env` | A list of add-ons and modules (separated by a space), among which they join the project environment when activated by the `osp project <DOMAIN>` command. The default value is `System`, which allows you to use the programs installed on the system, for example git.exe or ssh.exe. Disable `System` only if there is a conflict with the software installed in the system when working with the project environment in the console. The environments of the modules specified in `php_engine`, `nginx_engine` and `node_engine` are always connected and do not require additional indication in `project_env`.<br><br>If the parameter is not specified, the global value from the main program settings is used. The default value is `System`.<br><br>The value `System` is unique and represents the original Windows system environment. |
 | `terminal_codepage` | The encoding of the console when working with the project environment (for example, 65001 or 1251). If the parameter is not specified, the encoding specified for the PHP module environment will be used.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
