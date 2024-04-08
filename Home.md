@@ -83,25 +83,23 @@ Do not use the Open Server Panel on USB flash drives (fast wear and extremely sl
 
 [Download the distribution](https://ospanel.io/download/) and install it in the selected directory (preferably in the root of the disk). Allowed characters in the path to the root directory with the program: `A-Za-z0-9-+_.\:`. At the end of the installation, agree to run the System Preparation Tool and prepare the system for working with the Open Server Panel. You do not need to run the System Preparation Tool only if the program has already been installed by you earlier and the installer is currently running only to install missing modules.
 
-### Step #2 ###
-
 Before starting work, be sure to add the program directory to the exceptions of your firewall/antivirus. If your firewall/antivirus has a [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file protection function and it does not take into account directories and programs added to exceptions, then such protection must also be disabled.
 
  and remove protection from the HOSTS file (if your firewall/antivirus has such a protective function and it does not take into account directories and programs added to exceptions).
 
 If the firewall/antivirus is not configured correctly, then due to the continuous scanning of files accessed by working modules, the Open Server Panel will work noticeably slower. On outdated and weak computers with HDD disks instead of SSD, a drop in performance as a result of excessive activity of the antivirus program can completely paralyze the normal operation of the software package.
 
-### Step #3 ###
+### Step #2 ###
 
-Run the program and make sure that in the [notification area](https://en.wikipedia.org/wiki/Taskbar#Taskbar_elements) Windows has a program icon. If the program does not start, then examine the contents of the file `.\logs\general.log`. Most often, program startup errors are associated with the inability to start the embedded web server:
+Launch the Open Server Panel and make sure that in the [notification area](https://en.wikipedia.org/wiki/Taskbar#Taskbar_elements) Windows has a program icon. If the program does not start, then examine the contents of the file `.\logs\general.log`. Most often, program startup errors are associated with the inability to start the embedded web server:
 
 `Address already in use (#10048 in listen: Bind)` — the address is already in use. The error indicates that the ip:port pair is already being used by another service or program on your system. Change the [ip/port settings](https://github.com/OSPanel/OpenServerPanel/wiki#section-main) in the OSPanel config, or in the settings of the service or program that occupies them.
 
 `Permission denied (#10013 in listen: Bind)` — permission denied. The program was forbidden to take the required ip:port pair. Configure the system firewall to allow the program to access the network.
 
-### Step #4 ###
+### Step #3 ###
 
-Launch the Open Server Panel and open the command line interface. If, after launching the CLI, the console displays the message `The system cannot write to the specified device`, then set a font compatible with UTF-8 encoding in the console settings (for example: Consolas) and restart the command line interface. Run the `osp log main 1000` command in the console and make sure that there are no errors and warnings in the program log.
+Open the command line interface. If, after launching the CLI, the console displays the message `The system cannot write to the specified device`, then set a font compatible with UTF-8 encoding in the console settings (for example: Consolas) and restart the command line interface. Run the `osp log main 1000` command in the console and make sure that there are no errors and warnings in the program log.
 
 If during the installation (unpacking) of the program you missed the creation of the root CA certificate, then after launching the program, click on its icon in the notification area, launch the command line interface and execute the `osp cacert init` command there.
 
