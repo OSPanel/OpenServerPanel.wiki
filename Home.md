@@ -139,8 +139,15 @@ Directory structure
     └── user                      # User data
         └── ssl                   # SSL user files (keys, certificates, etc.)
 
-Management (CLI)
+Working in the console
 ------------
+
+By default, the Open Server Panel uses CMD.exe (command line interpreter). It is recommended to install and use Windows Terminal, which is a new, modern terminal application for users of command—line shells such as Command Prompt, PowerShell and WSL. See the `use_win_terminal` option.
+
+Attention! Working in PowerShell is not supported. Do not use PowerShell to work with the Open Server Panel. When working in Windows Terminal, you should select the "Command Prompt" profile instead of "Windows PowerShell".
+
+### Management (CLI) ###
+
 ```
 Usage: osp <command> [<arguments>]
 
@@ -218,8 +225,6 @@ osp restart mysql-8.0       Restarting the MySQL-8.0 module (module name is acce
 osp reset & osp add bind    Combining the system environment with the Bind environment
 ```
 
-### Service arguments ###
-
 For the commands `osp add ...`, `osp project ...`, `osp reset`, `osp reset init` and `osp use ...` you can use an additional argument `silent`, which suppresses the output of all informational messages except warnings and error messages.
 
 For the `osp reset init` command, `noprint` can be used as the third argument instead of `silent` (do not output information about the environment).
@@ -234,13 +239,7 @@ If you are in the console, you can find out the details of the environment with 
 
 The Open Server Panel inherits the environment of the parent process (usually it is explorer.exe , i.e. the standard system environment) at the time of startup and stores it until the program is turned off. Therefore, all processes (but not modules) that are started by the program using the menu, console, or task scheduler also inherit this environment. Keep this in mind, if the environment settings on your system have changed while working with the Open Server Panel, you may need to restart the program.
 
-All modules work in their own isolated environment. This environment is formed by filtering the system environment (see [allowed_env_vars](https://github.com/OSPanel/OpenServerPanel/wiki#section-modules)) after that, variables from the section [environment](https://github.com/OSPanel/OpenServerPanel/wiki#section-environment) of program settings are added to the filtered environment.
-
-### Working in the console ###
-
-By default, the Open Server Panel uses CMD.exe (command line interpreter). It is recommended to install and use Windows Terminal, which is a new, modern terminal application for users of command—line shells such as Command Prompt, PowerShell and WSL. See the `use_win_terminal` option.
-
-It is not recommended to change the configuration of the Open Server Panel menu to use programs such as ConEmu and CMDer (based on ConEmu), because the ConEmu project is actually abandoned by the developer and has more than 1000 open issues on GitHub.
+Modules work in their own isolated environment. This environment is formed by filtering the system environment (see [allowed_env_vars](https://github.com/OSPanel/OpenServerPanel/wiki#section-modules)) after that, variables from the section [environment](https://github.com/OSPanel/OpenServerPanel/wiki#section-environment) of program settings are added to the filtered environment.
 
 For all modules and add-ons in the Open Server Panel, the environment has been pre-configured, this environment is available by the command `osp use ...`. Also, the modules have the ability to quickly launch the shell/cli shell, if available. To run the shell/cli shell of a module, it is not necessary to activate or attach its environment, it is enough to use the command `osp shell ...`.
 
