@@ -89,7 +89,7 @@ Before starting work, be sure to add the program directory to the exceptions of 
 
 If the firewall/antivirus is not configured correctly, then due to the continuous scanning of files accessed by working modules, the Open Server Panel will work noticeably slower. On outdated and weak computers with HDD disks instead of SSD, a drop in performance as a result of excessive activity of the antivirus program can completely paralyze the normal operation of the software package.
 
-### Start of use ###
+### The first launch ###
 
 Launch the Open Server Panel and make sure that in the [notification area](https://en.wikipedia.org/wiki/Taskbar#Taskbar_elements) Windows has a program icon. If the program does not start, then examine the contents of the file `.\logs\general.log`. Most often, program startup errors are associated with the inability to start the embedded web server:
 
