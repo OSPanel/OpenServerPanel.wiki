@@ -79,7 +79,7 @@ Do not use the Open Server Panel on USB flash drives (fast wear and extremely sl
 
 **Attention!** Never run the program with administrator rights, this is potentially unsafe and is not a prerequisite for the operation of the Open Server Panel. Administrator rights will be requested only when the System Preparation Tool is started.
 
-### Installing the program ###
+### Installing ###
 
 [Download the distribution](https://ospanel.io/download/) and install it in the selected directory (preferably in the root of the disk). Allowed characters in the path to the root directory with the program: `A-Za-z0-9-+_.\:`. At the end of the installation, agree to run the System Preparation Tool and prepare the system for working with the Open Server Panel. You do not need to run the System Preparation Tool only if the program has already been installed by you earlier and the installer is currently running only to install missing modules.
 
