@@ -240,11 +240,76 @@ The Open Server Panel inherits the environment of the parent process (usually it
 
 All modules work in their own isolated environment. This environment is formed by filtering the system environment (see [allowed_env_vars](https://github.com/OSPanel/OpenServerPanel/wiki#section-modules)) after that, variables from the section [environment](https://github.com/OSPanel/OpenServerPanel/wiki#section-environment) of program settings are added to the filtered environment.
 
-### Environment in the console ###
+### Working in the console ###
 
-When activating the module environment with the command `osp use...` the console uses an isolated module environment. Other system programs, for example git.exe or ssh.exe , are not available at the same time. To access both the system environment and the module environment at the same time, you need to activate the system environment with the command `osp reset`, and then add the environment of the selected module to it with the command `osp add ...`. To get the required environment, use the command `osp add...` can be applied repeatedly.
+For all modules and add-ons in the Open Server Panel, the environment has been pre-configured, this environment is available by the command `osp use ...`. Also, the modules have the ability to quickly launch the shell/cli shell, if available. To run the shell/cli shell of a module, it is not necessary to activate or attach its environment, it is enough to use the command `osp shell ...`.
 
-When activating the project environment with the `osp project ...` command the console uses a combined environment from the system environment, the environment of the PHP/Nginx modules of the project (see [project_env](https://github.com/OSPanel/OpenServerPanel/wiki#section-domain_name)).
+To switch between web projects in the console, it is enough to use the command `osp project ...`, which immediately activates the project environment (PHP/Nginx/Node + modules and add-ons specified in [project_env](https://github.com/OSPanel/OpenServerPanel/wiki#section-domain_name)) and navigates to its root directory.
+
+PHP modules are combined (except FCGI modules), they combine Apache and PHP.
+
+When working with the console, the current environment is always displayed in the window title (or in the tab name), for example: `PHP-8.0 + MySQL-5.7 | Open Server Panel`. Modules of different types can be easily combined into one common environment with the command `osp add ...`. If there are variables with the same names inside different environments, the final value of the variable becomes the value from the environment of the module that was last connected (except for the PATH variable, whose values are combined).
+
+Example of enabling multiple modules:
+
+```
+osp on PHP-7.4
+osp on MySQL-5.7
+osp on Redis-7.0
+```
+
+Example of a combination of environments of these modules without isolation from Windows (not recommended method):
+
+```
+osp reset
+osp add PHP-7.4
+osp add MySQL-5.7
+osp add Redis-7.0
+```
+
+Example of a combination of environments of these modules with complete isolation from Windows (recommended method):
+
+```
+osp use PHP-7.4
+osp add MySQL-5.7
+osp add Redis-7.0
+```
+
+You will get something like this output to the console:
+
+```
+PHP-7.4: The module workflow has been successfully launched
+MySQL-5.7: The module workflow has been successfully launched
+Redis-7.0: The module workflow has been successfully launched
+Current environment: PHP-7.4
+Current environment: PHP-7.4 + MySQL-5.7
+Current environment: PHP-7.4 + MySQL-5.7 + Redis-7.0
+```
+
+The current environment will allow you to work simultaneously with PHP-7.4, Apache-2.4, MySQL-5.7 and Redis-7.0, for example:
+
+```
+php -v
+httpd -V
+mysql -V
+redis-cli -v
+```
+
+### Working with Composer ###
+
+Composer is installed and available "out of the box", no configuration is required. To work with Composer in the console, it is enough to activate the environment of any PHP module. It is worth considering that each PHP module has its own version of Composer and a separate home directory for Composer.
+
+Example of installing Zephyr in PHP 7.4 using Composer:
+
+In the php.ini PHP 7.4 template `.\config\PHP-7.4\default\templates\php.ini`, we uncomment the zephir_parser extension and save the changes. Then all actions are performed in the console (Menu->Command Line Interface).
+
+```
+osp restart php-7.4
+osp use php-7.4
+cd %COMPOSER_HOME%
+composer require phalcon/zephir
+zephir help
+```
 
 Program setup
 ------------
@@ -664,77 +729,6 @@ Host: Redis-5.0
 etc...
 
 For those scripts and software that check the correctness of the domain name, you can use the domain zone as the connection address.local, for example: `MySQL-5.7.local`.
-
-### Working in the console ###
-
-For all modules and add-ons in the Open Server Panel, the environment has been pre-configured, this environment is available by the command `osp use ...`. Also, the modules have the ability to quickly launch the shell/cli shell, if available. To run the shell/cli shell of a module, it is not necessary to activate or attach its environment, it is enough to use the command `osp shell ...`.
-
-To switch between web projects in the console, it is enough to use the command `osp project ...`, which immediately activates the project environment (PHP/Nginx module + modules and add-ons specified in `project_env`) and navigates to its root directory.
-
-PHP modules are combined (except FCGI modules), they combine Apache and PHP.
-
-When working with the console, the current environment is always displayed in the window title (or in the tab name), for example: `PHP-8.0 + MySQL-5.7 | Open Server Panel`. Modules of different types can be easily combined into one common environment with the command `osp add ...`. If there are variables with the same names inside different environments, the final value of the variable becomes the value from the environment of the module that was last connected (except for the PATH variable, whose values are combined).
-
-Example of enabling multiple modules:
-
-```
-osp on PHP-7.4
-osp on MySQL-5.7
-osp on Redis-7.0
-```
-
-Example of a combination of environments of these modules without isolation from Windows (not recommended method):
-
-```
-osp reset
-osp add PHP-7.4
-osp add MySQL-5.7
-osp add Redis-7.0
-```
-
-Example of a combination of environments of these modules with complete isolation from Windows (recommended method):
-
-```
-osp use PHP-7.4
-osp add MySQL-5.7
-osp add Redis-7.0
-```
-
-You will get something like this output to the console:
-
-```
-PHP-7.4: The module workflow has been successfully launched
-MySQL-5.7: The module workflow has been successfully launched
-Redis-7.0: The module workflow has been successfully launched
-Current environment: PHP-7.4
-Current environment: PHP-7.4 + MySQL-5.7
-Current environment: PHP-7.4 + MySQL-5.7 + Redis-7.0
-```
-
-The current environment will allow you to work simultaneously with PHP-7.4, Apache-2.4, MySQL-5.7 and Redis-7.0, for example:
-
-```
-php -v
-httpd -V
-mysql -V
-redis-cli -v
-```
-
-### Working with Composer ###
-
-Composer is installed and available "out of the box", no configuration is required. To work with Composer in the console, it is enough to activate the environment of any PHP module. It is worth considering that each PHP module has its own version of Composer and a separate home directory for Composer.
-
-Example of installing Zephyr in PHP 7.4 using Composer:
-
-In the php.ini PHP 7.4 template `.\config\PHP-7.4\default\templates\php.ini`, we uncomment the zephir_parser extension and save the changes. Then all actions are performed in the console (Menu->Command Line Interface).
-
-```
-osp restart php-7.4
-osp use php-7.4
-cd %COMPOSER_HOME%
-composer require phalcon/zephir
-zephir help
-```
 
 ### How to create modules ###
 
