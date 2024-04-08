@@ -77,7 +77,7 @@ It is recommended to use a system based on Windows 10 or a newer version of Wind
 
 Do not use the Open Server Panel on USB flash drives (fast wear and extremely slow operation) and on external storage media with an old USB 2.0 interface (extremely slow operation).
 
-:information_source: **Attention!** Never run the program with administrator rights, this is potentially unsafe and is not a prerequisite for the operation of the Open Server Panel. Administrator rights will be requested only when the System Preparation Tool is started.
+**Attention!** Never run the program with administrator rights, this is potentially unsafe and is not a prerequisite for the operation of the Open Server Panel. Administrator rights will be requested only when the System Preparation Tool is started.
 
 ### Step #1 ###
 
@@ -107,7 +107,7 @@ If during the installation (unpacking) of the program you missed the creation of
 
 If during the installation (unpacking) of the program you missed the launch of the System Preparation Tool, then after launching the program, click on its icon in the notification area and launch the System Preparation Tool by selecting the menu item `System Preparation Tool`, this can also be done by launching the command line interface and executing the `osp sysprep` command there. Prepare the system and be sure to restart the computer. After restarting the computer, the program is ready for use, you can activate the necessary modules.
 
-:information_source: **Attention!** Without system preparation using the System Preparation Tool, the correct operation of the Open Server Panel on your computer will be impossible! 
+**Attention!** Without system preparation using the System Preparation Tool, the correct operation of the Open Server Panel on your computer will be impossible!
 
 If you forgot to install any modules, then you can always reinstall them by running the Open Server Panel installer again.
 
@@ -250,7 +250,7 @@ Program setup
 ------------
 Program and module settings (global options) are set in the file `.\config\program.ini`.
 
-:information_source: **Attention!** To apply the changes, you need to restart the program.
+**Attention!** To apply the changes, you need to restart the program.
 
 ### Section `[main]` ###
 The section contains the main settings of the program.
@@ -368,7 +368,7 @@ Menu settings
 
 Using the program menu, you can perform some of the basic settings (selecting the PHP version, selecting a profile, etc.) and commands (restarting modules, launching shell, etc.).
 
-:information_source: **Attention!** Along with changing the current PHP version of the domain or the current settings profile of the module, the affected modules are automatically initialized or restarted using the menu! Keep this in mind if any long-term operation is being performed on the server at the time of changing the settings.
+**Attention!** Along with changing the current PHP version of the domain or the current settings profile of the module, the affected modules are automatically initialized or restarted using the menu! Keep this in mind if any long-term operation is being performed on the server at the time of changing the settings.
 
 The menu configuration is located in the file `.\config\menu.ini`, you can also create additional menu items there. To create a new menu item, add a new section with the name of the item and its settings to this file. To apply the changes, you need to restart the program.
 
@@ -391,7 +391,7 @@ The section contains the settings of the menu item, all the parameters of this s
 | `need_module_shell` | Show the menu item only when the presence of the shell/cli shell of the module designated in the parent menu item, or the module designated as the PHP engine of the domain, corresponds to the value of the option. This option only works for the `modules` or `modules\<module_name>` categories.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
 | `need_state` | Show the menu item only when the module designated in the parent menu item, or PHP/Nginx (if specified) the module designated as the domain engine is in the desired state. This option only works when the section name starts with `domains`, `modules`, `domains\<domain_name>` or `modules\<module_name>`.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
 | `need_command` | Show the menu item only when the project settings have a command to launch it (see `project_command`). This option only works when the section name starts with `domains` or `domains\<domain name>`.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
-| `work_directory` | The working directory where the command will be executed (see `command`).<br><br>Attention! When executing some commands (`osp project ...` etc.) the current directory may change, i.e. it does not match the directory specified in `work_directory`.<br><br>Default value: `{root_dir}` |
+| `work_directory` | The working directory where the command will be executed (see `command`).<br><br>**Attention!** When executing some commands (`osp project ...` etc.) the current directory may change, i.e. it does not match the directory specified in `work_directory`.<br><br>Default value: `{root_dir}` |
 
 The following template variables are available for the `command` and `work_directory` parameters:
 
@@ -446,7 +446,7 @@ The settings of any of the modules in the Open Server Panel are set in the file 
 
 You can create additional module settings profiles yourself. To create a new profile, for example `MyProfile`, it is enough to create a copy of any existing profile of the selected module, for example by copying the directory of the original profile `.\config\<module_name>\Default` to `.\config\<module_name>\MyProfile`. If the module works with data in the `.\data` directory, then you will need to create a directory with data for the new profile, for example by copying the directory of the original profile `.\data\<module_name>\Default` to `.\data\<module_name>\MyProfile`. Instead of copying an existing profile, you can also use the original module settings and data storage (`.\modules\<module_name>\ospanel_data\default` and`.\modules\<module_name>\ospanel_data\default_data` respectively).
 
-:information_source: **Attention!** To apply the changes, the module must be restarted/reinitialized.
+**Attention!** To apply the changes, the module must be restarted/reinitialized.
 <br><br>**Important!** Do not edit the module's basic settings file `.\config\<module_name>\module.ini`. The process of working with it is fully automated and does not require user intervention.
 
 ### Section `[main]` ###
@@ -476,7 +476,7 @@ The section contains the basic settings of the module, all parameters of this se
 | `probation` | The time of checking the module's operability (trial period). The countdown starts from the moment the module workflow is successfully started.<br><br>If, during the trial period, the module workflow unexpectedly terminated its work, it will not be automatically restarted and the module will enter the "Error" state, waiting for additional actions from the user (for example, correcting configuration files). The "Error" status will also be set if the process being started could not start at the system level.<br><br>The value `0` completely disables the trial period, in case of an unexpected shutdown, the process will always restart automatically, in case of a cyclic failure — indefinitely. It is not recommended to set the value to `0` or to set the verification period too short (less than 30 seconds).<br><br>You can use the value `auto`, in this case the global value from the main program settings will be used.<br><br>It is permissible to use the following notation: `s` — seconds, `m` — minutes, `h` — hours, `d` — days (`s` — seconds are applied to numbers without notation). |
 | `silent_mode` | Quiet operation mode (`on`/`off`). Pop-up error messages generated by the Windows Error Reporting service or the module itself are not displayed in this mode. Disable this mode only when you need to deal with problems in the module, the rest of the time it should be constantly on.<br><br>You can use the value `auto`, in this case the global value from the main program settings will be used. |
 | `terminal_codepage` | Encoding of the console when working with the module environment. You can use special values `system` (system encoding) or `auto` (global value from the main program settings).<br><br>If you set an empty value or do not set it at all, then the encoding in the console will not change when the module environment or its SHELL shell is activated (the current active encoding is used). |
-| `time_zone` | Time zone (time zone). As the value of this parameter, you must specify the time zone in the Etc/GMT format (for example: `Etc/GMT-3`). You can use special values `system` (system time zone) or `auto` (global value from the main program settings).<br><br>Attention! The Etc/GMT format differs from UTC in reverse order, for example: `Etc/GMT-3`=`UTC/GMT+3`=`UTC+03:00`=`Europe/Moscow`. |
+| `time_zone` | Time zone (time zone). As the value of this parameter, you must specify the time zone in the Etc/GMT format (for example: `Etc/GMT-3`). You can use special values `system` (system time zone) or `auto` (global value from the main program settings).<br><br>**Attention!** The Etc/GMT format differs from UTC in reverse order, for example: `Etc/GMT-3`=`UTC/GMT+3`=`UTC+03:00`=`Europe/Moscow`. |
 
 The following template variables are available:
 
@@ -604,7 +604,7 @@ Any modules can be turned on in parallel and do not interfere with each other's 
 
 All modules are configured to use only local IP addresses (except Bind and Unbound), standard ports for them and standard logins, passwords or any restrictions are not used by default. You can always change these settings yourself at your discretion.
 
-:information_source: **Attention!** It is not possible to run PostgreSQL modules with account Control (UAC) disabled or with Administrator rights!
+**Attention!** It is not possible to run PostgreSQL modules with account Control (UAC) disabled or with Administrator rights!
 
 **Important!** Do not run Open Server Panel on public IP without additional protection and prior careful configuration, this is extremely dangerous and can lead to unauthorized access to your computer, up to full control over the system and loss of all files.
 
