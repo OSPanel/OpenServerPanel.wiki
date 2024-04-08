@@ -315,7 +315,7 @@ composer require phalcon/zephir
 zephir help
 ```
 
-### NVM ###
+### Working with NVM ###
 
 Node Version Manager (NVM) is included in the Open Server Panel distribution and is installed as an add-on. NVM is not directly accessible to the user, all interaction with it takes place through a special layer in the form of the command `osp node ...`.
 
