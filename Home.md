@@ -144,7 +144,7 @@ Working in the console
 
 By default, the Open Server Panel uses CMD.exe (command line interpreter). It is recommended to install and use Windows Terminal, which is a new, modern terminal application for users of command—line shells such as Command Prompt, PowerShell and WSL. See the `use_win_terminal` option.
 
-Attention! Working in PowerShell is not supported. Do not use PowerShell to work with the Open Server Panel. When working in Windows Terminal, you should select the "Command Prompt" profile instead of "Windows PowerShell".
+**Attention!** Working in PowerShell is not supported. Do not use PowerShell to work with the Open Server Panel. When working in Windows Terminal, you should select the "Command Prompt" profile instead of "Windows PowerShell".
 
 ### Management (CLI) ###
 
