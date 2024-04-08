@@ -242,6 +242,10 @@ All modules work in their own isolated environment. This environment is formed b
 
 ### Working in the console ###
 
+By default, the Open Server Panel uses CMD.exe (command line interpreter). It is recommended to install and use Windows Terminal, which is a new, modern terminal application for users of command—line shells such as Command Prompt, PowerShell and WSL. See the `use_win_terminal` option.
+
+It is not recommended to change the configuration of the Open Server Panel menu to use programs such as ConEmu and CMDer (based on ConEmu), because the ConEmu project is actually abandoned by the developer and has more than 1000 open issues on GitHub.
+
 For all modules and add-ons in the Open Server Panel, the environment has been pre-configured, this environment is available by the command `osp use ...`. Also, the modules have the ability to quickly launch the shell/cli shell, if available. To run the shell/cli shell of a module, it is not necessary to activate or attach its environment, it is enough to use the command `osp shell ...`.
 
 To switch between web projects in the console, it is enough to use the command `osp project ...`, which immediately activates the project environment (PHP/Nginx/Node + modules and add-ons specified in [project_env](https://github.com/OSPanel/OpenServerPanel/wiki#section-domain_name)) and navigates to its root directory.
@@ -309,6 +313,17 @@ osp use php-7.4
 cd %COMPOSER_HOME%
 composer require phalcon/zephir
 zephir help
+```
+
+### NVM ###
+
+Node Version Manager (NVM) is included in the Open Server Panel distribution and is installed as an add-on. NVM is not directly accessible to the user, all interaction with it takes place through a special layer in the form of the command `osp node ...`.
+
+Since working with NVM occurs through a layer, the user should only take note of error messages from NVM. Do not accept and ignore the NVM output tips for using the `nvm ...` commands - they are unavailable. This use of NVM is forced, because the original NVM cannot use multiple versions of Node.js is simultaneous and can only switch between them.
+
+For convenient application launch, it is recommended to use **nodemon** ([more details](https://www.digitalocean.com/community/tutorials/workflow-nodemon)). The application launch command can be set in the domain settings using the `project_command` option, for example:
+```
+project_command = nodemon app.js
 ```
 
 Program setup
@@ -934,23 +949,3 @@ Nginx modules
 ------------
 
 The following Nginx modules have been added to the distribution (missing from the original Nginx package): brotli_module, http_geoip_module, http_geoip2_module, http_image_filter_module, poll_module, stream_geoip_module, stream_realip_module, stream_ssl_preread_module.
-
-Features of the work
-------------
-
-### Console ###
-
-By default, the Open Server Panel uses CMD.exe (command line interpreter). It is recommended to install and use Windows Terminal, which is a new, modern terminal application for users of command—line shells such as Command Prompt, PowerShell and WSL. See the `use_win_terminal` option.
-
-It is not recommended to change the configuration of the Open Server Panel menu to use programs such as ConEmu and CMDer (based on ConEmu), because the ConEmu project is actually abandoned by the developer and has more than 1000 open issues on GitHub.
-
-### NVM ###
-
-Node Version Manager (NVM) is included in the Open Server Panel distribution and is installed as an add-on. NVM is not directly accessible to the user, all interaction with it takes place through a special layer in the form of the command `osp node ...`.
-
-Since working with NVM occurs through a layer, the user should only take note of error messages from NVM. Do not accept and ignore the NVM output tips for using the `nvm ...` commands - they are unavailable. This use of NVM is forced, because the original NVM cannot use multiple versions of Node.js is simultaneous and can only switch between them.
-
-For convenient application launch, it is recommended to use **nodemon** ([more details](https://www.digitalocean.com/community/tutorials/workflow-nodemon)). The application launch command can be set in the domain settings using the `project_command` option, for example:
-```
-project_command = nodemon app.js
-```
