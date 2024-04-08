@@ -326,6 +326,209 @@ For convenient application launch, it is recommended to use **nodemon** ([more d
 project_command = nodemon app.js
 ```
 
+Task Scheduler
+------------
+The task scheduler built into the program works similarly to the Cron daemon (computer program in UNIX class systems). Regular actions are described by tasks placed in the `.\config\scheduler.ini` file. The name of the task is set in the name of the section.
+
+### Section `[task_name]` ###
+Each section in the `.\config\scheduler.ini` file describes a separate scheduler task.
+
+| Parameter | Required | Description |
+| :---: | :---: | :--- |
+| `task_command` | yes | A command that will be executed each time the task is activated.<br><br>Default value: (empty) |
+| `task_directory` | no | Working directory to run the job.<br><br>Default value: `{root_dir}` |
+| `task_enabled` | no | Enable/disable the task. Set to `off` to disable the task.<br><br>Default value: `on` |
+| `task_max_runs` | нет | The maximum number of job runs. The value `0` removes the restriction.<br><br>Default value: `0` |
+| `task_plan` | no | Task execution plan.<br><br>Default value: `* * * * *` |
+
+The following template variables are available:
+
+| Variable | Description |
+| :---: | :--- |
+| `{root_dir}` | The root directory of the program (full path) |
+| `{root_drive}` | Root directory disk |
+| `{root_path}` | The path to the root directory of the program |
+
+In addition to template variables, you can use any Windows environment variables, for example: `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
+
+The task execution plan consists of 5 columns separated by spaces. The columns specify the execution time (minute, hour, day, month, day of the week), they can contain a number, a list of numbers separated by commas, a range of numbers separated by a hyphen, symbols `*` or `/`.
+
+```
+* * * * *
+- - - - -
+| | | | |
+| | | | ----- day of the week (1—7)
+| | | ------- month (1—12)
+| | --------- day (1—31)
+| ----------- hour (0—23)
+------------- minute (0—59)
+
+Examples:
+
+15 14 1 * *         # execute on the 1st of every month at 14:15
+0 22 * * 1-5        # every weekday at 22:00
+23 */2 * * *        # execute at 0:23, 2:23, 4:23, etc.
+5 4 * * 7           # execute at 4:05 on Sundays
+15 10,13 * * 1,4    # execute on Monday and Thursday at 10:15 and 13:15
+* * * * *           # execute every minute
+0-59/2 * * * *      # execute in even minutes
+1-59/2 * * * *      # execute at odd minutes
+*/5 * * * *         # execute every 5 minutes
+```
+
+Example `scheduler.ini` file
+
+```
+[example task 1]
+
+task_command        = wget.exe --secure-protocol=TLSv1_2 -q --no-cache https://example.local/cron.php -O nul
+task_directory      = {root_dir}\bin
+task_enabled        = off
+task_plan           = */10 * * * *
+
+[example task 2]
+
+task_command        = "%COMSPEC%" /c "osp reset init & osp use php-7.4 & php.exe -q -f cron.php"
+task_directory      = {root_dir}\home\example.local\public_html
+task_enabled        = off
+task_plan           = * * * * *
+```
+
+Working with modules
+------------
+
+By default, no modules are enabled. Before you start working with the Open Server Panel, make sure that you have enabled the modules you need.
+
+Any modules can be turned on in parallel and do not interfere with each other's work in any way. Each module has its own Windows-isolated environment and does not conflict with other similar software on your system. In parallel, even modules of the same type can be enabled, for example: MySQL-5.5 and MySQL-8.0.
+
+All modules are configured to use only local IP addresses (except Bind and Unbound), standard ports for them and standard logins, passwords or any restrictions are not used by default. You can always change these settings yourself at your discretion.
+
+**Attention!** It is not possible to run PostgreSQL modules with account Control (UAC) disabled or with Administrator rights!
+
+**Important!** Do not run Open Server Panel on public IP without additional protection and prior careful configuration, this is extremely dangerous and can lead to unauthorized access to your computer, up to full control over the system and loss of all files.
+
+Be sure to set strong passwords for all users (if the module has such an opportunity) and configure remote access rights before you launch any module on a public IP (if you plan to).
+
+For all PHP modules, a mail server embedded in the program is available, letters sent from PHP are saved to the `.\logs\mail` directory.
+
+### Initialization ###
+
+When the program starts, all available modules are initialized, during which their configuration is read and checked, temporary files are created and data is written to the HOSTS file. Thus, you can always use the console utilities and commands of the module, regardless of whether it is enabled now or not, but do not forget that some utilities and commands may not work when the module is turned off. This can be useful if you need to repair databases, update the data warehouse before starting the module, check the temporary configuration file for correctness, as well as in many other situations.
+
+```mermaid
+%%{init: {'theme':'forest'}}%%
+graph TD;
+
+      A(Launching<br>the Open Server Panel)-->B(Initializing the module);
+      B-->|"Failure"| C(Status<br>'Error');
+      B-->|"Success"| D(Checking the condition);
+      D-->|"If disabled"| F(Status<br>'Disabled');
+      D-->|"If enabled"| G(Launching);
+      G-->|"Failure"| C;
+      G-->|"Success"| H(Status<br>'Enabled');
+      H-->|"If the process died<br>during the probation period"| C;
+      H-->|"If the process has died"| G;
+```
+
+### Connecting ###
+
+To connect to modules from PHP scripts and any third-party software, use the standard port of the module and the name of the module itself as the address (host, server), examples:
+
+**Connecting to MySQL-5.7**
+
+Host: MySQL-5.7 (the hostname can be used in any case, for example: mysql-5.7 or mysql-5.7.local)
+<br>Port: 3306
+<br>Username: root
+<br>Password: (empty)
+
+**Connecting to PostgreSQL-12**
+
+Host: PostgreSQL-12
+<br>Port: 5432
+<br>Username: postgres
+<br>Password: (empty)
+
+**Connecting to MongoDB-4.4**
+
+Host: MongoDB-4.4
+<br>Port: 27017
+<br>Username: (empty)
+<br>Password: (empty)
+
+**Connecting to Redis-5.0**
+
+Host: Redis-5.0
+<br>Port: 6379
+
+etc...
+
+For those scripts and software that check the correctness of the domain name, you can use the domain zone as the connection address.local, for example: `MySQL-5.7.local`.
+
+PHP extensions
+------------
+We have added more than 115 PHP extensions to the distribution, all of these extensions are disabled by default. To activate the extension, it is enough to uncomment it in the PHP configuration template and restart the PHP module.
+
+**PHPINFO:** [PHP 7.2](https://ospanel.io/phpinfo/php72.html) | [PHP 7.3](https://ospanel.io/phpinfo/php73.html) | [PHP 7.4](https://ospanel.io/phpinfo/php74.html) | [PHP 8.0](https://ospanel.io/phpinfo/php80.html) | [PHP 8.1](https://ospanel.io/phpinfo/php81.html) | [PHP 8.2](https://ospanel.io/phpinfo/php82.html) | [PHP 8.3](https://ospanel.io/phpinfo/php83.html)
+
+If an extension is not available for a certain version of PHP, it means that the extension developers either do not distribute, or have not developed, or have not compiled the windows version of the extension for this version of PHP.
+
+### Compatibility of PHP extensions ###
+
+**Important!** Do not change the order of connection of extensions in the PHP configuration template. Extensions are connected in the order of dependence on each other and may not work if the order of their activation is changed.
+
+| Extension | Dependence | Incompatibility |
+| :---: | :---: | :---: |
+| blackfire |  | opcache, opencensus, pcov, xdebug, xhprof |
+| crypto | openssl | |
+| ev | openssl, sockets | |
+| event | openssl, sockets | |
+| exif | mbstring | |
+| http | curl, intl, propro, psr, raphf, sockets | |
+| http_message | psr | |
+| libevent | sockets | |
+| mailparse | mbstring | |
+| memcached | igbinare | |
+| oauth | curl | |
+| opcache | | blackfire<br>When activating xdebug or pcov, Jit compilation is disabled! |
+| opencensus | | blackfire, pcov, xdebug, xhprof |
+| pcov | | blackfire, opencensus, xdebug, xhprof |
+| phalcon | curl, fileinfo, gd2, gettext,<br>imagick, mbstring, openssl, pdo | |
+| rdkafka | | simple_kafka_client |
+| redis | igbinary | |
+| simple_kafka_client | | rdkafka |
+| solr | curl | |
+| ssh2 | openssl | |
+| stomp | openssl | |
+| xdebug |  | blackfire, opencensus, pcov, xhprof |
+| xhprof |  | blackfire, opencensus, pcov, xdebug |
+| yac | | Simultaneous activation in several PHP modules is unacceptable! |
+| yar | curl | |
+
+Apache modules
+------------
+
+| Extension | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.2.34)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.3.33)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.4.33)</sub> | Apache<br><sub>2.4.58/VS17<br>(PHP&nbsp;8.0.30)</sub> | Apache<br><sub>2.4.58/VS17<br>(PHP&nbsp;8.1.27)</sub> | Apache<br><sub>2.4.58/VS17<br>(PHP&nbsp;8.2.14)</sub> | Apache<br><sub>2.4.58/VS17<br>(PHP&nbsp;8.3.1)</sub>
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| [mod_antiloris](https://www.monshouwer.eu/download/mod_antiloris/) | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 |
+| [mod_apreq2](https://httpd.apache.org/apreq/docs/libapreq2/group__mod__apreq2.html) | 2.16 | 2.16 | 2.16 | 2.16 | 2.16 | 2.16 | 2.16 |
+| [mod_authn_ntlm](https://github.com/YvesR/mod_authn_ntlm) | 1.0.8 | 1.0.8 | 1.0.8 | 1.0.8 | 1.0.8 | 1.0.8 | 1.0.8 |
+| [mod_fcgid](https://httpd.apache.org/mod_fcgid/mod/mod_fcgid.html) | 2.3.10 | 2.3.10 | 2.3.10 | 2.3.10 | 2.3.10 | 2.3.10 | 2.3.10 |
+| [mod_jk](https://tomcat.apache.org/connectors-doc/reference/apache.html) | 1.2.46 | 1.2.46 | 1.2.46 | 1.2.48 | 1.2.48 | 1.2.48 | 1.2.48 |
+| [mod_limitipconn](https://dominia.org/djao/limitipconn2.html) | 0.24 | 0.24 | 0.24 | 0.24 | 0.24 | 0.24 | 0.24 |
+| [mod_log_dbd](https://sourceforge.net/p/dbd-modules/wiki/mod_log_dbd/) | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 |
+| [mod_log_rotate](https://github.com/JBlond/mod_log_rotate) | 1.00a | 1.00a | 1.00a | 1.0.2 | 1.0.2 | 1.0.2 | 1.0.2 |
+| [mod_maxminddb](https://github.com/maxmind/mod_maxminddb) | | 1.1.0 | 1.1.0 | 1.2.0 | 1.2.0 | 1.2.0 | 1.2.0 |
+| [mod_perl](https://perl.apache.org) | 2.0.12 | 2.0.12 | 2.0.12 | 2.0.12 | 2.0.12 | 2.0.12 | 2.0.12 |
+| [mod_vhost_dbd](https://sourceforge.net/p/dbd-modules/wiki/mod_vhost_dbd/) | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 |
+| mod_view | 2.2 | 2.2 | 2.2 | 2.2 | 2.2 | 2.2 | 2.2 |
+| [mod_watch](https://github.com/pld-linux/apache-mod_watch) | 4.3P | 4.3P | 4.3P | 4.3P | 4.3P | 4.3P | 4.3P |
+| [mod_xsendfile](https://tn123.org/mod_xsendfile/) | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 |
+
+Nginx modules
+------------
+
+The following Nginx modules have been added to the distribution (missing from the original Nginx package): brotli_module, http_geoip_module, http_geoip2_module, http_image_filter_module, poll_module, stream_geoip_module, stream_realip_module, stream_ssl_preread_module.
+
 Program setup
 ------------
 Program and module settings (global options) are set in the file `.\config\program.ini`.
@@ -675,77 +878,8 @@ EMDMgmt  = off
 SysMain  = on
 ```
 
-Working with modules
+How to create modules
 ------------
-
-By default, no modules are enabled. Before you start working with the Open Server Panel, make sure that you have enabled the modules you need.
-
-Any modules can be turned on in parallel and do not interfere with each other's work in any way. Each module has its own Windows-isolated environment and does not conflict with other similar software on your system. In parallel, even modules of the same type can be enabled, for example: MySQL-5.5 and MySQL-8.0.
-
-All modules are configured to use only local IP addresses (except Bind and Unbound), standard ports for them and standard logins, passwords or any restrictions are not used by default. You can always change these settings yourself at your discretion.
-
-**Attention!** It is not possible to run PostgreSQL modules with account Control (UAC) disabled or with Administrator rights!
-
-**Important!** Do not run Open Server Panel on public IP without additional protection and prior careful configuration, this is extremely dangerous and can lead to unauthorized access to your computer, up to full control over the system and loss of all files.
-
-Be sure to set strong passwords for all users (if the module has such an opportunity) and configure remote access rights before you launch any module on a public IP (if you plan to).
-
-For all PHP modules, a mail server embedded in the program is available, letters sent from PHP are saved to the `.\logs\mail` directory.
-
-### Initialization ###
-
-When the program starts, all available modules are initialized, during which their configuration is read and checked, temporary files are created and data is written to the HOSTS file. Thus, you can always use the console utilities and commands of the module, regardless of whether it is enabled now or not, but do not forget that some utilities and commands may not work when the module is turned off. This can be useful if you need to repair databases, update the data warehouse before starting the module, check the temporary configuration file for correctness, as well as in many other situations.
-
-```mermaid
-%%{init: {'theme':'forest'}}%%
-graph TD;
-
-      A(Launching<br>the Open Server Panel)-->B(Initializing the module);
-      B-->|"Failure"| C(Status<br>'Error');
-      B-->|"Success"| D(Checking the condition);
-      D-->|"If disabled"| F(Status<br>'Disabled');
-      D-->|"If enabled"| G(Launching);
-      G-->|"Failure"| C;
-      G-->|"Success"| H(Status<br>'Enabled');
-      H-->|"If the process died<br>during the probation period"| C;
-      H-->|"If the process has died"| G;
-```
-
-### Connecting ###
-
-To connect to modules from PHP scripts and any third-party software, use the standard port of the module and the name of the module itself as the address (host, server), examples:
-
-**Connecting to MySQL-5.7**
-
-Host: MySQL-5.7 (the hostname can be used in any case, for example: mysql-5.7 or mysql-5.7.local)
-<br>Port: 3306
-<br>Username: root
-<br>Password: (empty)
-
-**Connecting to PostgreSQL-12**
-
-Host: PostgreSQL-12
-<br>Port: 5432
-<br>Username: postgres
-<br>Password: (empty)
-
-**Connecting to MongoDB-4.4**
-
-Host: MongoDB-4.4
-<br>Port: 27017
-<br>Username: (empty)
-<br>Password: (empty)
-
-**Connecting to Redis-5.0**
-
-Host: Redis-5.0
-<br>Port: 6379
-
-etc...
-
-For those scripts and software that check the correctness of the domain name, you can use the domain zone as the connection address.local, for example: `MySQL-5.7.local`.
-
-### How to create modules ###
 
 Before creating your first module, let's look at its intended structure. The minimum file structure of any module looks like this:
 
@@ -816,136 +950,3 @@ When filling in the value of the variable `min_windows_ver`, follow the followin
 | `10.0.22621` | Windows 11 22H2 |
 
 When everything is ready, create the `.\config\<new_module_name>\default` directory and copy the contents of the `.\modules\<new_module_name>\ospanel_data\default` directory there. If your module has initial data, then create the `.\data\<new_module_name>\default` directory and copy the contents of the `.\modules\<new_module_name>\ospanel_data\default_data` directory there. Now you can restart the program so that it sees the module you created.
-
-Task Scheduler
-------------
-The task scheduler built into the program works similarly to the Cron daemon (computer program in UNIX class systems). Regular actions are described by tasks placed in the `.\config\scheduler.ini` file. The name of the task is set in the name of the section.
-
-### Section `[task_name]` ###
-Each section in the `.\config\scheduler.ini` file describes a separate scheduler task.
-
-| Parameter | Required | Description |
-| :---: | :---: | :--- |
-| `task_command` | yes | A command that will be executed each time the task is activated.<br><br>Default value: (empty) |
-| `task_directory` | no | Working directory to run the job.<br><br>Default value: `{root_dir}` |
-| `task_enabled` | no | Enable/disable the task. Set to `off` to disable the task.<br><br>Default value: `on` |
-| `task_max_runs` | нет | The maximum number of job runs. The value `0` removes the restriction.<br><br>Default value: `0` |
-| `task_plan` | no | Task execution plan.<br><br>Default value: `* * * * *` |
-
-The following template variables are available:
-
-| Variable | Description |
-| :---: | :--- |
-| `{root_dir}` | The root directory of the program (full path) |
-| `{root_drive}` | Root directory disk |
-| `{root_path}` | The path to the root directory of the program |
-
-In addition to template variables, you can use any Windows environment variables, for example: `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
-
-The task execution plan consists of 5 columns separated by spaces. The columns specify the execution time (minute, hour, day, month, day of the week), they can contain a number, a list of numbers separated by commas, a range of numbers separated by a hyphen, symbols `*` or `/`.
-
-```
-* * * * *
-- - - - -
-| | | | |
-| | | | ----- day of the week (1—7)
-| | | ------- month (1—12)
-| | --------- day (1—31)
-| ----------- hour (0—23)
-------------- minute (0—59)
-
-Examples:
-
-15 14 1 * *         # execute on the 1st of every month at 14:15
-0 22 * * 1-5        # every weekday at 22:00
-23 */2 * * *        # execute at 0:23, 2:23, 4:23, etc.
-5 4 * * 7           # execute at 4:05 on Sundays
-15 10,13 * * 1,4    # execute on Monday and Thursday at 10:15 and 13:15
-* * * * *           # execute every minute
-0-59/2 * * * *      # execute in even minutes
-1-59/2 * * * *      # execute at odd minutes
-*/5 * * * *         # execute every 5 minutes
-```
-
-Example `scheduler.ini` file
-
-```
-[example task 1]
-
-task_command        = wget.exe --secure-protocol=TLSv1_2 -q --no-cache https://example.local/cron.php -O nul
-task_directory      = {root_dir}\bin
-task_enabled        = off
-task_plan           = */10 * * * *
-
-[example task 2]
-
-task_command        = "%COMSPEC%" /c "osp reset init & osp use php-7.4 & php.exe -q -f cron.php"
-task_directory      = {root_dir}\home\example.local\public_html
-task_enabled        = off
-task_plan           = * * * * *
-```
-
-PHP extensions
-------------
-We have added more than 115 PHP extensions to the distribution, all of these extensions are disabled by default. To activate the extension, it is enough to uncomment it in the PHP configuration template and restart the PHP module.
-
-**PHPINFO:** [PHP 7.2](https://ospanel.io/phpinfo/php72.html) | [PHP 7.3](https://ospanel.io/phpinfo/php73.html) | [PHP 7.4](https://ospanel.io/phpinfo/php74.html) | [PHP 8.0](https://ospanel.io/phpinfo/php80.html) | [PHP 8.1](https://ospanel.io/phpinfo/php81.html) | [PHP 8.2](https://ospanel.io/phpinfo/php82.html) | [PHP 8.3](https://ospanel.io/phpinfo/php83.html)
-
-If an extension is not available for a certain version of PHP, it means that the extension developers either do not distribute, or have not developed, or have not compiled the windows version of the extension for this version of PHP.
-
-### Compatibility of PHP extensions ###
-
-**Important!** Do not change the order of connection of extensions in the PHP configuration template. Extensions are connected in the order of dependence on each other and may not work if the order of their activation is changed.
-
-| Extension | Dependence | Incompatibility |
-| :---: | :---: | :---: |
-| blackfire |  | opcache, opencensus, pcov, xdebug, xhprof |
-| crypto | openssl | |
-| ev | openssl, sockets | |
-| event | openssl, sockets | |
-| exif | mbstring | |
-| http | curl, intl, propro, psr, raphf, sockets | |
-| http_message | psr | |
-| libevent | sockets | |
-| mailparse | mbstring | |
-| memcached | igbinare | |
-| oauth | curl | |
-| opcache | | blackfire<br>When activating xdebug or pcov, Jit compilation is disabled! |
-| opencensus | | blackfire, pcov, xdebug, xhprof |
-| pcov | | blackfire, opencensus, xdebug, xhprof |
-| phalcon | curl, fileinfo, gd2, gettext,<br>imagick, mbstring, openssl, pdo | |
-| rdkafka | | simple_kafka_client |
-| redis | igbinary | |
-| simple_kafka_client | | rdkafka |
-| solr | curl | |
-| ssh2 | openssl | |
-| stomp | openssl | |
-| xdebug |  | blackfire, opencensus, pcov, xhprof |
-| xhprof |  | blackfire, opencensus, pcov, xdebug |
-| yac | | Simultaneous activation in several PHP modules is unacceptable! |
-| yar | curl | |
-
-Apache modules
-------------
-
-| Extension | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.2.34)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.3.33)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.4.33)</sub> | Apache<br><sub>2.4.58/VS17<br>(PHP&nbsp;8.0.30)</sub> | Apache<br><sub>2.4.58/VS17<br>(PHP&nbsp;8.1.27)</sub> | Apache<br><sub>2.4.58/VS17<br>(PHP&nbsp;8.2.14)</sub> | Apache<br><sub>2.4.58/VS17<br>(PHP&nbsp;8.3.1)</sub>
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| [mod_antiloris](https://www.monshouwer.eu/download/mod_antiloris/) | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 |
-| [mod_apreq2](https://httpd.apache.org/apreq/docs/libapreq2/group__mod__apreq2.html) | 2.16 | 2.16 | 2.16 | 2.16 | 2.16 | 2.16 | 2.16 |
-| [mod_authn_ntlm](https://github.com/YvesR/mod_authn_ntlm) | 1.0.8 | 1.0.8 | 1.0.8 | 1.0.8 | 1.0.8 | 1.0.8 | 1.0.8 |
-| [mod_fcgid](https://httpd.apache.org/mod_fcgid/mod/mod_fcgid.html) | 2.3.10 | 2.3.10 | 2.3.10 | 2.3.10 | 2.3.10 | 2.3.10 | 2.3.10 |
-| [mod_jk](https://tomcat.apache.org/connectors-doc/reference/apache.html) | 1.2.46 | 1.2.46 | 1.2.46 | 1.2.48 | 1.2.48 | 1.2.48 | 1.2.48 |
-| [mod_limitipconn](https://dominia.org/djao/limitipconn2.html) | 0.24 | 0.24 | 0.24 | 0.24 | 0.24 | 0.24 | 0.24 |
-| [mod_log_dbd](https://sourceforge.net/p/dbd-modules/wiki/mod_log_dbd/) | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 |
-| [mod_log_rotate](https://github.com/JBlond/mod_log_rotate) | 1.00a | 1.00a | 1.00a | 1.0.2 | 1.0.2 | 1.0.2 | 1.0.2 |
-| [mod_maxminddb](https://github.com/maxmind/mod_maxminddb) | | 1.1.0 | 1.1.0 | 1.2.0 | 1.2.0 | 1.2.0 | 1.2.0 |
-| [mod_perl](https://perl.apache.org) | 2.0.12 | 2.0.12 | 2.0.12 | 2.0.12 | 2.0.12 | 2.0.12 | 2.0.12 |
-| [mod_vhost_dbd](https://sourceforge.net/p/dbd-modules/wiki/mod_vhost_dbd/) | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 |
-| mod_view | 2.2 | 2.2 | 2.2 | 2.2 | 2.2 | 2.2 | 2.2 |
-| [mod_watch](https://github.com/pld-linux/apache-mod_watch) | 4.3P | 4.3P | 4.3P | 4.3P | 4.3P | 4.3P | 4.3P |
-| [mod_xsendfile](https://tn123.org/mod_xsendfile/) | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 |
-
-Nginx modules
-------------
-
-The following Nginx modules have been added to the distribution (missing from the original Nginx package): brotli_module, http_geoip_module, http_geoip2_module, http_image_filter_module, poll_module, stream_geoip_module, stream_realip_module, stream_ssl_preread_module.
