@@ -237,7 +237,7 @@ The process environment is essentially a set of variables and their values that 
 
 If you are in the console, you can find out the details of the environment with the `set` command, which will give you a list of variables and their values set in the current environment.
 
-The Open Server Panel inherits the environment of the parent process (usually it is explorer.exe , i.e. the standard system environment) at the time of startup and stores it until the program is turned off. Therefore, all processes (but not modules) that are started by the program using the menu, console, or task scheduler also inherit this environment. Keep this in mind, if the environment settings on your system have changed while working with the Open Server Panel, you may need to restart the program.
+The Open Server Panel inherits the environment of the parent process (usually it is explorer.exe , i.e. the standard system environment) at the time of startup and stores it until the program is turned off. Therefore, all processes (but not modules) that are started by the program using the menu, console (only for the "System" environment), or task scheduler also inherit this environment. Keep this in mind, if the environment settings on your system have changed while working with the Open Server Panel, you may need to restart the program.
 
 Modules work in their own isolated environment. This environment is formed by filtering the system environment (see [allowed_env_vars](https://github.com/OSPanel/OpenServerPanel/wiki#section-modules)) after that, variables from the section [environment](https://github.com/OSPanel/OpenServerPanel/wiki#section-environment) of program settings are added to the filtered environment.
 
