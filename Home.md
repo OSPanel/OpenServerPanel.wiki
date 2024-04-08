@@ -206,6 +206,7 @@ exit                        Shutting down the program (the current environment w
 log     <MODULE|...>   [N]  Show the module/component log (last N lines, by default: 15)
                             Other possible arguments: api, general, scheduler, smtp
 modules                     Show information about modules
+start   <DOMAIN>            Launch project (if applicable)
 sysprep [silent|ssd]        Launch the Operating System Preparation tool
                             Add [silent] to start the system preparation in silent mode
                             The [ssd] flag is similar to [silent] (but with SSD settings optimized)
