@@ -206,7 +206,6 @@ exit                        Shutting down the program (the current environment w
 log     <MODULE|...>   [N]  Show the module/component log (last N lines, by default: 15)
                             Other possible arguments: api, general, scheduler, smtp
 modules                     Show information about modules
-start   <DOMAIN>            Launch project (if applicable)
 sysprep [silent|ssd]        Launch the Operating System Preparation tool
                             Add [silent] to start the system preparation in silent mode
                             The [ssd] flag is similar to [silent] (but with SSD settings optimized)
@@ -392,7 +391,7 @@ The section contains the settings of the menu item, all the parameters of this s
 | `need_category` | Show the menu item only for those modules or addons that correspond to a given category (MySQL, PHP, etc.), do not confuse it with the category of the menu item. This option only works for the `modules`, `addons`, `modules\<module_name>`, `addons\<addon_name>` menu categories.<br><br>Default value: (empty) |
 | `need_module_shell` | Show the menu item only when the presence of the shell/cli shell of the module designated in the parent menu item, or the module designated as the PHP engine of the domain, corresponds to the value of the option. This option only works for the `modules` or `modules\<module_name>` categories.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
 | `need_state` | Show the menu item only when the module designated in the parent menu item, or PHP/Nginx (if specified) the module designated as the domain engine is in the desired state. This option only works when the section name starts with `domains`, `modules`, `domains\<domain_name>` or `modules\<module_name>`.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
-| `need_ps_command` | Show the menu item only when the project settings have a command to launch it (see `project_start_command`). This option only works when the section name starts with `domains` or `domains\<domain name>`.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
+| `need_command` | Show the menu item only when the project settings have a command to launch it (see `project_start_command`). This option only works when the section name starts with `domains` or `domains\<domain name>`.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
 | `work_directory` | The working directory where the command will be executed (see `command`).<br><br>Attention! When executing some commands (`osp project ...` etc.) the current directory may change, i.e. it does not match the directory specified in `work_directory`.<br><br>Default value: `{root_dir}` |
 
 The following template variables are available for the `command` and `work_directory` parameters:
