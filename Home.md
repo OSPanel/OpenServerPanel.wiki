@@ -534,7 +534,7 @@ Program and module settings (global options) are set in the file `.\config\progr
 The section contains the main settings of the program.
 | Parameter | Description |
 | :---: | :--- |
-| `api_domain` | The local domain of the API and web interface. If the use of the HOSTS file is enabled, then the web interface will be available in the browser on the specified domain.<br>If a VPN/proxy is used in the browser, then an exception for this domain must be set in the VPN/proxy settings.<br><br>Default value: `ospanel` |
+| `api_domain` | The local domain of the API and web interface.<br>If a VPN/proxy is used in the browser, then an exception for this domain must be set in the VPN/proxy settings.<br><br>Default value: `ospanel` |
 | `api_ip` | IPv4 address of the API and web interface. If a VPN/proxy is used in the browser, then an exception must be set for this IP in the VPN/proxy settings.<br><br>Default value: `127.127.127.127` |
 | `api_port` | API and Web interface port. The program will not be able to run if such a port is already in use.<br><br>Default value: `80` |
 | `clear_dns_cache` | Clear the DNS system cache when changing the HOSTS file (`on`/`off`). Disable this option only if you have manually made changes to the HOST file, cleared the DNS cache and no longer plan to make changes to the program and modules settings. You can also disable this option if you use a single domain — localhost.<br><br>Default value: `on` |
