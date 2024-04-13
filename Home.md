@@ -99,7 +99,7 @@ After the program has been successfully launched, launch the CLI interface using
 
 If you missed the creation of the root CA certificate during the installation of the program, then run [Menu→Command line interface] and run the command `osp cacert init` there.
 
-If you missed the launch of the System Preparation Tool during the installation of the program, then run [Menu→System Preparation Tool] and prepare the system, be sure to restart the computer at the end of the preparation process. After restarting the computer, the Open Server Panel program is ready for use, you can activate the necessary modules.
+If you missed the launch of the System Preparation Tool during the installation of the program, then run [Menu→Command Line interface] and prepare the system using the `osp sysprep` command, be sure to restart the computer after the preparation process is complete. After restarting the computer, the Open Server Panel program is ready for use, you can activate the necessary modules.
 
 **Attention!** Without system preparation using the System Preparation Tool, the correct operation of the Open Server Panel on your computer will be impossible!
 
