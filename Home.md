@@ -253,37 +253,39 @@ When working with the console, the current environment is always displayed in th
 Example of enabling multiple modules:
 
 ```
-osp on PHP-7.4
-osp on MySQL-5.7
 osp on Redis-7.0
+osp on MySQL-5.7
+osp on PHP-7.4
 ```
+
+To correctly set the path to the directory of temporary files (variables `TMP` and `TEMP`), always connect the most important module last.
 
 An example of a combination of the environments of these modules without isolation from the PATH system variable:
 
 ```
 osp reset
-osp add PHP-7.4
-osp add MySQL-5.7
 osp add Redis-7.0
+osp add MySQL-5.7
+osp add PHP-7.4
 ```
 
 An example of a combination of the environments of these modules with isolation from the PATH system variable:
 
 ```
-osp use PHP-7.4
-osp add MySQL-5.7
 osp add Redis-7.0
+osp add MySQL-5.7
+osp use PHP-7.4
 ```
 
 You will get something like this output to the console:
 
 ```
-PHP-7.4: The module workflow has been successfully launched
-MySQL-5.7: The module workflow has been successfully launched
 Redis-7.0: The module workflow has been successfully launched
-Current environment: PHP-7.4
-Current environment: PHP-7.4 + MySQL-5.7
-Current environment: PHP-7.4 + MySQL-5.7 + Redis-7.0
+MySQL-5.7: The module workflow has been successfully launched
+PHP-7.4: The module workflow has been successfully launched
+Current environment: Redis-7.0
+Current environment: Redis-7.0 + MySQL-5.7
+Current environment: Redis-7.0 + MySQL-5.7 + PHP-7.4
 ```
 
 The current environment will allow you to work simultaneously with PHP-7.4, Apache-2.4, MySQL-5.7 and Redis-7.0, for example:
