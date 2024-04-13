@@ -107,6 +107,10 @@ If you want to install additional modules, you can always do this by running the
 
 **Done!**
 
+### Changing the computer ###
+
+Before using the portable version of the program on a new computer, you need to install the root SSL certificate and prepare the system. To do this, launch the CLI interface using [Menu→Command line interface] and execute the commands `osp cacert init` and `osp sysprep` in turn.
+
 Directory structure
 ------------
     .
