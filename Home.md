@@ -95,15 +95,15 @@ Launch the Open Server Panel and make sure that in the [notification area](https
 
 `Permission denied (#10013 in listen: Bind)` — permission denied. The program was forbidden to take the required ip:port pair. Configure the system firewall to allow the program to access the network.
 
-After the program has been successfully launched, launch the CLI interface using the Menu→Command line interface. If, after launching the CLI, the console displays the message `The system cannot write to the specified device`, then set a font compatible with UTF-8 encoding in the console settings (for example: Consolas) and restart the command line interface. Run the `osp log main 1000` command in the console and make sure that there are no errors and warnings in the program log.
+After the program has been successfully launched, launch the CLI interface using the [Menu→Command line interface]. If, after launching the CLI, the console displays the message `The system cannot write to the specified device`, then set a font compatible with UTF-8 encoding in the console settings (for example: Consolas) and restart the command line interface. Run the `osp log main 1000` command in the console and make sure that there are no errors or warnings in the program log.
 
-If during the installation (unpacking) of the program you missed the creation of the root CA certificate, then after launching the program, click on its icon in the notification area, launch the command line interface and execute the `osp cacert init` command there.
+If you missed the creation of the root CA certificate during the installation of the program, then run [Menu→Command line interface] and run the command `osp cacert init` there.
 
-If during the installation (unpacking) of the program you missed the launch of the System Preparation Tool, then after launching the program, click on its icon in the notification area and launch the System Preparation Tool by selecting the menu item `System Preparation Tool`, this can also be done by launching the command line interface and executing the `osp sysprep` command there. Prepare the system and be sure to restart the computer. After restarting the computer, the program is ready for use, you can activate the necessary modules.
+If you missed the launch of the System Preparation Tool during the installation of the program, then run [Menu→System Preparation Tool] and prepare the system, be sure to restart the computer at the end of the preparation process. After restarting the computer, the Open Server Panel program is ready for use, you can activate the necessary modules.
 
 **Attention!** Without system preparation using the System Preparation Tool, the correct operation of the Open Server Panel on your computer will be impossible!
 
-If you forgot to install any modules, then you can always reinstall them by running the Open Server Panel installer again.
+If you want to install additional modules, you can always do this by running the Open Server Panel installer again.
 
 **Done!**
 
@@ -111,6 +111,8 @@ Directory structure
 ------------
     .
     ├── addons                    # Addons
+    │   └── <addon_name>          # Main addon directory
+    │       └── ospanel_data      # Service files (source files of settings and configs)
     ├── bin                       # Shared executables
     ├── config                    # Settings
     │   ├── <module_name>         # Module settings
@@ -121,7 +123,7 @@ Directory structure
     │   ├── domains.ini           # Domain settings
     │   ├── menu.ini              # Menu settings
     │   ├── program.ini           # Program settings
-    │   └── scheduler.dat         # Task scheduler settings
+    │   └── scheduler.ini         # Task scheduler settings
     ├── data                      # Data storage (databases, etc.)
     ├── home                      # User projects (domains)
     ├── licenses                  # Licenses for third-party components
