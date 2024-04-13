@@ -231,7 +231,7 @@ osp reset & osp add bind    Combining the system environment with the Bind envir
 
 Available utilities:
 
-aria2c                      Lightweight utility for downloading over HTTP(S), (S)FTP and BitTorrent
+aria2c                      Utility for downloading files over HTTP(S), (S)FTP and BitTorrent
 curl                        Command-line tool for transferring data using URLs
 jq                          Lightweight and flexible command-line JSON processor
 mmdbinspect                 Tool for searching records in one or more .mmdb databases
