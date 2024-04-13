@@ -397,7 +397,7 @@ Working with modules
 
 By default, no modules are enabled. Before you start working with the Open Server Panel, make sure that you have enabled the modules you need.
 
-Any modules can be turned on in parallel and do not interfere with each other's work in any way. Each module has its own Windows-isolated environment and does not conflict with other similar software on your system. In parallel, even modules of the same type can be enabled, for example: MySQL-5.5 and MySQL-8.0.
+Any modules can be turned on in parallel and do not interfere with each other's work in any way. Each module runs in its own isolated environment and does not conflict with other similar software on your system. In parallel, even modules of the same type can be enabled, for example: MySQL-5.5 and MySQL-8.0.
 
 All modules are configured to use only local IP addresses (except Bind and Unbound), standard ports for them and standard logins, passwords or any restrictions are not used by default. You can always change these settings yourself at your discretion.
 
