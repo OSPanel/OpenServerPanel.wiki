@@ -232,7 +232,7 @@ For the `osp reset init` command, `noprint` can be used as the third argument in
 
 For the `osp init`, `osp off`, `osp on`, `osp restart`, `osp status` and `osp log` commands, the `all` argument can be used instead of the module name. Use it only if you are sure exactly what you are doing.
 
-### Environment ###
+### Working with environment ###
 
 The process environment is a set of variables and their values that determine the behavior and settings of the operating system, as well as other programs running in this environment. These variables can be used to store information used by various applications and to configure system settings.
 
