@@ -411,7 +411,7 @@ For all PHP modules, a mail server embedded in the program is available, letters
 
 ### Initialization ###
 
-When the program starts, all available modules are initialized, during which their configuration is read and checked, temporary files are created and data is written to the HOSTS file. Thus, you can always use the console utilities and commands of the module, regardless of whether it is enabled now or not, but do not forget that some utilities and commands may not work when the module is turned off. This can be useful if you need to repair databases, update the data warehouse before starting the module, check the temporary configuration file for correctness, as well as in many other situations.
+When the program starts, all available modules are initialized, during which their configuration is checked and temporary files are created. Thus, you can always use the console utilities and commands of the module, regardless of whether it is enabled now or not, but do not forget that some utilities and commands may not work when the module is turned off. This can be useful if you need to repair databases, update the data warehouse before starting the module, check the temporary configuration file for correctness, as well as in many other situations.
 
 ```mermaid
 %%{init: {'theme':'forest'}}%%
@@ -461,6 +461,8 @@ Host: Redis-5.0
 etc...
 
 For those scripts and software that check the correctness of the domain name, you can use the domain zone as the connection address.local, for example: `MySQL-5.7.local`.
+
+**Attention!** Never use the service IP addresses of the modules to connect to them! Service IP addresses are necessary only for the technical support of the modules and may change from release to release, they are not intended for normal use.
 
 PHP extensions
 ------------
