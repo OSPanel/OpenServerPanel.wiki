@@ -77,15 +77,13 @@ It is recommended to use a system based on Windows 10 or a newer version of Wind
 
 Do not use the Open Server Panel on USB flash drives (fast wear and extremely slow operation) and on external storage media with an old USB 2.0 interface (extremely slow operation).
 
-**Attention!** Never run the program with administrator rights, this is potentially unsafe and is not a prerequisite for the operation of the Open Server Panel. Administrator rights will be requested only when the System Preparation Tool is started.
+**Important!** Never run the program with administrator rights, this is potentially unsafe and is not a prerequisite for the operation of the Open Server Panel. Administrator rights will be requested only when the System Preparation Tool is started.
 
 ### Installing ###
 
-[Download the distribution](https://ospanel.io/download/) and install it in the selected directory (preferably in the root of the disk). Allowed characters in the path to the root directory with the program: `A-Za-z0-9-+_.\:`. At the end of the installation, agree to run the System Preparation Tool and prepare the system for working with the Open Server Panel. You do not need to run the System Preparation Tool only if the program has already been installed by you earlier and the installer is currently running only to install missing modules.
+[Download the distribution](https://ospanel.io/download/) and install it in the selected directory (preferably in the root of the disk). Allowed characters in the path to the root directory with the program: `A-Za-z0-9-+_.\:`. At the end of the installation, agree to run the System Preparation Tool and prepare the system for working with the Open Server Panel. You do not need to run the System Preparation Tool only if the program of the same version has already been installed by you earlier and the installer is currently running only to install missing modules.
 
-Before starting work, be sure to add the program directory to the exceptions of your firewall/antivirus. If your firewall/antivirus has a [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file protection function and it does not take into account directories and programs added to exceptions, then such protection must also be disabled.
-
- and remove protection from the HOSTS file (if your firewall/antivirus has such a protective function and it does not take into account directories and programs added to exceptions).
+Before starting work, be sure to add the program directory to the exceptions of your firewall/antivirus. If your firewall/antivirus has the function of protecting the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file and it does not take into account the programs that you have added to the exceptions, then such protection must be disabled. If your firewall/antivirus has a  file protection function and it does not take into account directories and programs added to exceptions, then such protection must also be disabled.
 
 If the firewall/antivirus is not configured correctly, then due to the continuous scanning of files accessed by working modules, the Open Server Panel will work noticeably slower. On outdated and weak computers with HDD disks instead of SSD, a drop in performance as a result of excessive activity of the antivirus program can completely paralyze the normal operation of the software package.
 
