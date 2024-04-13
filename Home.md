@@ -228,6 +228,15 @@ osp use PostgreSQL-9.6      Usage the PostgreSQL-9.6 module environment in the c
 osp on PHP-8.1 myprofile    Enabling PHP-8.1 with changing the settings profile to MyProfile
 osp restart mysql-8.0       Restarting the MySQL-8.0 module (module name is accepted in any case)
 osp reset & osp add bind    Combining the system environment with the Bind environment
+
+Available utilities:
+
+aria2c                      Lightweight utility for downloading over HTTP(S), (S)FTP and BitTorrent
+curl                        Command-line tool for transferring data using URLs
+jq                          Lightweight and flexible command-line JSON processor
+mmdbinspect                 Tool for searching records in one or more .mmdb databases
+sass                        Dart Sass is a popular SASS/SCSS file compiler
+wget                        Non-interactive console program for downloading files
 ```
 
 For the commands `osp add ...`, `osp project ...`, `osp reset`, `osp reset init` and `osp use ...` you can use an additional argument `silent`, which suppresses the output of all informational messages except warnings and error messages.
