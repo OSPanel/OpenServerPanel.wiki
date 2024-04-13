@@ -85,7 +85,7 @@ Do not use the Open Server Panel on USB flash drives (fast wear and extremely sl
 
 Before starting work, be sure to add the program directory to the exceptions of your firewall/antivirus. If your firewall/antivirus has the function of protecting the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file and it does not take into account the programs that you have added to the exceptions, then such protection must be disabled.
 
-If the firewall/antivirus is not configured correctly, then due to the continuous scanning of files accessed by working modules, the Open Server Panel will work noticeably slower. On outdated and weak computers with HDD disks instead of SSD, a drop in performance as a result of excessive activity of the antivirus program can completely paralyze the normal operation of the software package.
+If the firewall/antivirus is not configured correctly, then due to the continuous scanning of files accessed by running modules, the Open Server Panel will work noticeably slower. On outdated and slow computers, where HDD drives are used instead of SSD drives, a drop in performance due to excessive activity of the antivirus program can completely paralyze the normal operation of the Open Server Panel.
 
 ### The first launch ###
 
