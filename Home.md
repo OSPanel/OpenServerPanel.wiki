@@ -297,11 +297,11 @@ redis-cli -v
 
 ### Working with Composer ###
 
-Composer is installed and available "out of the box", no configuration is required. To work with Composer in the console, it is enough to activate the environment of any PHP module. It is worth considering that each PHP module has its own version of Composer and a separate home directory for Composer.
+Composer is installed and available "out of the box", no configuration is required. To work with Composer in the console, it is enough to activate the environment of any PHP project or module. It is worth considering that each PHP module has its own version of Composer and a separate home directory for Composer.
 
 Example of installing Zephyr in PHP 7.4 using Composer:
 
-In the php.ini PHP 7.4 template `.\config\PHP-7.4\default\templates\php.ini`, we uncomment the zephir_parser extension and save the changes. Then all actions are performed in the console (Menu->Command Line Interface).
+In the php.ini PHP 7.4 template `.\config\PHP-7.4\default\templates\php.ini`, uncomment the zephir_parser extension and save the changes. Next, we will perform all the actions in the console [Menu→Command line interface].
 
 ```
 osp restart php-7.4
