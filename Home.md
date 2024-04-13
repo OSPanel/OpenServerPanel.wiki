@@ -214,6 +214,7 @@ sysprep [silent|ssd]        Launch the Operating System Preparation tool
                             The [ssd] flag is similar to [silent] (but with SSD settings optimized)
                             Preparation in silent mode occurs automatically and without tracking
                             progress, and after its completion, a reboot will be performed!
+tasks                       Show information about scheduler tasks
 version                     Show information about the program version
 
 Usage examples:
@@ -233,7 +234,7 @@ For the `osp init`, `osp off`, `osp on`, `osp restart`, `osp status` and `osp lo
 
 ### Environment ###
 
-The process environment is essentially a set of variables and their values that determine the behavior and settings of the operating system, as well as other programs running in this environment. Variables can be used to store information that is used by various applications and to configure system parameters.
+The process environment is a set of variables and their values that determine the behavior and settings of the operating system, as well as other programs running in this environment. These variables can be used to store information used by various applications and to configure system settings.
 
 If you are in the console, you can find out the details of the environment with the `set` command, which will give you a list of variables and their values set in the current environment.
 
