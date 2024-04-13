@@ -476,7 +476,7 @@ We have added more than 115 PHP extensions to the distribution, all of these ext
 
 If an extension is not available for a certain version of PHP, it means that the extension developers either do not distribute, or have not developed, or have not compiled the windows version of the extension for this version of PHP.
 
-### Compatibility of PHP extensions ###
+### Compatibility of extensions ###
 
 **Important!** Do not change the order of connection of extensions in the PHP configuration template. Extensions are connected in the order of dependence on each other and may not work if the order of their activation is changed.
 
