@@ -244,11 +244,11 @@ Modules work in their own isolated environment. This environment is formed by fi
 
 For all modules and add-ons in the Open Server Panel, the environment has been pre-configured, this environment is available by the command `osp use ...`. Also, the modules have the ability to quickly launch the shell/cli shell, if available. To run the shell/cli shell of a module, it is not necessary to activate or attach its environment, it is enough to use the command `osp shell ...`.
 
-To switch between web projects in the console, it is enough to use the command `osp project ...`, which immediately activates the project environment (PHP/Nginx/Node + modules and add-ons specified in [project_env](https://github.com/OSPanel/OpenServerPanel/wiki#section-domain_name)) and navigates to its root directory.
-
-PHP modules are combined (except FCGI modules), they combine Apache and PHP.
+To switch between projects in the console, it is enough to use the command `osp project ...`, which immediately activates the project environment (PHP/Nginx/Node + modules and add-ons specified in [project_env](https://github.com/OSPanel/OpenServerPanel/wiki#section-domain_name)) and navigates to its root directory (see `project_dir`).
 
 When working with the console, the current environment is always displayed in the window title (or in the tab name), for example: `PHP-8.0 + MySQL-5.7 | Open Server Panel`. Modules of different types can be easily combined into one common environment with the command `osp add ...`. If there are variables with the same names inside different environments, the final value of the variable becomes the value from the environment of the module that was last connected (except for the PATH variable, whose values are combined).
+
+**Attention!** PHP modules are combined (except FCGI modules), they combine Apache and PHP.
 
 Example of enabling multiple modules:
 
