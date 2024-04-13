@@ -95,7 +95,7 @@ Launch the Open Server Panel and make sure that in the [notification area](https
 
 `Permission denied (#10013 in listen: Bind)` — permission denied. The program was forbidden to take the required ip:port pair. Configure the system firewall to allow the program to access the network.
 
-Open the command line interface. If, after launching the CLI, the console displays the message `The system cannot write to the specified device`, then set a font compatible with UTF-8 encoding in the console settings (for example: Consolas) and restart the command line interface. Run the `osp log main 1000` command in the console and make sure that there are no errors and warnings in the program log.
+After the program has been successfully launched, launch the CLI interface using the Menu→Command line interface. If, after launching the CLI, the console displays the message `The system cannot write to the specified device`, then set a font compatible with UTF-8 encoding in the console settings (for example: Consolas) and restart the command line interface. Run the `osp log main 1000` command in the console and make sure that there are no errors and warnings in the program log.
 
 If during the installation (unpacking) of the program you missed the creation of the root CA certificate, then after launching the program, click on its icon in the notification area, launch the command line interface and execute the `osp cacert init` command there.
 
