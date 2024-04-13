@@ -733,7 +733,7 @@ The settings of any of the modules in the Open Server Panel are set in the file 
 
 You can create additional module settings profiles yourself. To create a new profile, for example `MyProfile`, it is enough to create a copy of any existing profile of the selected module, for example by copying the directory of the original profile `.\config\<module_name>\Default` to `.\config\<module_name>\MyProfile`. If the module works with data in the `.\data` directory, then you will need to create a directory with data for the new profile, for example by copying the directory of the original profile `.\data\<module_name>\Default` to `.\data\<module_name>\MyProfile`. Instead of copying an existing profile, you can also use the original module settings and data storage (`.\modules\<module_name>\ospanel_data\default` and`.\modules\<module_name>\ospanel_data\default_data` respectively).
 
-**Attention!** To apply the changes, the module must be restarted/reinitialized.
+**Attention!** To apply the changes to the module settings, you must restart the Open Server Panel. To apply changes to the module configuration templates, it is enough to restart or reinitialize it.
 <br><br>**Important!** Do not edit the module's basic settings file `.\config\<module_name>\module.ini`. The process of working with it is fully automated and does not require user intervention.
 
 ### Section `[main]` ###
