@@ -101,11 +101,11 @@ If you missed the creation of the root CA certificate during the installation of
 
 If you missed the launch of the System Preparation Tool during the installation of the program, then run [Menu→Command Line interface] and prepare the system using the `osp sysprep` command, be sure to restart the computer after the preparation process is complete. After restarting the computer, the Open Server Panel program is ready for use, you can activate the necessary modules.
 
+**Done!**
+
 **Attention!** Without system preparation using the System Preparation Tool, the correct operation of the Open Server Panel on your computer will be impossible!
 
 If you want to install additional modules, you can always do this by running the Open Server Panel installer again.
-
-**Done!**
 
 ### Changing the computer ###
 
