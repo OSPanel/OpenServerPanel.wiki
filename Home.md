@@ -258,7 +258,7 @@ osp on MySQL-5.7
 osp on Redis-7.0
 ```
 
-Example of a combination of environments of these modules without isolation from Windows:
+An example of a combination of the environments of these modules without isolation from the PATH system variable:
 
 ```
 osp reset
@@ -267,7 +267,7 @@ osp add MySQL-5.7
 osp add Redis-7.0
 ```
 
-Example of a combination of environments of these modules with complete isolation from Windows:
+An example of a combination of the environments of these modules with isolation from the PATH system variable:
 
 ```
 osp use PHP-7.4
