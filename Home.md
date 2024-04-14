@@ -210,7 +210,7 @@ cacert  <init|show|deinit>  Generate and install|show|delete a root certificate 
 convert <DOMAIN>            Convert domain name from/to Punycode
 domains                     Show information about domains
 exit                        Shutting down the program (the current environment will be reset)
-log     <PATTERN> [N]       Output logs by path filter (last N lines, default: all)
+log     <PATTERN> [N]       Output logs by file path filter (last N lines, default: all)
                             Use a regular expression to select the logs to output
                             Output of all logs of the PHP-8.0 module: osp log php-8.0
                             Output of all logs of access to domains: osp log domains\\(.+)_access
