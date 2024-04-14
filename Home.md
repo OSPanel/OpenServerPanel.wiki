@@ -210,12 +210,12 @@ cacert  <init|show|deinit>  Generate and install|show|delete a root certificate 
 convert <DOMAIN>            Convert domain name from/to Punycode
 domains                     Show information about domains
 exit                        Shutting down the program (the current environment will be reset)
-log     <PATTERN> [N]       Output logs by file path filter (last N lines, default: all)
+log     <PATTERN> [N]       Show logs by file path filter (last N lines, default: all)
                             Use a regular expression to select the logs to output
-                            Output of all logs of the PHP-8.0 module: osp log php-8.0
-                            Output of all logs of access to domains: osp log domains\\(.+)_access
-                            Output of all program logs: osp log "(general|api|sheduler|smtp)"
-                            Output of all available logs (last 15 lines): osp log . 15
+                            Show all logs of the PHP-8.0 module: osp log php-8.0
+                            Show all domain access logs: osp log domains\\(.+)_access
+                            Show all program logs: osp log "(general|api|sheduler|smtp)"
+                            Show all available logs (last 15 lines): osp log . 15
 modules                     Show information about modules
 sysprep [silent|ssd]        Launch the Operating System Preparation tool
                             Add [silent] to start the system preparation in silent mode
