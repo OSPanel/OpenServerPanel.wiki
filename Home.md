@@ -95,7 +95,7 @@ Launch the Open Server Panel and make sure that in the [notification area](https
 
 `Permission denied (#10013 in listen: Bind)` — permission denied. The program was forbidden to take the required ip:port pair. Configure the system firewall to allow the program to access the network.
 
-After the program has been successfully launched, launch the CLI interface using the [Menu→Command line interface]. If, after launching the CLI, the console displays the message `The system cannot write to the specified device`, then set a font compatible with UTF-8 encoding in the console settings (for example: Consolas) and restart the command line interface. Run the `osp log main 0` command in the console and make sure that there are no errors or warnings in the program log.
+After the program has been successfully launched, launch the CLI interface using the [Menu→Command line interface]. If, after launching the CLI, the console displays the message `The system cannot write to the specified device`, then set a font compatible with UTF-8 encoding in the console settings (for example: Consolas) and restart the command line interface. Run the `osp log general` command in the console and make sure that there are no errors or warnings in the program log.
 
 If you missed the creation of the root CA certificate during the installation of the program, then run [Menu→Command line interface] and run the command `osp cacert init` there.
 
@@ -210,8 +210,12 @@ cacert  <init|show|deinit>  Generate and install|show|delete a root certificate 
 convert <DOMAIN>            Convert domain name from/to Punycode
 domains                     Show information about domains
 exit                        Shutting down the program (the current environment will be reset)
-log     <MODULE|...>   [N]  Show the module/component log (last N lines, by default: 15)
-                            Other possible arguments: api, general, scheduler, smtp
+log     <PATTERN> [N]       Output logs by path filter (last N lines, default: all)
+                            Use a regular expression to select the logs to output
+                            Output of all logs of the PHP-8.0 module: osp log php-8.0
+                            Output of all logs of access to domains: osp log domains\\(.+)_access
+                            Output of all program logs: osp log "(general|api|sheduler|smtp)"
+                            Output of all available logs (last 15 lines): osp log . 15
 modules                     Show information about modules
 sysprep [silent|ssd]        Launch the Operating System Preparation tool
                             Add [silent] to start the system preparation in silent mode
@@ -230,16 +234,6 @@ osp restart mysql-8.0       Restarting the MySQL-8.0 module (module name is acce
 osp reset & osp add bind    Combining the system environment with the Bind environment
 
 Available utilities:
-
-aria2c                      Utility for downloading files over HTTP(S), (S)FTP and BitTorrent
-brotli                      An open source lossless data compression utility
-curl                        Command-line tool for transferring data using URLs
-gzip                        File compression and recovery utility using Deflate algorithm
-jq                          Lightweight and flexible command-line JSON processor
-mmdbinspect                 Tool for searching records in one or more .mmdb databases
-sass                        Dart Sass is a popular SASS/SCSS file compiler
-wget                        Non-interactive console program for downloading files
-
 
 aria2c                      Utility for downloading files over HTTP(S), (S)FTP and BitTorrent
 bat                         Clone of cat (linux) with syntax highlighting and Git integration
