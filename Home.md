@@ -233,7 +233,7 @@ osp on PHP-8.1 myprofile    Enabling PHP-8.1 with changing the settings profile 
 osp restart mysql-8.0       Restarting the MySQL-8.0 module (module name is accepted in any case)
 osp reset & osp add bind    Combining the system environment with the Bind environment
 
-Available utilities:
+Useful utilities:
 
 aria2c                      Utility for downloading files over HTTP(S), (S)FTP and BitTorrent
 bat                         Clone of cat (linux) with syntax highlighting and Git integration
