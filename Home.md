@@ -232,11 +232,28 @@ osp reset & osp add bind    Combining the system environment with the Bind envir
 Available utilities:
 
 aria2c                      Utility for downloading files over HTTP(S), (S)FTP and BitTorrent
+brotli                      An open source lossless data compression utility
 curl                        Command-line tool for transferring data using URLs
+gzip                        File compression and recovery utility using Deflate algorithm
 jq                          Lightweight and flexible command-line JSON processor
 mmdbinspect                 Tool for searching records in one or more .mmdb databases
 sass                        Dart Sass is a popular SASS/SCSS file compiler
 wget                        Non-interactive console program for downloading files
+
+
+aria2c                      Utility for downloading files over HTTP(S), (S)FTP and BitTorrent
+bat                         Clone of cat (linux) with syntax highlighting and Git integration
+brotli                      An open source lossless data compression utility
+curl                        Command-line tool for transferring data using URLs
+dust                        Utility similar to du (linux), but more intuitive and understandable!
+fd                          Simple and fast utility for searching for entries in the file system
+gzip                        File compression and recovery utility using Deflate algorithm
+jq                          Lightweight and flexible command-line JSON processor
+mmdbinspect                 Tool for searching records in one or more .mmdb databases
+sass                        Dart Sass is a popular SASS/SCSS file compiler
+sd                          An intuitive program for searching and replacing text in files
+wget                        Non-interactive console program for downloading files
+xh                          Convenient and fast tool for sending HTTP requests
 ```
 
 For the commands `osp add ...`, `osp project ...`, `osp reset`, `osp reset init` and `osp use ...` you can use an additional argument `silent`, which suppresses the output of all informational messages except warnings and error messages.
