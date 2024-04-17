@@ -217,6 +217,7 @@ log     <PATTERN> [N]       Show logs by file path filter (last N lines, default
                             Show all program logs: osp log "(general|api|sheduler|smtp)"
                             Show all available logs (last 15 lines): osp log . 15
 modules                     Show information about modules
+status                      Show the status of all systems (jobs, domains, add-ons and modules)
 sysprep [silent|ssd]        Launch the Operating System Preparation tool
                             Add [silent] to start the system preparation in silent mode
                             The [ssd] flag is similar to [silent] (but with SSD settings optimized)
