@@ -886,7 +886,6 @@ In the source code of template files described in similar sections, you can use 
 | `{cmd_api_url}` | URL for accessing the API via the command line interface |
 | `{environment}` | Module environment generation block (Batch script format) |
 | `{lang_N}` | A text string with the number (N) from the language file (currently used language) |
-| `{modules_list}` | List of available modules (separated by a colon) |
 | `{nginx_hosts}` | The host configuration block for Nginx |
 | `{osp_version}` | Program version |
 | `{osp_version_datetime}` | Release date of the version (compilation date) |
