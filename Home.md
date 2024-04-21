@@ -434,6 +434,8 @@ Be sure to set strong passwords for all users (if the module has such an opportu
 
 For all PHP modules, a mail server embedded in the program is available, letters sent from PHP are saved to the `.\logs\mail` directory.
 
+FCGI PHP modules includes support for configuration .user.ini on a per-directory basis. In addition to the main php.ini file, PHP searches for .user.ini in each directory, starting with the directory of the requested PHP file and continues the search to the root directory of the domain. Only INI settings with INI_PERDIR and INI_USER modes will be recognized in .user.ini files.
+
 ### Initialization ###
 
 When the program starts, all available modules are initialized, during which their configuration is checked and temporary files are created. Thus, you can always use the console utilities and commands of the module, regardless of whether it is enabled now or not, but do not forget that some utilities and commands may not work when the module is turned off. This can be useful if you need to repair databases, update the data warehouse before starting the module, check the temporary configuration file for correctness, as well as in many other situations.
