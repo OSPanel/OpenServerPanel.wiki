@@ -210,11 +210,11 @@ cacert  <init|show|deinit>  Generate and install|show|delete a root certificate 
 convert <DOMAIN>            Convert domain name from/to Punycode
 domains                     Show information about domains
 exit                        Shutting down the program (the current environment will be reset)
-log     <PATTERN> [N]       Show logs by file path filter (last N lines, default: all)
-                            Use a regular expression to select the logs to output
-                            Show all logs of the PHP-8.0 module: osp log php-8.0
+log     <PATTERN> [N]       Show logs by file path filter (last N lines)
+                            Use a regular expression to select the output logs
+                            Show all logs of the PHP-8.0 module: osp log php-8\.0
                             Show all domain access logs: osp log domains\\(.+)_access
-                            Show all program logs: osp log "(general|api|sheduler|smtp)"
+                            Show all program logs: osp log "\\(general|api|scheduler|smtp)"
                             Show all available logs (last 15 lines): osp log . 15
 modules                     Show information about modules
 status                      Show the status of all systems (jobs, domains, add-ons and modules)
@@ -234,7 +234,7 @@ osp on PHP-8.1 myprofile    Enabling PHP-8.1 with changing the settings profile 
 osp restart mysql-8.0       Restarting the MySQL-8.0 module (module name is accepted in any case)
 osp reset & osp add bind    Combining the system environment with the Bind environment
 
-Useful utilities:
+Auxiliary utilities:
 
 aria2c                      Utility for downloading files over HTTP(S), (S)FTP and BitTorrent
 bat                         Clone of cat (linux) with syntax highlighting and Git integration
