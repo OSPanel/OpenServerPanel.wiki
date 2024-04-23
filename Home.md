@@ -554,7 +554,7 @@ Apache modules
 Nginx modules
 ------------
 
-The following Nginx modules have been added to the distribution (missing in the original distribution from Nginx developers): brotli_module, http_geoip_module, http_geoip2_module, http_image_filter_module, poll_module, stream_geoip_module, stream_realip_module, stream_ssl_preread_module.
+The following Nginx modules have been added to the distribution (missing in the original distribution from Nginx developers): brotli_module, fancyindex_module, http_geoip_module, http_geoip2_module, http_image_filter_module, poll_module, stream_geoip_module, stream_realip_module, stream_ssl_preread_module.
 
 Program setup
 ------------
