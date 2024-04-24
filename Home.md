@@ -81,7 +81,7 @@ Do not use the Open Server Panel on USB flash drives (fast wear and extremely sl
 
 ### Installing ###
 
-[Download the distribution](https://ospanel.io/download/) and install it in the selected directory (preferably in the root of the disk). Allowed characters in the path to the root directory with the program: `A-Za-z0-9-+_.\:`. At the end of the installation, agree to run the System Preparation Tool and prepare the system for working with the Open Server Panel. You do not need to run the System Preparation Tool only if the program of the same version has already been installed by you earlier and the installer is currently running only to install missing modules.
+[Download the distribution](https://ospanel.io/download/) and install it in the selected directory (preferably in the root of the disk). Allowed characters in the path to the root directory with the program: `A-Za-z0-9-+_.\:`. Choose the portable installation option only if you really intend to work with the program on different computers and install it on a portable drive, in all other cases it is recommended to choose the installation in normal mode. At the end of the installation, agree to run the System Preparation Tool and prepare the system for working with the Open Server Panel. You do not need to run the System Preparation Tool only if the program of the same version has already been installed by you earlier and the installer is currently running only to install missing modules.
 
 Before starting work, be sure to add the program directory to the exceptions of your firewall/antivirus. If your firewall/antivirus has the function of protecting the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file and it does not take into account the programs that you have added to the exceptions, then such protection must be disabled.
 
@@ -89,7 +89,7 @@ If the firewall/antivirus is not configured correctly, then due to the continuou
 
 ### The first launch ###
 
-Launch the Open Server Panel and make sure that in the [notification area](https://en.wikipedia.org/wiki/Taskbar#Taskbar_elements) Windows has a program icon. If the program does not start, then examine the contents of the file `.\logs\general.log`. Most often, program startup errors are associated with the inability to start the embedded web server:
+Using the Start menu (or manually `.\bin\ospanel.exe` in the case of a portable installation) run the Open Server Panel and make sure that in the [notification area](https://en.wikipedia.org/wiki/Taskbar#Taskbar_elements) Windows has a program icon. If the program does not start, then examine the contents of the file `.\logs\general.log`. Most often, program startup errors are associated with the inability to start the embedded web server:
 
 `Address already in use (#10048 in listen: Bind)` — the address is already in use. The error indicates that the ip:port pair is already being used by another service or program on your system. Change the [ip/port settings](https://github.com/OSPanel/OpenServerPanel/wiki#section-main) in the OSPanel config, or in the settings of the service or program that occupies them.
 
