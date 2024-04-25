@@ -674,6 +674,32 @@ The following template variables are available:
 | `{root_drive}` | Root directory disk |
 | `{root_path}` | The path to the root directory of the program |
 
+### Manual configuration ###
+
+By default, the Open Server Panel uses a universal domain configuration, for Apache modules this configuration is set using a macro in the httpd.conf template, and for Nginx modules in the virtual_*_host.conf files, which are located in the conf folder of the module.
+
+**Method 1 (semi-automatic)**
+
+To create your own domain configuration inside an automatically configured block `<VirtualHost>` (Apache) or `Server{}` (Nginx), follow these steps:
+
+1. Create a subdirectory in the ".\config" directory with the module name, which is set as `php_engine` and/or `nginx_engine` in the settings of your chosen domain.
+2. Inside the created directory, create a file named `<domain_name>.conf`. For internationalized domains, you should definitely use the Punycode format! For example: `.\config\PHP-8.1\example.local.conf`
+3. Add entries describing the domain configuration to the created file.
+4. Restart the program.
+
+This is the recommended method that allows you to use your own domain configuration without having to configure the basic host parameters in detail. When creating a configuration in this way, keep in mind that you are already inside the `<VirtualHost>` (Apache) or `Server{}` (Nginx) block, and all the main host parameters are already automatically set.
+
+**Method 2 (full control)**
+
+To create your own domain configuration without automatic configuration of the `<VirtualHost>` (Apache) or `Server{}` (Nginx) blocks, follow these steps:
+
+1. Create a subdirectory in the ".\config" directory with the module name, which is set as `php_engine` and/or `nginx_engine` in the settings of your chosen domain.
+2. Inside the created directory, create a file named `<domain_name>_custom.conf`. For internationalized domains, you should definitely use the Punycode format! For example: `.\config\PHP-8.1\example.local.conf`
+3. Add entries describing the entire domain configuration along with the `<VirtualHost>` (Apache) or `Server{}` (Nginx) blocks to the created file.
+4. Restart the program.
+
+This is not a recommended way to create your own domain configuration. It involves creating a domain configuration from scratch and requires the user to have advanced Apache or Nginx web server configuration skills.
+
 Menu settings
 ------------
 
