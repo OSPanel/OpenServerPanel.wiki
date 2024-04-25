@@ -683,7 +683,7 @@ By default, the Open Server Panel uses a universal domain configuration, for Apa
 To create your own domain configuration inside an automatically configured block `<VirtualHost>` (Apache) or `Server{}` (Nginx), follow these steps:
 
 1. Create a subdirectory in the ".\config" directory with the module name, which is set as `php_engine` and/or `nginx_engine` in the settings of your chosen domain.
-2. Inside the created directory, create a file named `<domain_name>.conf`. For internationalized domains, you should definitely use the Punycode format! For example: `.\config\PHP-8.1\example.local.conf`
+2. Inside the created directory, create a file named `<domain_name>.conf`. For example: `.\config\PHP-8.1\example.local.conf`. For internationalized domains, you should definitely use the Punycode format!
 3. Add entries describing the domain configuration to the created file.
 4. Restart the program.
 
@@ -694,7 +694,7 @@ This is the recommended method that allows you to use your own domain configurat
 To create your own domain configuration without automatic configuration of the `<VirtualHost>` (Apache) or `Server{}` (Nginx) blocks, follow these steps:
 
 1. Create a subdirectory in the ".\config" directory with the module name, which is set as `php_engine` and/or `nginx_engine` in the settings of your chosen domain.
-2. Inside the created directory, create a file named `<domain_name>_custom.conf`. For internationalized domains, you should definitely use the Punycode format! For example: `.\config\PHP-8.1\example.local.conf`
+2. Inside the created directory, create a file named `<domain_name>_custom.conf`. For example: `.\config\PHP-8.1\example.local.conf`. For internationalized domains, you should definitely use the Punycode format!
 3. Add entries describing the entire domain configuration along with the `<VirtualHost>` (Apache) or `Server{}` (Nginx) blocks to the created file.
 4. Restart the program.
 
