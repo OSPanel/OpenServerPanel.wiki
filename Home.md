@@ -124,7 +124,7 @@ Directory structure
     │   │   │   ├── templates     # Configuration templates
     │   │   │   └── settings.ini  # Module settings for the Default profile
     │   │   └── module.ini        # Basic module settings (on/off + profile name)
-    │   ├── domains.ini           # Domain settings
+    │   ├── projects.ini          # Domain settings
     │   ├── menu.ini              # Menu settings
     │   ├── program.ini           # Program settings
     │   └── scheduler.ini         # Task scheduler settings
@@ -208,7 +208,6 @@ addons                      Show information about add-ons
 cacert  <init|show|deinit>  Generate and install|show|delete a root certificate (CA)
                             When installing a new one, all old root certificates will be deleted
 convert <DOMAIN>            Convert domain name from/to Punycode
-domains                     Show information about domains
 exit                        Shutting down the program (the current environment will be reset)
 log     <PATTERN> [N]       Show logs by file path filter (last N lines)
                             Use a regular expression to select the output logs
@@ -217,7 +216,8 @@ log     <PATTERN> [N]       Show logs by file path filter (last N lines)
                             Show all program logs: osp log "\\(general|api|scheduler|smtp)"
                             Show all available logs (last 15 lines): osp log . 15
 modules                     Show information about modules
-status                      Show the status of all systems (jobs, domains, add-ons and modules)
+projects                    Show information about projects
+status                      Show the status of all systems (jobs, projects, add-ons and modules)
 sysprep [silent|ssd]        Launch the Operating System Preparation tool
                             Add [silent] to start the system preparation in silent mode
                             The [ssd] flag is similar to [silent] (but with SSD settings optimized)
@@ -600,8 +600,8 @@ The section contains the settings of the program menu.
 | `show_hr_after_modules` | Show the line after the module menu<br><br>Default value: `on` |
 | `show_hr_after_projects` | Show the line after the project menu<br><br>Default value: `on` |
 
-### Section `[domains]` ###
-The section contains global domain settings. They are used if no other value is set in the domain settings. These values can be overridden in the domain settings file, see the file `.\config\domains.ini`. For more information about the parameters of this section, see [Setting up domains](https://github.com/OSPanel/OpenServerPanel/wiki#setting-up-domains).
+### Section `[projects]` ###
+The section contains global project settings. They are used if no other value is set in the project settings. These values can be overridden in the project settings file, see the file `.\config\projects.ini`. For more information about the parameters of this section, see [Setting up projects](https://github.com/OSPanel/OpenServerPanel/wiki#setting-up-projects).
 
 ### Section `[modules]` ###
 The section contains global module settings. They are used if the auto value is specified in the module settings (by default). These values can be redefined in the module settings file, see the file `.\config\<module_name>\<profile_name>\settings.ini`. For more information about the parameters of this section, see the section [Configuring modules](https://github.com/OSPanel/OpenServerPanel/wiki#configuring-modules).
@@ -631,9 +631,9 @@ The following template variables are available:
 
 In addition to template variables, you can use any Windows environment variables, for example: `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
-Setting up domains
+Setting up projects
 ------------
-Domains and their settings are set in the file `.\config\domains.ini`. To create a domain, add a new section with the domain name and its settings to this file. To apply the changes, you need to restart the program or PHP/Nginx modules that you specified in the domain settings, and, if necessary, clear the DNS cache in the browser. When selecting PHP and Nginx versions using the project management menu, all necessary restarts and initializations are performed automatically.
+Projects and their settings are set in the file `.\config\projects.ini`. To create a domain, add a new section with the domain name and its settings to this file. To apply the changes, you need to restart the program or PHP/Nginx modules that you specified in the domain settings, and, if necessary, clear the DNS cache in the browser. When selecting PHP and Nginx versions using the project management menu, all necessary restarts and initializations are performed automatically.
 
 **Important!** Browsers running on the Chrome engine (Chrome, Edge, Vivaldi, Yandex Browser, etc.) do not see local domains with IPv6 addresses in the absence of IPv6 access to the global Internet. To work with such domains, use the Firefox browser, or refuse to use IPv6 addresses for PHP/Nginx modules and domains.
 
@@ -717,7 +717,7 @@ The section contains the settings of the menu item, all the parameters of this s
 | Parameter | Description |
 | :---: | :--- |
 | `caption` | The text of the menu item. You can use language constants in the text, for example: `{lang_xxx}`.<br><br>Default value: (empty) |
-| `category` | The category of the menu item. You can use language constants in the category name, for example: `{lang_xxx}`. Along with the category, you can specify a subcategory with a nesting level of no more than one, for example: `My Bookmarks\Work`. If the category is not specified, the item will be created at the root of the menu.<br><br>You can also use special values as a category: `domains`, `modules`, `addons` and `domains\<domain name>`, `modules\<module_name>`, `addons\<addon_name>`. In the first case, the item will be added to the menu of actions on domains, modules or add-ons, and in the second there, but only for a specific domain, module or add-on.<br><br>Default value: (empty) |
+| `category` | The category of the menu item. You can use language constants in the category name, for example: `{lang_xxx}`. Along with the category, you can specify a subcategory with a nesting level of no more than one, for example: `My Bookmarks\Work`. If the category is not specified, the item will be created at the root of the menu.<br><br>You can also use special values as a category: `projects`, `modules`, `addons` and `projects\<domain name>`, `modules\<module_name>`, `addons\<addon_name>`. In the first case, the item will be added to the menu of actions on projects, modules or add-ons, and in the second there, but only for a specific project, module or add-on.<br><br>Default value: (empty) |
 | `command` | The command that will be executed when this menu item is selected. If the command is not specified, the menu item will be ignored.<br><br>Default value: (empty) |
 | `enabled` | Display this menu item or not.<br><br>Default value: `on` |
 | `hide` | Hide the window of the called application.<br><br>The option affects only the called subroutine and does not affect new processes created by the called subroutine in any way.<br><br>The option does not work when the value for `command` is not set or is a web link.<br><br>Default value: `off` |
@@ -726,8 +726,8 @@ The section contains the settings of the menu item, all the parameters of this s
 | `icon` | The name of the icon from the Font Awesome Free Solid set<br><br>Default value: (empty) |
 | `need_category` | Show the menu item only for those modules or addons that correspond to a given category (MySQL, PHP, etc.), do not confuse it with the category of the menu item. This option only works for the `modules`, `addons`, `modules\<module_name>`, `addons\<addon_name>` menu categories.<br><br>Default value: (empty) |
 | `need_module_shell` | Show the menu item only when the presence of the shell/cli shell of the module designated in the parent menu item, or the module designated as the PHP engine of the domain, corresponds to the value of the option. This option only works for the `modules` or `modules\<module_name>` categories.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
-| `need_state` | Show the menu item only when the module designated in the parent menu item, or PHP/Nginx (if specified) the module designated as the domain engine is in the desired state. This option only works when the section name starts with `domains`, `modules`, `domains\<domain_name>` or `modules\<module_name>`.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
-| `need_start_command` | Show the menu item only when the project settings have a command to launch it (see `start_command`). This option only works when the section name starts with `domains` or `domains\<domain name>`.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
+| `need_state` | Show the menu item only when the module designated in the parent menu item, or PHP/Nginx (if specified) the module designated as the domain engine is in the desired state. This option only works when the section name starts with `projects`, `modules`, `projects\<domain_name>` or `modules\<module_name>`.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
+| `need_start_command` | Show the menu item only when the project settings have a command to launch it (see `start_command`). This option only works when the section name starts with `projects` or `projects\<domain name>`.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
 | `work_directory` | The working directory where the command will be executed (see `command`).<br><br>**Attention!** When executing some commands (`osp project ...` etc.) the current directory may change, i.e. it does not match the directory specified in `work_directory`.<br><br>Default value: `{root_dir}` |
 
 The following template variables are available for the `command` and `work_directory` parameters:
@@ -738,14 +738,14 @@ The following template variables are available for the `command` and `work_direc
 | `{root_drive}` | Root directory disk |
 | `{root_path}` | The path to the root directory of the program |
 | `{web_panel_url}` | URL of the web interface |
-| **Special variables** | Available only when the section name starts with `domains` or `domains\<domain_name>` |
+| **Special variables** | Available only when the section name starts with `projects` or `projects\<domain_name>` |
 | `{host}` | Domain name (Punycode format is used for internationalized domains) |
 | `{host_decoded}` | Domain display name (Punycode format is not used for internationalized domains) |
-| `{nginx_engine}` | Domain Nginx engine |
-| `{node_engine}` | Domain Node engine |
-| `{php_engine}` | Domain PHP engine |
+| `{nginx_engine}` | Project Nginx engine |
+| `{node_engine}` | Project Node engine |
+| `{php_engine}` | Project PHP engine |
 | `{project_dir}` | The root directory of the project |
-| `{public_dir}` | Domain public directory |
+| `{public_dir}` | Project public directory |
 | **Special variables** | Available only when the section name starts with `addons` or `addons\<addon_name>` |
 | `{addon_name}` | Addon name |
 | **Special variables** | Available only when the section name starts with `modules` or `modules\<module_name>` |
@@ -760,7 +760,7 @@ In addition to template variables for the `command` and `work_directory` paramet
 [21]
 
 caption              = Open in PHPStrom
-category             = domains
+category             = projects
 command              = "%COMSPEC%" /c "osp project {host} & start "" "C:\Program Files\JetBrains\PhpStorm 2018.2\bin\phpstorm64.exe" "{project_dir}""
 hide                 = on
 icon                 = code
