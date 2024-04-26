@@ -657,7 +657,7 @@ The section contains the main project settings, all parameters of this section a
 | `php_engine` | The PHP module. The specified engine will be used to process all PHP files of this domain. If the PHP module does not exist (is not installed), then such a domain is ignored.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
 | `project_dir` | The root directory of the project used by the command `osp project <DOMAIN>`. If an empty value is set, the value of the `public_dir` option is used<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
 | `project_url` | The URL that will be clicked when opening the project in the browser. Basically, this option is used to clarify the URL of the CMS administration panel so that when you open a project, you immediately get to where you need to go.<br><br>Default value: `https://{host_decoded}` |
-| `public_dir` | The domain's public directory. Template variables can be used.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: `{root_dir}\home\{host}\public_html` |
+| `public_dir` | The domain's public directory. Template variables can be used.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: `{base_dir}\public_html` |
 | `ssl` | Enabling/disabling the use of SSL. If SSL is disabled, then working with the domain over HTTPS will be impossible.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: `on` |
 | `ssl_cert_file` | Certificate file. Template variables can be used.<br><br>Default value: automatically generated certificate |
 | `ssl_key_file` | Key file. Template variables can be used.<br><br>Default value: automatically generated key |
@@ -668,6 +668,7 @@ The following template variables are available:
 
 | Variable | Description |
 | :---: | :--- |
+| `{base_dir}` | The root directory of the project (the location of the service directory .osp) |
 | `{host}` | Domain name (Punycode format is used for internationalized domains) |
 | `{host_decoded}` | Domain display name (Punycode format is not used for internationalized domains) |
 | `{root_dir}` | The root directory of the program (full path) |
