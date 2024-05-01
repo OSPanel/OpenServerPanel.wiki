@@ -638,13 +638,17 @@ In addition to template variables, you can use any Windows environment variables
 
 Setting up projects
 ------------
-Projects and their settings are set in the file `.\config\projects.ini`. To create a domain, add a new section with the domain name and its settings to this file. To apply the changes, you need to restart the program or PHP/Nginx modules that you specified in the domain settings, and, if necessary, clear the DNS cache in the browser. When selecting PHP and Nginx versions using the project management menu, all necessary restarts and initializations are performed automatically.
+The project settings are set in the file `<project>\.osp\project.ini`. If the project directory contains not one, but several domains or subdomains, then add a new section with the domain or subdomain name and its settings to this file.
+
+**Attention!** To apply the changes, restart the program and, if necessary, clear the DNS cache in the browser.
+
+When changing the PHP, Nginx or Node version of the project engine using the program menu, all necessary restarts and initializations are performed automatically and restarting the program is not required in this case.
 
 **Important!** Browsers running on the Chrome engine (Chrome, Edge, Vivaldi, Yandex Browser, etc.) do not see local domains with IPv6 addresses in the absence of IPv6 access to the global Internet. To work with such domains, use the Firefox browser, or refuse to use IPv6 addresses for PHP/Nginx modules and domains.
 
 **Important!** If you use a VPN or proxy, then local domains may not be available in your browser. To access local domains, you need to add all local domains to the exceptions of your VPN client.
 
-**Important!** Never create domains whose names match the name of the module or add-on, this will disrupt the operation of the affected modules.
+**Important!** Never create domains whose names match the name of the module or add-on, this will disrupt the operation of the affected modules or add-ons.
 
 ### Section `[domain_name]` ###
 
