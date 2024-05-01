@@ -745,18 +745,30 @@ The following template variables are available for the `command` and `work_direc
 | `{root_path}` | The path to the root directory of the program |
 | `{web_panel_url}` | URL of the web interface |
 | **Special variables** | Available only when the section name starts with `projects` or `projects\<domain_name>` |
+| `{base_dir}` | Project base dir |
 | `{host}` | Domain name (Punycode format is used for internationalized domains) |
 | `{host_decoded}` | Domain display name (Punycode format is not used for internationalized domains) |
 | `{nginx_engine}` | Project Nginx engine |
 | `{node_engine}` | Project Node engine |
 | `{php_engine}` | Project PHP engine |
 | `{project_dir}` | The root directory of the project |
+| `{project_url}` | Project URL |
 | `{public_dir}` | Project public directory |
-| **Special variables** | Available only when the section name starts with `addons` or `addons\<addon_name>` |
-| `{addon_name}` | Addon name |
-| **Special variables** | Available only when the section name starts with `modules` or `modules\<module_name>` |
+| `{start_command}` | Project start command (if configured) |
+| `{terminal_codepage}` | Console encoding (see `terminal_codepage`) |
+| **Special variables** | Available only for categories `addons` or `addons\<addon_name>` |
+| `{addon_name}` | Add-on name |
+| `{terminal_codepage}` | Console encoding (see `terminal_codepage`) |
+| **Special variables** | Available only for the categories `modules` or `modules\<module_name>` |
+| `{ip}` | IP address of the module |
+| `{log_level}` | Value of the error logging level |
 | `{module_name}` | Module name |
+| `{port}` | Module port |
 | `{profile_name}` | Name of the current module settings profile |
+| `{query_log_level}` | The value of the query logging level |
+| `{shell_command}` | The command to run the shell/cli of the module shell (if configured) |
+| `{terminal_codepage}` | Console encoding (see `terminal_codepage`) |
+| `{time_zone}` | Time zone |
 
 In addition to template variables for the `command` and `work_directory` parameters you can use any Windows environment variables, for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` и т.д.
 
@@ -767,7 +779,7 @@ In addition to template variables for the `command` and `work_directory` paramet
 
 caption              = Open in PHPStrom
 category             = projects
-command              = "%COMSPEC%" /c "osp project {host} & start "" "C:\Program Files\JetBrains\PhpStorm 2018.2\bin\phpstorm64.exe" "{project_dir}""
+command              = "%COMSPEC%" /c "osp project {host_decoded} & start "" "C:\Program Files\JetBrains\PhpStorm 2018.2\bin\phpstorm64.exe" "{project_dir}""
 hide                 = on
 icon                 = code
 
