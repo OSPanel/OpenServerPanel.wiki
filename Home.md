@@ -664,9 +664,9 @@ The section contains the main project settings, all parameters of this section a
 | `nginx_engine` | The Nginx module. The specified engine will be used as a web server for this domain.<br><br>If the parameter is set, then make sure that you have selected the FCGI PHP module as the PHP engine. Choose a regular PHP module (not FCGI) if you plan to use Nginx as a proxy server for Apache. If the parameter is set, but such an Nginx module does not exist (is not installed), then the domain is ignored.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
 | `node_engine` | The Node.js version. The specified engine will be used to run Node applications of this domain. The required version of Node.js must first be installed using the NVM add-on.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
 | `php_engine` | The PHP module. The specified engine will be used to process all PHP files of this domain. If the PHP module does not exist (is not installed), then such a domain is ignored.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
-| `project_dir` | The root directory of the project used by the command `osp project <DOMAIN>`. If an empty value is set, the value of the `public_dir` option is used<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
+| `project_dir` | The root directory of the project used by the command `osp project <DOMAIN>`. <br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: `{base_dir}` |
 | `project_url` | The URL that will be clicked when opening the project in the browser. Basically, this option is used to clarify the URL of the CMS administration panel so that when you open a project, you immediately get to where you need to go.<br><br>Default value: `https://{host_decoded}` |
-| `public_dir` | The domain's public directory. Template variables can be used.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: `{base_dir}\public_html` |
+| `public_dir` | The public catalog of the project. Template variables can be used.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: `{base_dir}` |
 | `ssl` | Enabling/disabling the use of SSL. If SSL is disabled, then working with the domain over HTTPS will be impossible.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: `on` |
 | `ssl_cert_file` | Certificate file. Template variables can be used.<br><br>Default value: automatically generated certificate |
 | `ssl_key_file` | Key file. Template variables can be used.<br><br>Default value: automatically generated key |
@@ -688,27 +688,40 @@ The following template variables are available:
 
 By default, the Open Server Panel uses a universal domain configuration, for Apache modules this configuration is set using a macro in the httpd.conf template, and for Nginx modules in the virtual_*_host.conf files, which are located in the conf folder of the module.
 
-**Method 1 (semi-automatic)**
+**Method 1 (configuration addition)**
 
 To create your own domain configuration inside an automatically configured block `<VirtualHost>` (Apache) or `Server{}` (Nginx), follow these steps:
 
-1. Create a subdirectory in the `.\config\domains` directory with the module name, which is set as `php_engine` and/or `nginx_engine` in the settings of your chosen domain.
-2. Inside the created directory, create a file named `<domain_name>.conf`. For example: `.\config\domains\PHP-8.1\example.local.conf`. For internationalized domains, you should definitely use the Punycode format!
-3. Add entries describing the domain configuration to the created file.
-4. Restart the program.
+1. Create a directory `<project>\.osp\Apache` or `<project>\.osp\Nginx` and in it create a file `<domain_name>.conf` with the name of the domain whose configuration you are going to add.<br>For example: `<project>\.osp\Apache\example.local.conf`<br>For internationalized domains, the Punycode format should be used in the file name!
+2. Add entries describing the domain configuration to the created file.
+3. Restart the program.
 
 This is the recommended method that allows you to use your own domain configuration without having to configure the basic host parameters in detail. When creating a configuration in this way, keep in mind that you are already inside the `<VirtualHost>` (Apache) or `Server{}` (Nginx) block, and all the main host parameters are already automatically set.
 
-**Method 2 (full control)**
+**Method 2 (configuration replacement)**
 
-To create your own domain configuration without automatic configuration of the `<VirtualHost>` (Apache) or `Server{}` (Nginx) blocks, follow these steps:
+To create your own block `<VirtualHost>` (Apache) or `Server{}` (Nginx), follow these steps:
 
-1. Create a subdirectory in the `.\config\domains` directory with the module name, which is set as `php_engine` and/or `nginx_engine` in the settings of your chosen domain.
-2. Inside the created directory, create a file named `<domain_name>_custom.conf`. For example: `.\config\domains\PHP-8.1\example.local.conf`. For internationalized domains, you should definitely use the Punycode format!
-3. Add entries describing the entire domain configuration along with the `<VirtualHost>` (Apache) or `Server{}` (Nginx) blocks to the created file.
+1. Create a directory `<project>\.osp\Apache` or `<project>\.osp\Nginx` and in it create a file `<domain_name>.conf` with the name of the domain whose configuration you are going to replace with your own.<br>For example: `<project>\.osp\Apache\example.local.conf`<br>For internationalized domains, the Punycode format should be used in the file name!
+2. Add the `<VirtualHost>` (Apache) or `Server{}` (Nginx) block describing the domain configuration in its entirety to the created file.
+3. Add the necessary "Listen..." service blocks to the httpd.conf template if your config uses non-standard IP addresses.
 4. Restart the program.
 
-This is not a recommended way to create your own domain configuration. It involves creating a domain configuration from scratch and requires the user to have advanced Apache or Nginx web server configuration skills.
+This is not a recommended way to create your own domain configuration. It involves creating a domain configuration from scratch and requires advanced Apache/Nginx and Open Server Panel configuration skills from the user.
+
+### Other features ###
+
+In the catalog `.osp` of your project, you can create a subdirectory `.osp\bin` and place your service routines in it. This directory will be added to the PATH variable when the project environment is activated by the `project ...` command. The base and public directory of the project are added to the PATH variable when the project environment is activated by the `project' command...`always.
+
+The project can complement the menu and language constants of the program. You can study an example of such use using the example of the full-example.local project, which is available by default after installing the Open Server Panel.
+
+For some routines, you may need to customize the project environment variables. To do this, you can create and use the `.osp\env.ini` file. An example of filling it out:
+
+```
+[full-example.local]
+
+ANY_VALUE = SOMETHING
+```
 
 Menu settings
 ------------
