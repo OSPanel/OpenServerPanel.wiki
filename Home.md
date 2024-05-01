@@ -537,7 +537,7 @@ If an extension is not available for a certain version of PHP, it means that the
 Apache modules
 ------------
 
-| Extension | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.2.34)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.3.33)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.4.33)</sub> | Apache<br><sub>2.4.59/VS17<br>(PHP&nbsp;8.0.30)</sub> | Apache<br><sub>2.4.59/VS17<br>(PHP&nbsp;8.1.27)</sub> | Apache<br><sub>2.4.59/VS17<br>(PHP&nbsp;8.2.15)</sub> | Apache<br><sub>2.4.59/VS17<br>(PHP&nbsp;8.3.2)</sub>
+| Extension | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.2.34)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.3.33)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.4.33)</sub> | Apache<br><sub>2.4.59/VS17<br>(PHP&nbsp;8.0.30)</sub> | Apache<br><sub>2.4.59/VS17<br>(PHP&nbsp;8.1.28)</sub> | Apache<br><sub>2.4.59/VS17<br>(PHP&nbsp;8.2.18)</sub> | Apache<br><sub>2.4.59/VS17<br>(PHP&nbsp;8.3.6)</sub>
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | [mod_antiloris](https://www.monshouwer.eu/download/mod_antiloris/) | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 |
 | [mod_apreq2](https://httpd.apache.org/apreq/docs/libapreq2/group__mod__apreq2.html) | 2.16 | 2.16 | 2.16 | 2.16 | 2.16 | 2.16 | 2.16 |
