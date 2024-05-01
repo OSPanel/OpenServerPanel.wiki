@@ -349,14 +349,14 @@ start_command = nodemon app.js
 
 Task Scheduler
 ------------
-The task scheduler built into the program works similarly to the Cron daemon (a computer program in UNIX-class systems). Regular actions are described by tasks placed in the file `<project catalog>\.osp\tasks.ini`.
+The task scheduler built into the program works similarly to the Cron daemon (a computer program in UNIX-class systems). Regular actions are described by tasks placed in the file `<project>\.osp\tasks.ini`.
 
 **Attention!** To apply the changes, you must restart the program.
 
 All tasks are started in the base directory of the project, see `base_dir`.<br>Tasks are not activated if their project is in the status "Disabled" or "Error".
 
 ### Section `[domain_name]` ###
-Each section in the file is `<project_catalog>\.osp\tasks.ini` describes a separate set of scheduler tasks for the project, which is specified in the section name.
+Each section describes a separate set of scheduler tasks for the project, which is specified in the section name.
 
 The task completion plan consists of 7 columns separated by spaces. The columns set the execution time and settings of the task (minute, hour, day, month, day of the week, limit, switch). The first 5 columns may contain a number, a list of numbers separated by commas, a range of numbers separated by a hyphen, the characters `*` or `/`. Columns 6-7 can contain only numbers and the symbol `*`.
 
@@ -606,7 +606,7 @@ The section contains the settings of the program menu.
 | `show_hr_after_projects` | Show the line after the project menu<br><br>Default value: `on` |
 
 ### Section `[projects]` ###
-The section contains global project settings. They are used if no other value is set in the project settings. These values can be overridden in the project settings file, see the file `.\config\projects.ini`. For more information about the parameters of this section, see [Setting up projects](https://github.com/OSPanel/OpenServerPanel/wiki#setting-up-projects).
+The section contains global project settings. They are used if no other value is set in the project settings. These values can be overridden in the project settings file, see the file `<project>\.osp\project.ini`. For more information about the parameters of this section, see [Setting up projects](https://github.com/OSPanel/OpenServerPanel/wiki#setting-up-projects).
 
 ### Section `[modules]` ###
 The section contains global module settings. They are used if the auto value is specified in the module settings (by default). These values can be redefined in the module settings file, see the file `.\config\<module_name>\<profile_name>\settings.ini`. For more information about the parameters of this section, see the section [Configuring modules](https://github.com/OSPanel/OpenServerPanel/wiki#configuring-modules).
