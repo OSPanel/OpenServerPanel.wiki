@@ -124,10 +124,8 @@ Directory structure
     │   │   │   ├── templates     # Configuration templates
     │   │   │   └── settings.ini  # Module settings for the Default profile
     │   │   └── module.ini        # Basic module settings (on/off + profile name)
-    │   ├── projects.ini          # Domain settings
     │   ├── menu.ini              # Menu settings
-    │   ├── program.ini           # Program settings
-    │   └── scheduler.ini         # Task scheduler settings
+    │   └── program.ini           # Program settings
     ├── data                      # Data storage (databases, etc.)
     ├── home                      # User projects (domains)
     ├── licenses                  # Licenses for third-party components
@@ -213,11 +211,11 @@ log     <PATTERN> [N]       Show logs by file path filter (last N lines)
                             Use a regular expression to select the output logs
                             Show all logs of the PHP-8.0 module: osp log php-8\.0
                             Show all domain access logs: osp log domains\\(.+)_access
-                            Show all program logs: osp log "\\(general|api|scheduler|smtp)"
+                            Show all program logs: osp log "\\(general|api|sheduler|smtp)"
                             Show all available logs (last 15 lines): osp log . 15
 modules                     Show information about modules
 projects                    Show information about projects
-status                      Show the status of all systems (jobs, projects, add-ons and modules)
+status                      Show the status of all systems (jobs, domains, add-ons and modules)
 sysprep [silent|ssd]        Launch the Operating System Preparation tool
                             Add [silent] to start the system preparation in silent mode
                             The [ssd] flag is similar to [silent] (but with SSD settings optimized)
@@ -251,11 +249,11 @@ wget                        Non-interactive console program for downloading file
 xh                          Convenient and fast tool for sending HTTP requests
 ```
 
-For the commands `osp add ...`, `osp project ...`, `osp reset`, `osp reset init` and `osp use ...` you can use an additional argument `silent`, which suppresses the output of all informational messages except warnings and error messages.
+For the commands `osp use ...`, `osp add ...`, `osp project ...`, `osp reset`, and `osp reset init` you can use an additional argument `silent`, which suppresses the output of all informational messages except warnings and error messages.
 
 For the `osp reset init` command, `noprint` can be used as the third argument instead of `silent` (do not output information about the environment).
 
-For the `osp init`, `osp off`, `osp on`, `osp restart`, `osp status` and `osp log` commands, the `all` argument can be used instead of the module name. Use it only if you are sure exactly what you are doing.
+For the `osp init`, `osp off`, `osp on`, `osp restart`, and `osp status` commands, the `all` argument can be used instead of the module name. Use it only if you are sure exactly what you are doing.
 
 ### Working with environment ###
 
@@ -297,9 +295,9 @@ osp add PHP-7.4
 An example of a combination of the environments of these modules with isolation from the PATH system variable:
 
 ```
-osp add Redis-7.0
+osp use Redis-7.0
 osp add MySQL-5.7
-osp use PHP-7.4
+osp add PHP-7.4
 ```
 
 You will get something like this output to the console:
@@ -351,18 +349,42 @@ start_command = nodemon app.js
 
 Task Scheduler
 ------------
-The task scheduler built into the program works similarly to the Cron daemon (computer program in UNIX class systems). Regular actions are described by tasks placed in the `.\config\scheduler.ini` file. The name of the task is set in the name of the section.
+The task scheduler built into the program works similarly to the Cron daemon (a computer program in UNIX-class systems). Regular actions are described by tasks placed in the file `<project catalog>\.osp\tasks.ini`.
 
-### Section `[task_name]` ###
-Each section in the `.\config\scheduler.ini` file describes a separate scheduler task.
+**Attention!** To apply the changes, you must restart the program.
 
-| Parameter | Required | Description |
-| :---: | :---: | :--- |
-| `task_command` | yes | A command that will be executed each time the task is activated.<br><br>Default value: (empty) |
-| `task_directory` | no | Working directory to run the job.<br><br>Default value: `{root_dir}` |
-| `task_enabled` | no | Enable/disable the task. Set to `off` to disable the task.<br><br>Default value: `on` |
-| `task_max_runs` | нет | The maximum number of job runs. The value `0` removes the restriction.<br><br>Default value: `0` |
-| `task_plan` | no | Task execution plan.<br><br>Default value: `* * * * *` |
+All tasks are started in the base directory of the project, see `base_dir`.<br>Tasks are not activated if their project is in the status "Disabled" or "Error".
+
+### Section `[domain_name]` ###
+Each section in the file is `<project_catalog>\.osp\tasks.ini` describes a separate set of scheduler tasks for the project, which is specified in the section name.
+
+The task completion plan consists of 7 columns separated by spaces. The columns set the execution time and settings of the task (minute, hour, day, month, day of the week, limit, switch). The first 5 columns may contain a number, a list of numbers separated by commas, a range of numbers separated by a hyphen, the characters `*` or `/`. Columns 6-7 can contain only numbers and the symbol `*`.
+
+```
+* * * * * * * command
+- - - - - - -
+| | | | | | |
+| | | | | | ----- enabling/disabling a task (* or 1 - enabled, 0 - disabled)
+| | | | | ------- limit on the number of launches (* or 0 - unlimited)
+| | | | --------- day of the week (1—7)
+| | | ----------- month (1—12)
+| | ------------- day (1—31)
+| --------------- hour (0—23)
+----------------- minute (0—59)
+
+Examples:
+
+15 14 1 * * * *       # execute on the 1st of every month at 14:15
+0 22 * * 1-5 * *      # every weekday at 22:00
+23 */2 * * * * *      # execute at 0:23, 2:23, 4:23, etc.
+5 4 * * 7 * *         # execute at 4:05 on Sundays
+15 10,13 * * 1,4 * *  # execute on Monday and Thursday at 10:15 and 13:15
+* * * * * * *         # execute every minute
+0-59/2 * * * * * *    # execute in even minutes
+1-59/2 * * * * * *    # execute at odd minutes
+*/5 * * * * * *       # execute every 5 minutes
+* * * * * 1 0         # run 1 time after starting the program (the task is disabled)
+```
 
 The following template variables are available:
 
@@ -371,50 +393,31 @@ The following template variables are available:
 | `{root_dir}` | The root directory of the program (full path) |
 | `{root_drive}` | Root directory disk |
 | `{root_path}` | The path to the root directory of the program |
+| `{base_dir}` | Project base directory |
+| `{host}` | Domain name (Punycode format is used for internationalized domains) |
+| `{host_decoded}` | Domain display name (Punycode format is not used for internationalized domains) |
+| `{nginx_engine}` | Project Nginx engine |
+| `{node_engine}` | Project Node engine |
+| `{php_engine}` | Project PHP engine |
+| `{project_dir}` | The root directory of the project |
+| `{project_url}` | Project URL |
+| `{public_dir}` | Project public directory |
+| `{start_command}` | Project start command |
+| `{terminal_codepage}` | Console encoding (see `terminal_codepage`) |
 
 In addition to template variables, you can use any Windows environment variables, for example: `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
-The task execution plan consists of 5 columns separated by spaces. The columns specify the execution time (minute, hour, day, month, day of the week), they can contain a number, a list of numbers separated by commas, a range of numbers separated by a hyphen, symbols `*` or `/`.
+Example `tasks.ini` file
 
 ```
-* * * * *
-- - - - -
-| | | | |
-| | | | ----- day of the week (1—7)
-| | | ------- month (1—12)
-| | --------- day (1—31)
-| ----------- hour (0—23)
-------------- minute (0—59)
+[example.local]
 
-Examples:
+Launch Node app = * * * * * 1 * "%COMSPEC%" /c "{start_command}"
+Backup = */5 * * * * * * "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
 
-15 14 1 * *         # execute on the 1st of every month at 14:15
-0 22 * * 1-5        # every weekday at 22:00
-23 */2 * * *        # execute at 0:23, 2:23, 4:23, etc.
-5 4 * * 7           # execute at 4:05 on Sundays
-15 10,13 * * 1,4    # execute on Monday and Thursday at 10:15 and 13:15
-* * * * *           # execute every minute
-0-59/2 * * * *      # execute in even minutes
-1-59/2 * * * *      # execute at odd minutes
-*/5 * * * *         # execute every 5 minutes
-```
+[forum.example.local]
 
-Example `scheduler.ini` file
-
-```
-[example task 1]
-
-task_command        = wget.exe --secure-protocol=TLSv1_2 -q --no-cache https://example.local/cron.php -O nul
-task_directory      = {root_dir}\bin
-task_enabled        = off
-task_plan           = */10 * * * *
-
-[example task 2]
-
-task_command        = "%COMSPEC%" /c "osp reset init & osp use php-7.4 & php.exe -q -f cron.php"
-task_directory      = {root_dir}\home\example.local\public_html
-task_enabled        = off
-task_plan           = * * * * *
+Backup = */5 * * * * * * "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
 ```
 
 Working with modules
