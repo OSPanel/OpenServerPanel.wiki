@@ -79,6 +79,35 @@ Do not use the Open Server Panel on USB flash drives (fast wear and extremely sl
 
 **Important!** Never run the program with administrator rights, this is potentially unsafe and is not a prerequisite for the operation of the Open Server Panel. Administrator rights will be requested only when the System Preparation Tool is started.
 
+### Directory structure ###
+    .
+    ├── addons                    # Addons
+    │   └── <addon_name>          # Main addon directory
+    │       └── ospanel_data      # Service files (source files of settings and configs)
+    ├── bin                       # Shared executables
+    ├── config                    # Settings
+    │   ├── <module_name>         # Module settings
+    │   │   ├── default           # Default profile directory
+    │   │   │   ├── templates     # Configuration templates
+    │   │   │   └── settings.ini  # Module settings for the Default profile
+    │   │   └── module.ini        # Basic module settings (on/off + profile name)
+    │   ├── menu.ini              # Menu settings
+    │   └── program.ini           # Program settings
+    ├── data                      # Data storage (databases, etc.)
+    ├── home                      # User projects (domains)
+    ├── licenses                  # Licenses for third-party components
+    ├── logs                      # Log files
+    │   ├── domains               # Domain log files
+    │   └── mail                  # Mail storage
+    ├── modules                   # Modules
+    │   └── <module_name>         # Main module directory
+    │       └── ospanel_data      # Service files (source files of settings and configs)
+    ├── system                    # Service directory of the program
+    │   └── lang                  # Language files
+    ├── temp                      # Temporary files
+    └── user                      # User data
+        └── ssl                   # SSL user files (keys, certificates, etc.)
+
 ### Installing ###
 
 [Download the distribution](https://ospanel.io/download/) and install it in the selected directory (preferably in the root of the disk). Allowed characters in the path to the root directory with the program: `A-Za-z0-9-+_.\:`. Choose the portable installation option only if you really intend to work with the program on different computers and install it on a portable drive, in all other cases it is recommended to choose the installation in normal mode. At the end of the installation, agree to run the System Preparation Tool and prepare the system for working with the Open Server Panel. You do not need to run the System Preparation Tool only if the program of the same version has already been installed by you earlier and the installer is currently running only to install missing modules.
@@ -107,8 +136,6 @@ If you missed the launch of the System Preparation Tool during the installation 
 
 If you want to install additional modules, you can always do this by running the Open Server Panel installer again.
 
-### Changing the computer ###
-
 Before using the portable version of the program on a new computer, you need to install the root SSL certificate and prepare the system. To do this, launch the CLI interface using [Menu→Command line interface] and execute the commands `osp cacert init` and `osp sysprep` in turn.
 
 ### Creating projects ###
@@ -126,36 +153,6 @@ After that, you need to create a `.osp` subdirectory in the root directory of ea
 Now you can restart the program and select the necessary PHP and Nginx versions for your projects using the program menu. In order for the engine to be available for selection in the program menu, the module of this engine must be running!
 
 To learn more about setting up projects, read [here](https://github.com/OSPanel/OpenServerPanel/wiki#setting-up-projects) and see examples of domains that are available by default after installing the program.
-
-Directory structure
-------------
-    .
-    ├── addons                    # Addons
-    │   └── <addon_name>          # Main addon directory
-    │       └── ospanel_data      # Service files (source files of settings and configs)
-    ├── bin                       # Shared executables
-    ├── config                    # Settings
-    │   ├── <module_name>         # Module settings
-    │   │   ├── default           # Default profile directory
-    │   │   │   ├── templates     # Configuration templates
-    │   │   │   └── settings.ini  # Module settings for the Default profile
-    │   │   └── module.ini        # Basic module settings (on/off + profile name)
-    │   ├── menu.ini              # Menu settings
-    │   └── program.ini           # Program settings
-    ├── data                      # Data storage (databases, etc.)
-    ├── home                      # User projects (domains)
-    ├── licenses                  # Licenses for third-party components
-    ├── logs                      # Log files
-    │   ├── domains               # Domain log files
-    │   └── mail                  # Mail storage
-    ├── modules                   # Modules
-    │   └── <module_name>         # Main module directory
-    │       └── ospanel_data      # Service files (source files of settings and configs)
-    ├── system                    # Service directory of the program
-    │   └── lang                  # Language files
-    ├── temp                      # Temporary files
-    └── user                      # User data
-        └── ssl                   # SSL user files (keys, certificates, etc.)
 
 Working in the console
 ------------
