@@ -136,7 +136,7 @@ If you missed the launch of the System Preparation Tool during the installation 
 
 If you want to install additional modules, you can always do this by running the Open Server Panel installer again.
 
-Before using the portable version of the program on a new computer, you need to install the root SSL certificate and prepare the system. To do this, launch the CLI interface using [Menu→Command line interface] and execute the commands `osp cacert init` and `osp sysprep` in turn.
+If you want to use the portable version of the program on another computer, you will need to install a root SSL certificate on this computer and prepare the system. To do this, launch the CLI interface using [Menu→Command line interface] and execute the commands `osp cacert init` and `osp sysprep` in turn.
 
 ### Creating projects ###
 
