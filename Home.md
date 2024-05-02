@@ -111,6 +111,22 @@ If you want to install additional modules, you can always do this by running the
 
 Before using the portable version of the program on a new computer, you need to install the root SSL certificate and prepare the system. To do this, launch the CLI interface using [Menu→Command line interface] and execute the commands `osp cacert init` and `osp sysprep` in turn.
 
+### Creating projects ###
+
+Open the `.\config\program.ini` file and, in the value of the `projects_search_path` option, separate the `;` separator and list the disks or directories in which the program should search for your projects. Allowed characters in the path to directories: `A-Za-z0-9-+_.\:`.
+
+For example, if all your projects are in `C:\OSPanel\home `and `D:\projects`, then in `.\config\program.ini` we set `projects_search_path = C:\OSPanel\home;D:\projects`
+
+After that, you need to create a `.osp` subdirectory in the root directory of each of your projects and the `.osp\project.ini` file with such content:
+
+```
+[domain_name]
+```
+
+Now you can restart the program and select the necessary PHP and Nginx versions for your projects using the program menu. In order for the engine to be available for selection in the program menu, the module of this engine must be running!
+
+To learn more about setting up projects, read [здесь](https://github.com/OSPanel/OpenServerPanel/wiki#setting-up-projects) and see examples of domains that are available by default after installing the program.
+
 Directory structure
 ------------
     .
