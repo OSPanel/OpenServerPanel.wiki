@@ -531,7 +531,7 @@ If an extension is not available for a certain version of PHP, it means that the
 
 | Extension | Dependence | Incompatibility |
 | :---: | :---: | :---: |
-| blackfire |  | opcache, opencensus, pcov, xdebug, xhprof<br>Caution! The extension has a memory leak problem. |
+| blackfire | Caution! The extension has a memory leak problem. | opcache, opencensus, pcov, xdebug, xhprof |
 | crypto | openssl | |
 | ev | openssl, sockets | |
 | event | openssl, sockets | |
