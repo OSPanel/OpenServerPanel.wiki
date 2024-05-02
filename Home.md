@@ -462,28 +462,38 @@ graph TD;
 
 To connect to modules from PHP scripts and any third-party software, use the standard port of the module and the name of the module itself as the address (host, server), examples:
 
-**Connecting to MySQL-5.7**
+**Connection to MySQL-5.7**
 
 Host: MySQL-5.7 (the hostname can be used in any case, for example: mysql-5.7 or mysql-5.7.local)
 <br>Port: 3306
-<br>Username: root
+<br>User: root
 <br>Password: (empty)
 
-**Connecting to PostgreSQL-12**
+**Connection to Memcached-1.6**
 
-Host: PostgreSQL-12
-<br>Port: 5432
-<br>Username: postgres
-<br>Password: (empty)
+Host: Memcached-1.6
+<br>Port: 11211
 
-**Connecting to MongoDB-4.4**
+**Connection to MongoDB-4.4**
 
 Host: MongoDB-4.4
 <br>Port: 27017
-<br>Username: (empty)
+<br>User: (empty)
 <br>Password: (empty)
 
-**Connecting to Redis-5.0**
+**Connection to PostgreSQL-12**
+
+Host: PostgreSQL-12
+<br>Port: 5432
+<br>User: postgres
+<br>Password: (empty)
+
+**Connection to RabbitMQ-3.13**
+
+Host: RabbitMQ-3.13
+<br>Port: 5672
+
+**Connection to Redis-5.0**
 
 Host: Redis-5.0
 <br>Port: 6379
