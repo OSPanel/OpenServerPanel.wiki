@@ -729,7 +729,7 @@ To create your own block `<VirtualHost>` (Apache) or `Server{}` (Nginx), follow 
 
 1. Create a directory `<project>\.osp\Apache` or `<project>\.osp\Nginx` and in it create a file `<domain_name>.conf` with the name of the domain whose configuration you are going to replace with your own.<br>For example: `<project>\.osp\Apache\example.local.conf`<br>For internationalized domains, the Punycode format should be used in the file name!
 2. Add the `<VirtualHost>` (Apache) or `Server{}` (Nginx) block describing the domain configuration in its entirety to the created file.
-3. Add the necessary "Listen..." service blocks to the httpd.conf template if your config uses non-standard IP addresses.
+3. Add the necessary service blocks "Listen ..." to the httpd.conf template or "upstream ..." to the nginx.conf template if your project uses non-standard IP addresses.
 4. Restart the program.
 
 This is not a recommended way to create your own domain configuration. It involves creating a domain configuration from scratch and requires advanced Apache/Nginx and Open Server Panel configuration skills from the user.
