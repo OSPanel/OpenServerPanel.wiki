@@ -517,6 +517,8 @@ For those scripts and software that check the correctness of the domain name, yo
 
 **Attention!** Never use the service IP addresses of the modules to connect to them! Service IP addresses are necessary only for the technical support of the modules and may change from release to release, they are not intended for normal use.
 
+It is highly recommended to use [DBeaver](https://dbeaver.io) as a universal database manager.
+
 PHP extensions
 ------------
 We have added more than 115 PHP extensions to the distribution, all of these extensions are disabled by default. To activate the extension, it is enough to uncomment it in the PHP configuration template and restart the PHP module.
