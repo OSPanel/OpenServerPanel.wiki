@@ -517,7 +517,7 @@ For those scripts and software that check the correctness of the domain name, yo
 
 **Attention!** Never use the service IP addresses of the modules to connect to them! Service IP addresses are necessary only for the technical support of the modules and may change from release to release, they are not intended for normal use.
 
-It is highly recommended to use [DBeaver](https://dbeaver.io) as a universal database manager.
+It is highly recommended to use [DBeaver](https://dbeaver.io) as a universal database manager. DBeaver supports working with all types of databases (MySQL, MariaDB, PostgreSQL, SQLite), is updated frequently and works flawlessly.
 
 PHP extensions
 ------------
