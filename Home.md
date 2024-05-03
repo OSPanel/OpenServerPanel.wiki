@@ -633,10 +633,14 @@ The section contains the settings of the program menu.
 | `show_hr_after_projects` | Show the line after the project menu<br><br>Default value: `on` |
 
 ### Section `[projects]` ###
-The section contains global project settings. They are used if no other value is set in the project settings. These values can be overridden in the project settings file, see the file `<project>\.osp\project.ini`. For more information about the parameters of this section, see [Setting up projects](https://github.com/OSPanel/OpenServerPanel/wiki#setting-up-projects).
+The section contains global project settings. They are used if no other value is set in the project settings. These values can be overridden in the project settings file, see the file `<project>\.osp\project.ini`.
+
+For more information about the parameters of this section, see [Setting up projects](https://github.com/OSPanel/OpenServerPanel/wiki#setting-up-projects).
 
 ### Section `[modules]` ###
-The section contains global module settings. They are used if the auto value is specified in the module settings (by default). These values can be redefined in the module settings file, see the file `.\config\<module_name>\<profile_name>\settings.ini`. For more information about the parameters of this section, see the section [Configuring modules](https://github.com/OSPanel/OpenServerPanel/wiki#configuring-modules).
+The section contains global module settings. They are used if the auto value is specified in the module settings (by default). These values can be redefined in the module settings file, see the file `.\config\<module_name>\<profile_name>\settings.ini`.
+
+For more information about the parameters of this section, see the section [Configuring modules](https://github.com/OSPanel/OpenServerPanel/wiki#configuring-modules).
 
 ### Section `[smtp]` ###
 The section contains settings for the built-in SMTP server.
