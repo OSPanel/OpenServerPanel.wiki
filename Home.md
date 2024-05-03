@@ -529,6 +529,8 @@ If an extension is not available for a certain version of PHP, it means that the
 
 **Important!** Do not change the order of connection of extensions in the PHP configuration template. Extensions are connected in the order of dependence on each other and may not work if the order of their activation is changed.
 
+**Important!** Never connect extensions unnecessarily. Activate the extension only if your projects really need it.
+
 | Extension | Dependence | Incompatibility |
 | :---: | :---: | :---: |
 | blackfire | Caution! The extension has a memory leak problem. | opcache, opencensus, pcov, xdebug, xhprof |
