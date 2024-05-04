@@ -429,7 +429,7 @@ Backup          = */5 * * * * * *   "%COMSPEC%" /c "tar -czf {base_dir}\.osp\bac
 [forum.example.local]
 
 Cron via HTTPS = */30 * * * * * 0   wget.exe --secure-protocol=TLSv1_2 -q --no-cache https://example.local/cron.php -O nul
-Cron via PHP   = 0-59/2 * * * * * * "%COMSPEC%" /c "osp use php-7.4 & php.exe -q -f cron.php"
+Cron via PHP   = 0-59/2 * * * * * * "%COMSPEC%" /c "osp project forum.example.local & php.exe -q -f cron.php"
 Backup         = */5 * * * * 1 *    "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
 ```
 
