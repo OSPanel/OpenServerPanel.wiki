@@ -148,7 +148,7 @@ After that, you need to create a `.osp` subdirectory in the root directory of ea
 [domain_name]
 ```
 
-Now you can restart the program and select the necessary PHP and Nginx versions for your projects using the program menu. In order for the engine to be available for selection in the program menu, the module of this engine must be running!
+Now you can restart the program and select the necessary PHP and Nginx versions for your projects using the program menu. In order for your domain to be available in the browser, its PHP engine must be enabled!
 
 To learn more about setting up projects, read [here](https://github.com/OSPanel/OpenServerPanel/wiki#setting-up-projects) and see examples of domains that are available by default after installing the program.
 
