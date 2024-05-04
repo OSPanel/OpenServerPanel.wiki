@@ -423,7 +423,7 @@ Example `tasks.ini` file
 ```
 [example.local]
 
-Launch Node app = * * * * * 1 *     "%COMSPEC%" /c "{start_command}"
+Launch Node app = * * * * * 1 *     "%COMSPEC%" /c "osp project forum.example.local & {start_command}"
 Backup          = */5 * * * * * *   "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
 
 [forum.example.local]
