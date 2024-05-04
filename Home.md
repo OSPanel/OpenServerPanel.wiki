@@ -423,13 +423,13 @@ Example `tasks.ini` file
 ```
 [example.local]
 
-Launch Node app = * * * * * 1 *     "%COMSPEC%" /c "osp project forum.example.local & {start_command}"
+Launch Node app = * * * * * 1 *     "%COMSPEC%" /c "osp project {host} start"
 Backup          = */5 * * * * * *   "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
 
 [forum.example.local]
 
-Cron via HTTPS = */30 * * * * * 0   wget.exe --secure-protocol=TLSv1_2 -q --no-cache https://example.local/cron.php -O nul
-Cron via PHP   = 0-59/2 * * * * * * "%COMSPEC%" /c "osp project forum.example.local & php.exe -q -f cron.php"
+Cron via HTTPS = */30 * * * * * 0   wget.exe --secure-protocol=TLSv1_2 -q --no-cache https://{host}/cron.php -O nul
+Cron via PHP   = 0-59/2 * * * * * * "%COMSPEC%" /c "osp project {host} & php.exe -q -f cron.php"
 Backup         = */5 * * * * 1 *    "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
 ```
 
@@ -691,7 +691,6 @@ The section contains the main project settings, all parameters of this section a
 | `enabled` | Enabling/disabling domain usage<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: `on` |
 | `environment` | A list of add-ons and modules (separated by a space), among which they join the project environment when activated by the `osp project <DOMAIN>` command. The default value is `System`, which allows you to use the programs installed on the system, for example git.exe or ssh.exe. Disable `System` only if there is a conflict with the software installed in the system when working with the project environment in the console. The environments of the modules specified in `php_engine`, `nginx_engine` and `node_engine` are always connected and do not require additional indication here.<br><br>If the parameter is not specified, the global value from the main program settings is used. The default value is `System`.<br><br>The value `System` is unique and represents the original Windows system environment. |
 | `ip` | IP address of the domain. You can specify multiple IP (separated by a space) and IP in IPv6 format. If you specify multiple IP addresses, then when updating the HOSTS file the domain will be assigned the first specified IP. Do not assign the same IP address to domains with different values of `php_engine` or `nginx_engine`.<br><br>You can use an empty value, in which case the IP address will be assigned automatically.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
-| `log_format` | Logging format<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: `combined` |
 | `nginx_engine` | The Nginx module. The specified engine will be used as a web server for this domain.<br><br>If the parameter is set, then make sure that you have selected the FCGI PHP module as the PHP engine. Choose a regular PHP module (not FCGI) if you plan to use Nginx as a proxy server for Apache. If the parameter is set, but such an Nginx module does not exist (is not installed), then the domain is ignored.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
 | `node_engine` | The Node.js version. The specified engine will be used to run Node applications of this domain. The required version of Node.js must first be installed using the NVM add-on.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
 | `php_engine` | The PHP module. The specified engine will be used to process all PHP files of this domain. If the PHP module does not exist (is not installed), then such a domain is ignored.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
