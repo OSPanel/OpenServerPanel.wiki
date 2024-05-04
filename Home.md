@@ -140,7 +140,7 @@ If you want to use the portable version of the program on another computer, you 
 
 Open the `.\config\program.ini` file and, in the value of the `projects_search_path` option, separate the `;` separator and list the disks or directories in which the program should search for your projects. Allowed characters in the path to directories: `A-Za-z0-9-+_.\:`.
 
-For example, if all your projects are in `C:\OSPanel\home `and `D:\projects`, then in `.\config\program.ini` we set `projects_search_path = C:\OSPanel\home;D:\projects`
+For example, if all your projects are in `C:\OSPanel\home` and `D:\projects`, then in `.\config\program.ini` we set `projects_search_path = C:\OSPanel\home;D:\projects`, save the changes to the file and restart the program.
 
 After that, you need to create a `.osp` subdirectory in the root directory of each of your projects and the `.osp\project.ini` file with such content:
 
