@@ -857,7 +857,7 @@ The section contains the basic settings of the module, all parameters of this se
 | Parameter | Description |
 | :---: | :--- |
 | `ip` | IP address of the module. You can specify multiple IP (separated by a space) and IP in IPv6 format in cases when the module supports it. If you specify multiple IP addresses, then when updating the HOSTS file the first specified IP will be used as the IP for the module name. The IP setting is ignored for DNS modules. |
-| `port` | Module port. The port setting is ignored for modules of the Web Server and DNS classes. |
+| `port` | Module port. The port setting is ignored for modules of the PHP, Nginx and DNS classes. |
 | `clean_directories` | Directories to be cleaned before starting the module (separated by a space). For example: cache, temporary files, and the like. Template variables can be used. |
 | `log_directory` | A directory for storing the module's own logs. If the directory does not exist, it will be created during the module startup. Template variables can be used. |
 | `log_level_values` | Available logging levels (takes different values and is not supported by all modules) |
@@ -1031,7 +1031,6 @@ You also need to create and fill in a descriptive module file `.\modules\<new_mo
 | :---: | :--- |
 | `architecture` | Module architecture: `x64` or `x86` |
 | `category` | Module category (you can use categories of other modules or come up with your own) |
-| `class` | Module class (you can use classes of other modules or come up with your own) |
 | `fast_start` | Quick start of the module (without waiting for the process console to initialize) |
 | `fast_stop` | Quick stop of the module (forced closing of the process) |
 | `ipv6_support` | IPv6 support: `yes` or `no` |
