@@ -776,7 +776,7 @@ The section contains the settings of the menu item, all the parameters of this s
 | `hide` | Hide the window of the called application.<br><br>The option affects only the called subroutine and does not affect new processes created by the called subroutine in any way.<br><br>Default value: `off` |
 | `hr_after` | Horizontal separator under the menu item.<br><br>Default value: `off` |
 | `hr_before` | Horizontal separator in front of the menu item.<br><br>Default value: `off` |
-| `icon` | The name of the icon from the Font Awesome Free Solid and then Font Awesome Free Regular set<br><br>Default value: (empty) |
+| `icon` | The name of the icon from the Font Awesome Free (Solid/Regular/Brands) set<br><br>Default value: (empty) |
 | `need_category` | Show the menu item only for those modules or addons that correspond to a given category (MySQL, PHP, etc.), do not confuse it with the category of the menu item. This option only works for the `modules`, `addons`, `modules\<module_name>`, `addons\<addon_name>` menu categories.<br><br>Default value: (empty) |
 | `need_module_shell` | Show the menu item only when the presence of the shell/cli shell of the module designated in the parent menu item, corresponds to the value of the option. This option only works for the `modules` or `modules\<module_name>` categories.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
 | `need_state` | Show the menu item only when the module indicated in the parent menu item is in the desired state. This option only works for the `modules` or `modules\<module_name>` categories.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
