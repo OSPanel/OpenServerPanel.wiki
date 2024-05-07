@@ -825,7 +825,7 @@ In addition to template variables for the `command` and `work_directory` paramet
 ```
 [21]
 
-caption              = Open in PHPStrom
+caption              = Open in PhpStorm
 category             = projects
 command              = "%COMSPEC%" /c "osp project {host_decoded} & start "" "C:\Program Files\JetBrains\PhpStorm 2018.2\bin\phpstorm64.exe" "{project_dir}""
 hide                 = on
