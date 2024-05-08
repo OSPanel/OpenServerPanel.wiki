@@ -150,7 +150,7 @@ After that, you need to create a `.osp` subdirectory in the root directory of ea
 
 Now you can restart the program and select the necessary PHP and Nginx versions for your projects using the program menu. In order for your domain to be available in the browser, its PHP engine must be enabled! Don't forget to switch on other modules that your project requires.
 
-** Important!** PHP modules without the FCGI prefix are actually composite Apache-2.4+PHP-xxx modules and are named so only to please the quick set of names of such modules in the console.
+** Important!** PHP modules without the FCGI prefix are actually composite Apache-2.4+PHP-xxx modules and are named so only for the sake of a quick set of names for such modules in the console.
 
 Options for organizing the work of the web server:
 
