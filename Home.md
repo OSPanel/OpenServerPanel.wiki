@@ -148,7 +148,18 @@ After that, you need to create a `.osp` subdirectory in the root directory of ea
 [domain_name]
 ```
 
-Now you can restart the program and select the necessary PHP and Nginx versions for your projects using the program menu. In order for your domain to be available in the browser, its PHP engine must be enabled!
+Now you can restart the program and select the necessary PHP and Nginx versions for your projects using the program menu. In order for your domain to be available in the browser, its PHP engine must be enabled! Don't forget to switch on other modules that your project requires.
+
+** Important!** PHP modules without the FCGI prefix are actually composite Apache-2.4+PHP-xxx modules and are named so only to please the quick set of names of such modules in the console.
+
+Options for organizing the work of the web server:
+
+1. To enable the Apache+PHP bundle, assign only the PHP module to the project, and then enable it.
+2. To enable the Nginx+Apache+PHP bundle, assign Nginx and PHP modules to the project, and then enable them.
+3. To enable the Nginx+PHP-FCGI bundle, assign Nginx and PHP-FCGI modules to the project, and then enable them.
+4. To enable Nginx only (without PHP), assign only the Nginx module to the project, and then enable it.
+
+If your browser does not use the Windows Certificate Store (for example, Firefox browser), then you need to import it into the browser yourself (for Firefox: Settings->Certificates->View certificates...-> "Certificate Authorities" tab->Import...) the root certificate of the program: `data\ssl\root\cert.crt`. Do not forget to do a similar import after each re-creation of the root certificate with the command `osp cacert init`.
 
 To learn more about setting up projects, read [here](https://github.com/OSPanel/OpenServerPanel/wiki#setting-up-projects) and see examples of domains that are available by default after installing the program.
 
