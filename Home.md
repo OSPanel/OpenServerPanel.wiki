@@ -553,13 +553,14 @@ If an extension is not available for a certain version of PHP, it means that the
 | exif | mbstring | |
 | http | curl, intl, propro, psr, raphf, sockets | |
 | http_message | psr | |
+| ioncube | | blackfire, opencensus, pcov, xhprof, xdebug |
 | libevent | sockets | |
 | mailparse | mbstring | |
 | memcached | igbinare | |
 | oauth | curl | |
 | opcache | | blackfire<br>When activating xdebug or pcov, Jit compilation is disabled! |
 | opencensus | | blackfire, pcov, xdebug, xhprof |
-| pcov | | blackfire, opencensus, xdebug, xhprof |
+| pcov | | ioncube, blackfire, opencensus, xdebug, xhprof |
 | phalcon | curl, fileinfo, gd2, gettext,<br>imagick, mbstring, openssl, pdo | |
 | rdkafka | | simple_kafka_client |
 | redis | igbinary | |
