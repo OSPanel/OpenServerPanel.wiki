@@ -546,7 +546,7 @@ If an extension is not available for a certain version of PHP, it means that the
 
 | Extension | Dependence | Incompatibility |
 | :---: | :---: | :---: |
-| blackfire | Caution! The extension has a memory leak problem. | opcache, opencensus, pcov, xdebug, xhprof |
+| blackfire | Caution! The extension has a memory leak problem. | ioncube, opcache, opencensus, pcov, xdebug, xhprof |
 | crypto | openssl | |
 | ev | openssl, sockets | |
 | event | openssl, sockets | |
@@ -559,8 +559,8 @@ If an extension is not available for a certain version of PHP, it means that the
 | memcached | igbinare | |
 | oauth | curl | |
 | opcache | | blackfire<br>When activating xdebug or pcov, Jit compilation is disabled! |
-| opencensus | | blackfire, pcov, xdebug, xhprof |
-| pcov | | ioncube, blackfire, opencensus, xdebug, xhprof |
+| opencensus | | blackfire, ioncube, pcov, xdebug, xhprof |
+| pcov | | blackfire, ioncube, opencensus, xdebug, xhprof |
 | phalcon | curl, fileinfo, gd2, gettext,<br>imagick, mbstring, openssl, pdo | |
 | rdkafka | | simple_kafka_client |
 | redis | igbinary | |
@@ -568,8 +568,8 @@ If an extension is not available for a certain version of PHP, it means that the
 | solr | curl | |
 | ssh2 | openssl | |
 | stomp | openssl | |
-| xdebug |  | blackfire, opencensus, pcov, xhprof |
-| xhprof |  | blackfire, opencensus, pcov, xdebug |
+| xdebug |  | blackfire, ioncube, opencensus, pcov, xhprof |
+| xhprof |  | blackfire, ioncube, opencensus, pcov, xdebug |
 | yac | | Simultaneous activation in several PHP modules is unacceptable! |
 | yar | curl | |
 
