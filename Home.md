@@ -427,7 +427,7 @@ The following template variables are available:
 | `{start_command}` | Project start command |
 | `{terminal_codepage}` | Console encoding (see `terminal_codepage`) |
 
-In addition to template variables, you can use any Windows environment variables, for example: `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
+In addition to template variables, you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Default_values), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` etc.
 
 Example `tasks.ini` file
 
@@ -683,7 +683,7 @@ The following template variables are available:
 | `{terminal_codepage}` | Console encoding (see `terminal_codepage`) |
 | `{time_zone}` | Time zone in Etc/GMT format (see `time_zone`) |
 
-In addition to template variables, you can use any Windows environment variables, for example: `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
+In addition to template variables, you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Default_values), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` etc.
 
 Setting up projects
 ------------
@@ -838,7 +838,7 @@ The following template variables are available for the `command` and `work_direc
 | `{terminal_codepage}` | Console encoding (see `terminal_codepage`) |
 | `{time_zone}` | Time zone |
 
-In addition to template variables for the `command` and `work_directory` parameters you can use any Windows environment variables, for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` и т.д.
+In addition to template variables for the `command` and `work_directory` parameters you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Default_values), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` etc.
 
 ### Usage examples ###
 
@@ -921,7 +921,7 @@ The following template variables are also available for the `cmd` and `shell` pa
 | `{terminal_codepage}` | Console encoding |
 | `{time_zone}` | Time zone in Etc/GMT format |
 
-In addition to template variables, you can use any Windows environment variables, for example: `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
+In addition to template variables, you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Default_values), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` etc.
 
 ### Section `[environment]` ###
 The section is used to set/redefine module environment variables (supported variables depend on the module). To remove a variable from the environment, set an empty value.
@@ -947,7 +947,7 @@ The following template variables are also available if the parameters of the sam
 | `{terminal_codepage}` | Console encoding |
 | `{time_zone}` | Time zone in Etc/GMT format |
 
-In addition to template variables, you can use any Windows environment variables, for example: `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
+In addition to template variables, you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Default_values), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` etc.
 
 ### Section `[file_name]` ###
 Sections of this type describe working with templates of configuration files and with templates of other service files of the module (the number of sections is not limited). The templates are located in the directory `.\config\<module_name>\<profile_name>\templates`. During the initialization of the module, the templates described in such sections are converted into temporary working files that are necessary for the module to work.
@@ -971,7 +971,7 @@ The following template variables are available:
 | `{root_drive}` | Root directory disk |
 | `{root_path}` | The path to the root directory of the program |
 
-In addition to template variables, you can use any Windows environment variables, for example: `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
+In addition to template variables, you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Default_values), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` etc.
 
 In the source code of template files described in similar sections, you can use the following template variables:
 
