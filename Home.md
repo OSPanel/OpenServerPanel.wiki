@@ -150,8 +150,6 @@ After that, you need to create a `.osp` subdirectory in the root directory of ea
 
 Now you can restart the program and select the necessary PHP and Nginx versions for your projects using the program menu. In order for your domain to be available in the browser, its PHP engine must be enabled! Don't forget to switch on other modules that your project requires.
 
-**Important!** Do not use `localhost` as the domain name. If it is still necessary, then set the value `127.0.0.1` as the `ip`.
-
 **Important!** PHP modules without the FCGI prefix are actually composite Apache-2.4+PHP-xxx modules and are named so only for the sake of a quick set of names for such modules in the console.
 
 Options for organizing the work of the web server:
@@ -700,6 +698,8 @@ When changing the PHP, Nginx or Node version of the project engine using the pro
 **Important!** If you use a VPN or proxy, then local domains may not be available in your browser. To access local domains, you need to add all local domains to the exceptions of your VPN client.
 
 **Important!** Never create domains whose names match the name of the module or add-on, this will disrupt the operation of the affected modules or add-ons.
+
+**Important!** Do not use `localhost` as the domain name. If it is still necessary, then set the value `127.0.0.1` as the `ip`.
 
 ### Section `[domain_name]` ###
 
