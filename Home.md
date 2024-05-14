@@ -526,7 +526,7 @@ Host: Redis-5.0
 
 Host: ospanel (see `api_domain`)
 <br>Port: 25
-<br>It is preferable to use the mail() function built into PHP. To successfully process an email by the SMTP server, the message must contain the `FROM` header, otherwise activate and fill in the `sendmail_from` variable in the php.ini file template.
+<br>To successfully process an email by the SMTP server, the message must contain the `FROM` header, otherwise activate and fill in the `sendmail_from` variable in the php.ini file template.
 
 etc...
 
