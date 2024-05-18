@@ -429,19 +429,22 @@ The following template variables are available:
 
 In addition to template variables, you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Default_values), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` etc.
 
+Please note that if you need to execute a command within the project environment, you need to specify the path to cmd.exe (via the environment variable `%COMSPEC%`) and activate the project environment via `osp project` before executing the command itself.
+
 Example `tasks.ini` file
 
 ```
 [example.local]
 
-Launch Node app = * * * * * 1 *     "%COMSPEC%" /c "osp project {host} start"
-Backup          = */5 * * * * * *   "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
+Launch Node app  = * * * * * 1 *      "%COMSPEC%" /c "osp project {host} start"
+Backup           = */5 * * * * * *    "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
+Laravel Schedule = * * * * * * *      "%COMSPEC%" /c "osp project {host} & php artisan schedule:run"
 
 [forum.example.local]
 
-Cron via HTTPS = */30 * * * * * 0   wget.exe --secure-protocol=TLSv1_2 -q --no-cache https://{host}/cron.php -O nul
-Cron via PHP   = 0-59/2 * * * * * * "%COMSPEC%" /c "osp project {host} & php.exe -q -f cron.php"
-Backup         = */5 * * * * 1 *    "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
+Cron via HTTPS   = */30 * * * * * 0   wget.exe --secure-protocol=TLSv1_2 -q --no-cache https://{host}/cron.php -O nul
+Cron via PHP     = 0-59/2 * * * * * * "%COMSPEC%" /c "osp project {host} & php.exe -q -f cron.php"
+Backup           = */5 * * * * 1 *    "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
 ```
 
 Working with modules
@@ -693,7 +696,7 @@ The project settings are set in the file `<project>\.osp\project.ini`. If the pr
 
 When changing the PHP, Nginx or Node version of the project engine using the program menu, all necessary restarts and initializations are performed automatically and restarting the program is not required in this case.
 
-**Important!** Browsers running on the Chrome engine (Chrome, Edge, Vivaldi, Yandex Browser, etc.) do not see local domains with IPv6 addresses in the absence of IPv6 access to the global Internet. To work with such domains, use the Firefox browser, or refuse to use IPv6 addresses for PHP/Nginx modules and domains.
+**Important!** Browsers running on the Chromium engine (Chrome, Edge, Vivaldi, Yandex Browser, etc.) do not see local domains with IPv6 addresses in the absence of IPv6 access to the global Internet. To work with such domains, use the Firefox browser, or refuse to use IPv6 addresses for PHP/Nginx modules and domains.
 
 **Important!** If you use a VPN or proxy, then local domains may not be available in your browser. To access local domains, you need to add all local domains to the exceptions of your VPN client.
 
