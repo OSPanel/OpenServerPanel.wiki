@@ -249,132 +249,166 @@ You can control the console selection using the `use_win_terminal` parameter in 
 * **PowerShell is not supported.** Do not use PowerShell to work with Open Server Panel.
 * When using Windows Terminal, choose the **"Command Prompt"** profile, not **"Windows PowerShell"**.
 
-### Management (CLI) ###
+### Management (CLI)
 
 ```
 Usage: osp <command> [<arguments>]
 
-Environment management:
+Environment Management:
 
-add     <MODULE|ADDON>      Merge the environment of the module/add-on with the current environment
+add     <MODULE|ADDON>      Merge the environment of the module/addon with the current environment
 info                        Show information about the current environment
-project <DOMAIN>   [start]  Activate the project environment and go to its root directory
-                            Use [start] to start the project (if configured)
+project <DOMAIN>   [start]  Activate the project environment and navigate to its root directory
+                            Use [start] to launch the project (if configured)
 reset   [init]              Reset the current environment (original system environment)
                             Use [init] to initialize the command line interface
-use     <MODULE|ADDON>      Apply the environment of the specified module or add-on
+use     <MODULE|ADDON>      Apply the environment of the specified module or addon
                             If the module is disabled, then working with some of its utilities or
-                            commands, including working with data (databases), may not be available!
+                            commands, including working with data (databases), may be unavailable!
 
-Module management:
+Module Management:
 
-init    <MODULE> [PROFILE]  Re-read the module settings and recreate temporary files (configs)
-                            If necessary, specify a new active module settings profile
-                            This command is not available for modules in the active state!
-                            Apply the module environment again (the "use" or "add" command) if it
-                            is currently active and the settings/profile have changed!
+init    <MODULE> [PROFILE]  Reread module settings and recreate temporary files (configurations)
+                            Specify a new active module settings profile if necessary
+                            This command is not available for modules that are currently active!
+                            Reapply the module environment (using the "use" or "add" command) if it
+                            is currently active, and the settings or settings profile have changed!
 off     <MODULE>            Disable the module
-on      <MODULE> [PROFILE]  Enable the module (if necessary, specify a new active profile)
-restart <MODULE> [PROFILE]  Restart the module (if necessary, specify a new active profile)
-shell   <MODULE>            Launch the shell or command line interface of the module (if available)
+on      <MODULE> [PROFILE]  Enable the module (specify a new active profile if necessary)
+restart <MODULE> [PROFILE]  Restart the module (specify a new active profile if necessary)
+shell   <MODULE>            Launch the module's shell or command line interface (if available)
 status  <MODULE>            Show module status information
 
-Node.js management:
+Node.js Management:
 
-node    install <N> [ARCH]  Install the version Node.js. As the version number <N>, you can
-                            specify a specific version, "latest" for the latest current version,
-                            or "lts" for the latest LTS version. Set the [ARCH] parameter to
-                            32 or 64 to install the 32-bit or 64-bit version (by default), or
-                            specify "all" to install both versions at the same time. To work with
-                            the environment of the new Node use the commands "osp use Node-x.x.x"
-                            and "osp add Node-x.x.x", indicating the version number with a prefix.
+node    install <N> [ARCH]  Install Node.js version. As version number <N> you can specify
+                            a specific version, "latest" for the latest current version, or "lts"
+                            for the latest LTS version. Set the [ARCH] parameter to 32 or 64 to
+                            install the 32-bit or 64-bit version (default), or specify
+                            "all" to install both versions simultaneously. To work with the
+                            environment of the new Node.js, use the commands "osp use Node-x.x.x"
+                            and "osp add Node-x.x.x", specifying the version number with a prefix.
 node    list   [available]  Show a list of installed Node.js versions
-                            Use the [available] flag to view the available Node.js versions
-node    mode    <N> [ARCH]  Show the current bit depth of the Node.js version <N>
-                            Set [ARCH] to 32 or 64 to change the current bit depth
-node    node_mirror  [URL]  Set the node mirror. By default: https://nodejs.org/dist/
+                            Use the [available] flag to view available Node.js versions
+node    mode    <N> [ARCH]  Show the current bitness of Node.js version <N>
+                            Set [ARCH] to 32 or 64 to change the current bitness
+node    node_mirror  [URL]  Set the node mirror. Default: https://nodejs.org/dist/
                             Leave [URL] blank to set the default URL
-node    npm_mirror   [URL]  Set the npm mirror. By default: https://github.com/npm/cli/archive/
+node    npm_mirror   [URL]  Set the npm mirror. Default: https://github.com/npm/cli/archive/
                             Leave [URL] blank to set the default URL
-node    proxy        [URL]  Set the proxy server to use when loading Node.js
-                            Leave [URL] empty to view the current proxy
+node    proxy        [URL]  Set the proxy server to use when downloading Node.js
+                            Leave [URL] blank to view the current proxy
                             Set [URL] to "none" to disable the proxy
-node    uninstall <N>       Deleting a previously installed version of Node.js
+node    uninstall <N>       Uninstall a previously installed version of Node.js
 
-Other commands:
+Other Commands:
 
-addons                      Show information about add-ons
-cacert  <init|show|deinit>  Generate and install|show|delete a root certificate (CA)
-                            When installing a new one, all old root certificates will be deleted
+addons                      Show information about addons
+cacert  <init|show|deinit>  Generate and install|show|remove the root certificate (CA)
+                            When installing a new one, old root certificates (CA) will be deleted
 convert <DOMAIN>            Convert domain name from/to Punycode
-exit                        Shutting down the program (the current environment will be reset)
+exit                        Terminate the program (the current environment will be reset)
 log     <PATTERN> [N]       Show logs by file path filter (last N lines)
-                            Use a regular expression to select the output logs
-                            Show all logs of the PHP-8.0 module: osp log php-8\.0
+                            Use a regular expression to select the logs to display
+                            Show all logs for the PHP-8.0 module: osp log php-8\.0
                             Show all domain access logs: osp log domains\\(.+)_access
-                            Show all program logs: osp log "\\(general|api|sheduler|smtp)"
+                            Show all program logs: osp log "\\(general|api|scheduler|smtp)"
                             Show all available logs (last 15 lines): osp log . 15
 modules                     Show information about modules
 projects                    Show information about projects
-status                      Show the status of all systems (jobs, domains, add-ons and modules)
-sysprep [silent|ssd]        Launch the Operating System Preparation tool
-                            Add [silent] to start the system preparation in silent mode
-                            The [ssd] flag is similar to [silent] (but with SSD settings optimized)
-                            Preparation in silent mode occurs automatically and without tracking
-                            progress, and after its completion, a reboot will be performed!
-tasks                       Show information about scheduler tasks
-version                     Show information about the program version
+status                      Show the status of all systems (tasks, domains, addons and modules)
+sysprep [silent|ssd]        Run the operating system preparation tool
+                            Add [silent] to run system preparation in silent mode
+                            The [ssd] flag is similar to [silent] (with optimized settings for SSD)
+                            Silent preparation occurs automatically and without progress tracking,
+                            after the procedure is completed, a reboot will be performed!
+tasks                       Show scheduler task information
+version                     Show program version information
 
 Usage examples:
 
-osp exit & ospanel          Restarting the program
-osp use PostgreSQL-9.6      Usage the PostgreSQL-9.6 module environment in the console
-osp on PHP-8.1 myprofile    Enabling PHP-8.1 with changing the settings profile to MyProfile
-osp restart mysql-8.0       Restarting the MySQL-8.0 module (module name is accepted in any case)
-osp reset & osp add bind    Combining the system environment with the Bind environment
+osp exit & ospanel          Restart the program
+osp use PostgreSQL-9.6      Applying the PostgreSQL-9.6 module environment in the console
+osp on PHP-8.1 myprofile    Enabling PHP-8.1 module with changing the settings profile to MyProfile
+osp restart mysql-8.0       Restarting the MySQL-8.0 module (the module name is case-insensitive)
+osp reset & osp add bind    Merging the system environment with the Bind environment
 
-Auxiliary utilities:
+Auxiliary Utilities:
 
-aria2c                      Utility for downloading files over HTTP(S), (S)FTP and BitTorrent
+aria2c                      Utility for downloading files via HTTP(S), (S)FTP and BitTorrent
 bat                         Clone of cat (linux) with syntax highlighting and Git integration
-brotli                      An open source lossless data compression utility
-curl                        Command-line tool for transferring data using URLs
-dust                        Utility similar to du (linux), but more intuitive and understandable!
-fd                          Simple and fast utility for searching for entries in the file system
-gzip                        File compression and recovery utility using Deflate algorithm
+brotli                      Open source lossless data compression utility
+curl                        Command line tool for transferring data using URLs
+dust                        A utility similar to du (linux), but more intuitive and understandable!
+fd                          Simple and fast utility for finding records in the file system
+gzip                        File compression and restoration utility using the Deflate algorithm
 jq                          Lightweight and flexible command-line JSON processor
-mmdbinspect                 Tool for searching records in one or more .mmdb databases
+mmdbinspect                 A tool for finding records in one or more .mmdb databases
 sass                        Dart Sass is a popular SASS/SCSS file compiler
-sd                          An intuitive program for searching and replacing text in files
-wget                        Non-interactive console program for downloading files
+sd                          An intuitive program for finding and replacing text in files
+wget                        Non-interactive console program for downloading files over the network
 xh                          Convenient and fast tool for sending HTTP requests
 ```
 
-For the commands `osp use ...`, `osp add ...`, `osp project ...`, `osp reset`, and `osp reset init` you can use an additional argument `silent`, which suppresses the output of all informational messages except warnings and error messages.
+For the following CLI commands, the `silent` argument is available, which suppresses the output of all informational messages except warnings and error messages:
 
-For the `osp reset init` command, `noprint` can be used as the third argument instead of `silent` (do not output information about the environment).
+* `osp use ...`
+* `osp add ...`
+* `osp project ...`
+* `osp reset`
+* `osp reset init`
 
-For the `osp init`, `osp off`, `osp on`, `osp restart`, and `osp status` commands, the `all` argument can be used instead of the module name. Use it only if you are sure exactly what you are doing.
+For the `osp reset init` command, instead of the `silent` argument, you can use the `noprint` argument to suppress the output of environment information.
 
-### Working with environment ###
+For the following CLI commands, you can use the `all` argument instead of the module name:
 
-The process environment is a set of variables and their values that determine the behavior and settings of the operating system, as well as other programs running in this environment. These variables can be used to store information used by various applications and to configure system settings.
+* `osp init`
+* `osp off`
+* `osp on`
+* `osp restart`
+* `osp status`
 
-If you are in the console, you can find out the details of the environment with the `set` command, which will give you a list of variables and their values set in the current environment.
+**Important:** Only use the `all` argument if you are absolutely sure of your actions.
 
-The Open Server Panel inherits the environment of the parent process (usually it is explorer.exe , i.e. the standard system environment) at the time of startup and stores it until the program is turned off. Therefore, all processes (but not modules) that are started by the program using the menu, console (only for the "System" environment) or the task scheduler also inherit this environment. Keep this in mind, if the environment settings on your system have changed while working with the Open Server Panel, you may need to restart the program.
+### Process Environment
 
-Modules work in their own isolated environment. This environment is formed by filtering the system environment (see [allowed_env_vars](https://github.com/OSPanel/OpenServerPanel/wiki#section-modules)) after that, variables from the section [environment](https://github.com/OSPanel/OpenServerPanel/wiki#section-environment) of program settings are added to the filtered environment.
+A **process environment** is a set of variables and their values that determine the behavior of the operating system and applications running in that environment. These variables are used to store information required by applications and to configure system parameters.
 
-For all modules and add-ons in the Open Server Panel, the environment has been pre-configured, this environment is available by the command `osp use ...`. Also, the modules have the ability to quickly launch the shell/cli shell, if available. To run the shell/cli shell of a module, it is not necessary to activate or attach its environment, it is enough to use the command `osp shell ...`.
+* Each running process in the system has its own environment, so it is often referred to as the **process environment**.
+* In the console, use the `set` command to view environment variables and their values.
 
-To switch between projects in the console, it is enough to use the command `osp project ...`, which immediately activates the project environment (PHP/Nginx/Node + modules and add-ons specified in [environment](https://github.com/OSPanel/OpenServerPanel/wiki#section-domain_name)) and navigates to its root directory (see `project_dir`).
+### Environment Inheritance
 
-When working with the console, the current environment is always displayed in the window title (or in the tab name), for example: `PHP-8.0 + MySQL-5.7 | Open Server Panel`. Modules of different types can be easily combined into one common environment with the command `osp add ...`. If there are variables with the same names inside different environments, the final value of the variable becomes the value from the environment of the module that was last connected (except for the PATH variable, whose values are combined).
+Open Server Panel inherits the environment of the parent process (usually `explorer.exe`, i.e., the standard system environment) when it starts and retains it until it exits.
 
-**Attention!** PHP modules are combined (except FCGI modules), they combine Apache and PHP.
+* All processes launched by Open Server Panel through the menu, console (only for the "System" environment), or task scheduler also inherit this environment.
+* **Important:** If the environment settings in your system have changed while Open Server Panel is running, you may need to restart the program.
 
-Example of enabling multiple modules:
+### Isolated Module Environment
+
+Open Server Panel modules run in their own isolated environment, which is formed as follows:
+
+1. **System Environment Filtering:** Variables not specified in the `allowed_env_vars` parameter of the configuration file are removed from the system environment.
+2. **Adding Variables:** Variables specified in the `environment` section of the Open Server Panel settings are added to the filtered environment.
+
+### Module Environment Management
+
+* **Pre-Configured Environment:** All Open Server Panel modules have a ready-to-use environment that can be activated with the `osp use ...` command.
+* **Quick Launch of shell/cli:** To launch the shell/cli shell of a module, use the `osp shell ...` command. No activation or attachment of the module environment is required.
+
+### Changing the Environment
+
+The current environment is always displayed in the console window title (or tab name), for example: `PHP-8.0 + MySQL-5.7 | Open Server Panel`.
+
+* **Combining Environments:** Modules of different types can be combined into one environment using the `osp add ...` command.
+* **Variable Name Conflicts:** If variables with the same name exist in different environments, the final variable value is taken from the environment of the module that was connected last (except for the `PATH` variable, whose values are combined).
+* **Switching Between Projects:** To switch between projects in the console, use the `osp project ...` command, which activates the project environment (PHP/Nginx/Node + modules and add-ons specified by the `environment` option in the `project.ini` file) and navigates to its root directory (see `project_dir`).
+
+**Important:** PHP modules are combined (except for modules with the `FCGI` prefix) and include Apache and PHP.
+
+### Enabling Multiple Modules
+
+To run multiple modules simultaneously, use the `osp on` command for each module:
 
 ```
 osp on Redis-7.0
@@ -382,9 +416,13 @@ osp on MySQL-5.7
 osp on PHP-7.4
 ```
 
-To correctly set the path to the directory of temporary files (variables `TMP` and `TEMP`), always connect the most important module last.
+**Important:** For correct setting of the path to the temporary files directory (variables `TMP` and `TEMP`), connect the most important module last.
 
-An example of a combination of the environments of these modules without isolation from the PATH system variable:
+### Combining Environments
+
+#### Without `PATH` Variable Isolation
+
+To combine the environments of several modules without isolation from the system `PATH` variable, use the following commands:
 
 ```
 osp reset
@@ -393,7 +431,9 @@ osp add MySQL-5.7
 osp add PHP-7.4
 ```
 
-An example of a combination of the environments of these modules with isolation from the PATH system variable:
+#### With `PATH` Variable Isolation
+
+To combine the environments of several modules with isolation from the system `PATH` variable, use the following commands:
 
 ```
 osp use Redis-7.0
@@ -401,18 +441,22 @@ osp add MySQL-5.7
 osp add PHP-7.4
 ```
 
-You will get something like this output to the console:
+#### Example Console Output
+
+After executing the commands, you will see the following output in the console:
 
 ```
-Redis-7.0: The module workflow has been successfully launched
-MySQL-5.7: The module workflow has been successfully launched
-PHP-7.4: The module workflow has been successfully launched
+Redis-7.0: Module worker process started successfully
+MySQL-5.7: Module worker process started successfully
+PHP-7.4: Module worker process started successfully
 Current environment: Redis-7.0
 Current environment: Redis-7.0 + MySQL-5.7
 Current environment: Redis-7.0 + MySQL-5.7 + PHP-7.4
 ```
 
-The current environment will allow you to work simultaneously with PHP-7.4, Apache-2.4, MySQL-5.7 and Redis-7.0, for example:
+#### Using the Combined Environment
+
+Now you can work with PHP-7.4, Apache-2.4, MySQL-5.7, and Redis-7.0 simultaneously:
 
 ```
 php -v
