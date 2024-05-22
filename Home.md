@@ -2,74 +2,87 @@ Attention!
 ------------
 This documentation has been translated into English using machine technologies. The text may contain typos, inaccuracies and semantic errors.
 
-About the program
-------------
-Open Server Panel is an advanced analog of such WAMP assemblies like Xampp, Wampserver, Herd, Denwer, Vertrigo and other similar programs. If you have previously worked with such software, then it will not be difficult for you to quickly master the Open Server Panel.
+## Introduction
 
-Open Server Panel can work without installation, only preliminary preparation of the system is required. This means that you can safely transfer the program directory to any place on the disk or even copy it to another computer. The package already includes a tool for preparing Windows to work with the Open Server Panel — [System Preparation Tool](https://github.com/OSPanel/SysPrepTool).
+Open Server Panel is a powerful alternative to [WAMP](https://en.wikipedia.org/wiki/WAMP) stacks like Xampp, Wampserver, Herd, EasyPHP, Vertrigo, and similar solutions. This application runs on the Windows operating system, supports Apache and Nginx as web servers, and provides the ability to run various versions of PHP, MySQL, PostgreSQL, MongoDB, and other popular modules. If you have experience with similar software, mastering Open Server Panel will be straightforward.
 
-The software package can be managed via the web interface (in development), the command line interface (CLI), as well as using the tray menu.
+The application can be used in both stationary and portable modes. In portable mode, you can freely move the program folder across the disk or copy it to another computer. However, note that on older versions of Windows, full portability may be limited (due to the 255-character path limit). The package includes the [System Preparation Tool](https://github.com/OSPanel/SysPrepTool), designed to prepare Windows for working with Open Server Panel. It requires administrator rights to run.
 
-Features
-------------
+You can manage Open Server Panel in three ways:
 
-Open Server Panel 6 is, in fact, a new software product, the source code of which was written by us from scratch without regard to old developments.
+* Web interface (under development).
+* Command-line interface (CLI).
+* System tray menu.
 
-The main differences between OSPanel 6 and OSPanel 5:
+## Key Changes
 
-- Full user access to the entire configuration of modules
-- Program management in console mode and via the web interface (under development)
-- Full control over processes (including monitoring and recovery after a failure)
-- The possibility of parallel operation of any modules (you can enable all at the same time)
-- Ability to create module configuration profiles (including configuration files and data)
-- Personalization of settings for each domain (from IP to PHP version)
-- SSL and IPv6 support without additional configuration
-- Pre-configured environment for each module (up to the entry into the shell/cli with one command)
-- The ability to quickly change the current environment in the console with one command
-- A huge set of third-party extensions of PHP (more than 115!)
-- Built-in task scheduler and SMTP-server
-- Correctly working Composer in all PHP modules
-- 100% stability of work without bugs / hangs and problems with encodings
-- Public access to all settings/templates/languages/documentation on GitHub
+Open Server Panel 6 is a completely redesigned product written from scratch.
 
-Why staying on version 5 is harmful and unsafe:
+### Advantages of OSPanel 6
 
-- You can't use different versions of PHP for your projects at the same time
-- It is not possible to configure the environment of the modules and therefore there is no normal work with the modules in the console
-- It is impossible to add new atypical modules (launch commands are embedded in the source code of the program!)
-- Modules may not start due to incorrect encoding of configs under certain settings in Windows
-- There is a possibility of database corruption when Windows shut down
-- Lack of stability in the operation of modules due to the outdated way they are launched in the system
-- A meager set of PHP module extensions and a poorly tested Apache and PHP configuration
-- Important checks of the file system and system settings are missing
-- There are failures when the task scheduler is running for a long time
-- There are unsolvable compatibility issues with new versions of Windows
-- There are many other reasons inherent in outdated software...
+* **Full Customization:** Users have full access to the settings of all modules.
+* **Flexible Management:** Management is carried out through the console, tray menu, or web interface (in development).
+* **Reliable Process Control:** Monitoring and automatic recovery after failures.
+* **Parallel Module Operation:** Ability to run all modules simultaneously, including launching multiple versions of the same module (e.g., MySQL 5.5 and MySQL 8.0).
+* **Configuration Profiles:** Creating profiles with individual module settings, including configurations and data.
+* **Domain Personalization:** Individual settings for each domain, from IP address to PHP version.
+* **Built-in SSL and IPv6 Support:** Works "out of the box" and does not require additional configuration.
+* **Optimized Environment:** Pre-configured environment for each module, including quick access to shell/cli.
+* **Convenient Environment Switching:** Instant switching between environments in the console.
+* **Rich Set of PHP Extensions:** Over 115 available extensions.
+* **Built-in Functionality:** Task scheduler and SMTP server.
+* **Composer and Node.js:** Managing Node.js versions with NVM. Composer is available in all PHP modules.
+* **Improved Stability:** No bugs, freezes, or encoding issues.
+* **Accessibility:** All settings, templates, language files, and documentation are available on GitHub.
 
-System requirements
-------------
-| Type | Description |
-| ---: | :--- |
-| **Operating system** | Windows 10 v1607 / Windows Server 2016 or later<br>32-bit systems are not supported<br>There are no versions for Linux and macOS |
-| **Free hardware resources** | from 3 GB of RAM and from 10 GB of disk space |
-| **Mandatory software** | MSVC++ 2005-2022 Redistributable Packages (it is included) |
-| **File system** | NTFS (network drives are not supported) |
+### Disadvantages of OSPanel 5
 
-You may need to limit the number of modules running at the same time if less than 3 GB of free RAM is available on your system. Owners of low-performance computers are advised to run no more than one module of each type at a time.
+* **Limited PHP Compatibility:** It is not possible to connect different PHP versions for different projects.
+* **Lack of Environment Configuration:** Inability to configure the environment of modules, which makes it difficult to work with them in the console.
+* **Difficulties Adding Modules:** Adding non-standard modules is impossible due to hardcoded launch commands in the program code.
+* **Encoding Issues:** Modules may not start due to incorrect encoding of configuration files in some Windows configurations.
+* **Risk of Data Corruption:** There is a possibility of database corruption when Windows shuts down.
+* **Unstable Module Operation:** The outdated method of launching modules negatively affects their stability.
+* **Limited Set of PHP Extensions:** Small selection of PHP extensions and limited Apache and PHP configuration options.
+* **Lack of Checks:** Insufficient checks of the file system and system settings.
+* **Task Scheduler Failures:** Failures are possible during prolonged operation of the task scheduler.
+* **Compatibility Issues:** Compatibility issues with new versions of Windows.
+* **Outdated Code:** Many other issues typical of outdated software.
 
-Running Open Server Panel is also possible on legacy operating systems with some reservations (not all modules are available, paths longer than 255 characters are not supported):
+Open Server Panel 6 is a significant step forward in the development of the platform, offering improved functionality, stability, and security. Upgrading to the new version is recommended for increased development efficiency.
 
-| Operating system (x64) | Version number | Compatibility |
-| :--- | :---: | :---: |
-| Windows 7 SP1 | 6.1.7601 | limited support |
-| Windows Server 2008 R2 SP1 | 6.1.7601 | limited support |
-| Windows Home Server 2011 | 6.1.8400 | limited support |
-| Windows Server 2012 | 6.2.9200 | limited support |
-| Windows 8 | 6.2.9200 | limited support |
-| Windows 8.1 | 6.3.9600 | limited support |
-| Windows Server 2012 R2 | 6.3.9600 | limited support |
-| Windows 10 v1507 | 10.0.10240 | limited support |
-| Windows 10 v1511 | 10.0.10586 | limited support |
+## System Requirements
+
+For Open Server Panel to function properly, the following is required:
+
+| Component | Requirements |
+|---|---|
+| Operating System | Windows 10 (version 1607 or later), Windows Server 2016 or later.<br>32-bit systems are not supported.<br>Versions for Linux and MacOS are not available. |
+| Hardware Resources | At least 3 GB of RAM and 10 GB of free disk space. |
+| Required Software | MSVC++ 2005-2022 Redistributable Packages (x86/x64, included). |
+| File System | NTFS (network drives are not supported). |
+
+**Note:** With limited RAM (less than 3 GB), it may be necessary to limit the number of modules running simultaneously. On low-performance computers, it is recommended to run no more than one module of each type at a time.
+
+### Support for Legacy Operating Systems
+
+Open Server Panel can run on older versions of Windows (x64), but with some limitations:
+
+* Not all modules are available.
+* File paths cannot exceed 255 characters.
+
+| Operating System | Version Number | Support Level |
+|---|---|---|
+| Windows 7 SP1 | 6.1.7601 | Limited |
+| Windows Server 2008 R2 SP1 | 6.1.7601 | Limited |
+| Windows Home Server 2011 | 6.1.8400 | Limited |
+| Windows Server 2012 | 6.2.9200 | Limited |
+| Windows 8 | 6.2.9200 | Limited |
+| Windows 8.1 | 6.3.9600 | Limited |
+| Windows Server 2012 R2 | 6.3.9600 | Limited |
+| Windows 10 v1507 | 10.0.10240 | Limited |
+| Windows 10 v1511 | 10.0.10586 | Limited |
+
 
 Start of use
 ------------
