@@ -154,7 +154,7 @@ Open Server Panel can run on older versions of Windows (x64), but with some limi
 2. **Analyzing Launch Errors (if necessary):**
     * If the program does not start, check the log file: `.\logs\general.log`.
     * **Common Web Server Errors:**
-        * `Address already in use (#10048 in listen: Bind)`: The specified IP address and port are already in use by another application. Change the [IP/port settings](https://github.com/OSPanel/OpenServerPanel/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F#%D1%81%D0%B5%D0%BA%D1%86%D0%B8%D1%8F-main) in the Open Server Panel configuration or in the settings of the conflicting application.
+        * `Address already in use (#10048 in listen: Bind)`: The specified IP address and port are already in use by another application. Change the [IP/port settings](https://github.com/OSPanel/OpenServerPanel/wiki#section-main) in the Open Server Panel configuration or in the settings of the conflicting application.
         * `Permission denied (#10013 in listen: Bind)`: Permission to use the specified IP address and port is denied. Configure the system firewall to allow Open Server Panel network access.
 
 3. **Launching the CLI Interface:**
