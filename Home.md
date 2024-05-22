@@ -83,21 +83,15 @@ Open Server Panel can run on older versions of Windows (x64), but with some limi
 | Windows 10 v1507 | 10.0.10240 | Limited |
 | Windows 10 v1511 | 10.0.10586 | Limited |
 
+## Getting Started
 
-Start of use
-------------
-It is recommended to use a system based on Windows 10 or a newer version of Windows. If you have an SSD drive in your computer, install Open Server Panel on it - this will significantly increase the responsiveness of the modules.
+### Directory Structure
 
-Do not use the Open Server Panel on USB flash drives (fast wear and extremely slow operation) and on external storage media with an old USB 2.0 interface (extremely slow operation).
-
-**Important!** Never run the program with administrator rights, this is potentially unsafe and is not a prerequisite for the operation of the Open Server Panel. Administrator rights will be requested only when the System Preparation Tool is started.
-
-### Directory structure ###
     .
-    ├── addons                    # Addons
+    ├── addons                    # Add-ons
     │   └── <addon_name>          # Main addon directory
-    │       └── ospanel_data      # Service files (source files of settings and configs)
-    ├── bin                       # Shared executables
+    │       └── ospanel_data      # Service files (source settings and configurations)
+    ├── bin                       # Common executable files
     ├── config                    # Settings
     │   ├── <module_name>         # Module settings
     │   │   ├── default           # Default profile directory
@@ -110,78 +104,150 @@ Do not use the Open Server Panel on USB flash drives (fast wear and extremely sl
     ├── home                      # User projects (domains)
     ├── licenses                  # Licenses for third-party components
     ├── logs                      # Log files
-    │   ├── domains               # Domain log files
+    │   ├── domains               # Project logs
     │   └── mail                  # Mail storage
     ├── modules                   # Modules
     │   └── <module_name>         # Main module directory
-    │       └── ospanel_data      # Service files (source files of settings and configs)
-    ├── system                    # Service directory of the program
+    │       └── ospanel_data      # Service files (source settings and configurations)
+    ├── system                    # Program service directory
     │   └── lang                  # Language files
     ├── temp                      # Temporary files
     └── user                      # User data
-        └── ssl                   # SSL user files (keys, certificates, etc.)
+        └── ssl                   # Custom SSL files (keys, certificates, etc.)
 
-### Installing ###
+### Installation Recommendations
 
-[Download the distribution](https://ospanel.io/download/) and install it in the selected directory (preferably in the root of the disk). Allowed characters in the path to the root directory with the program: `A-Za-z0-9-+_.\:`. Choose the portable installation option only if you really intend to work with the program on different computers and install it on a portable drive, in all other cases it is recommended to choose the installation in normal mode. At the end of the installation, agree to run the System Preparation Tool and prepare the system for working with the Open Server Panel. You do not need to run the System Preparation Tool only if the program of the same version has already been installed by you earlier and the installer is currently running only to install missing modules.
+* **Operating System:** For optimal performance, it is recommended to use Windows 10 or later.
+* **Installation Location:** Install Open Server Panel on an SSD drive, if available, to improve module performance.
+* **Unsupported Configurations:**
+    * **USB Flash Drives:** It is not recommended to use USB flash drives to install Open Server Panel, as this can lead to rapid device wear and significantly reduce performance.
+    * **External Drives with USB 2.0:** Using external storage devices with the outdated USB 2.0 interface is not recommended due to low data transfer speeds.
 
-Before starting work, be sure to add the program directory to the exceptions of your firewall/antivirus. If your firewall/antivirus has the function of protecting the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file and it does not take into account the programs that you have added to the exceptions, then such protection must be disabled.
+### Installation
 
-If the firewall/antivirus is not configured correctly, then due to the continuous scanning of files accessed by running modules, the Open Server Panel will work noticeably slower. On outdated and slow computers, where HDD drives are used instead of SSD drives, a drop in performance due to excessive activity of the antivirus program can completely paralyze the normal operation of the Open Server Panel.
+1. **Downloading the Distribution:**
+    * Download the Open Server Panel distribution from the official website: [https://ospanel.io/download/](https://ospanel.io/download/)
 
-### The first launch ###
+2. **Choosing the Installation Directory:**
+    * It is recommended to install Open Server Panel to the root of a drive (for example, `C:\OSPanel`).
+    * **Allowed Characters in the Directory Path:** `A-Za-z0-9-+\_.\:`
+    * **Portable Installation:** Choose this option only if you plan to use Open Server Panel on different computers and are installing it on a portable drive. In other cases, standard installation is recommended.
 
-Using the Start menu (or manually `.\bin\ospanel.exe` in the case of a portable installation) run the Open Server Panel and make sure that in the [notification area](https://en.wikipedia.org/wiki/Taskbar#Taskbar_elements) Windows has a program icon. If the program does not start, then examine the contents of the file `.\logs\general.log`. Most often, program startup errors are associated with the inability to start the embedded web server:
+3. **Running the System Preparation Tool:**
+    * After the installation is complete, run the **System Preparation Tool**. This utility requires administrator rights to run.
+    * **Exceptions:** Running the **System Preparation Tool** is not required if you are only installing missing modules, and the same version of Open Server Panel is already installed.
 
-`Address already in use (#10048 in listen: Bind)` — the address is already in use. The error indicates that the ip:port pair is already being used by another service or program on your system. Change the [ip/port settings](https://github.com/OSPanel/OpenServerPanel/wiki#section-main) in the OSPanel config, or in the settings of the service or program that occupies them.
+4. **Configuring the Firewall/Antivirus:**
+    * **Exceptions:** Add the Open Server Panel directory to your firewall/antivirus exceptions.
+    * **Protecting the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) File:** If your firewall/antivirus is protecting the HOSTS file and ignoring added exceptions, disable this feature.
 
-`Permission denied (#10013 in listen: Bind)` — permission denied. The program was forbidden to take the required ip:port pair. Configure the system firewall to allow the program to access the network.
+**Important:** Incorrect firewall/antivirus configuration can significantly reduce the performance of Open Server Panel. Constantly scanning files used by modules creates an additional load on the system. On older computers with HDD drives, this can lead to a serious drop in performance, making it practically impossible to work with Open Server Panel.
 
-After the program has been successfully launched, launch the CLI interface using the [Menu→Command line interface]. If, after launching the CLI, the console displays the message `The system cannot write to the specified device`, then set a font compatible with UTF-8 encoding in the console settings (for example: Consolas) and restart the command line interface. Run the `osp log general` command in the console and make sure that there are no errors or warnings in the program log.
+### First Launch
 
-If you missed the creation of the root CA certificate during the installation of the program, then run [Menu→Command line interface] and run the command `osp cacert init` there.
+**Important:** Running Open Server Panel with administrator rights is **not recommended**. This can pose a potential security risk and is not a requirement for the program to work.
 
-If you missed the launch of the System Preparation Tool during the installation of the program, then run [Menu→Command Line interface] and prepare the system using the `osp sysprep` command, be sure to restart the computer after the preparation process is complete. After restarting the computer, the Open Server Panel program is ready for use, you can activate the necessary modules.
+1. **Launching the Program:**
+    * Launch Open Server Panel from the Start menu or manually by running the `.\bin\ospanel.exe` file (for portable installation).
+    * Make sure the Open Server Panel icon appears in the Windows [notification area](https://en.wikipedia.org/wiki/Notification_area).
 
-**Attention!** Without system preparation using the System Preparation Tool, the correct operation of the Open Server Panel on your computer will be impossible! To learn more about what this utility does, read [here](https://github.com/OSPanel/SystemPreparationTool?tab=readme-ov-file#system-preparation-tool).
+2. **Analyzing Launch Errors (if necessary):**
+    * If the program does not start, check the log file: `.\logs\general.log`.
+    * **Common Web Server Errors:**
+        * `Address already in use (#10048 in listen: Bind)`: The specified IP address and port are already in use by another application. Change the [IP/port settings](https://github.com/OSPanel/OpenServerPanel/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F#%D1%81%D0%B5%D0%BA%D1%86%D0%B8%D1%8F-main) in the Open Server Panel configuration or in the settings of the conflicting application.
+        * `Permission denied (#10013 in listen: Bind)`: Permission to use the specified IP address and port is denied. Configure the system firewall to allow Open Server Panel network access.
 
-If you want to install additional modules, you can always do this by running the Open Server Panel installer again.
+3. **Launching the CLI Interface:**
+    * Open the CLI interface: **Menu** -> **Command Line Interface**.
+    * **Error** `The system cannot write to the specified device`: Change the console font to one compatible with UTF-8 encoding (for example, Consolas) and restart the CLI interface.
+    * **Checking Logs:** Run the command `osp log general` in the CLI interface to check for errors or warnings in the program log.
 
-If you want to use the portable version of the program on another computer, you will need to install a root SSL certificate on this computer and prepare the system. To do this, launch the CLI interface using [Menu→Command line interface] and execute the commands `osp cacert init` and `osp sysprep` in turn.
+4. **Initializing the Root CA Certificate (if necessary):**
+    * If the root CA certificate was not created during installation, run the command `osp cacert init` in the CLI interface.
 
-### Creating projects ###
+5. **Preparing the System (if necessary):**
+    * If the **System Preparation Tool** was not run during installation, run it using the command `osp sysprep` in the CLI interface.
+    * **Important:** After completing the system preparation, be sure to restart your computer.
 
-Open the `.\config\program.ini` file and, in the value of the `projects_search_path` option, separate the `;` separator and list the disks or directories in which the program should search for your projects. Allowed characters in the path to directories: `A-Za-z0-9-+_.\:`.
+**Warning:** Open Server Panel will not work correctly without first preparing the system using the System Preparation Tool. Learn more about the utility's functions [here](https://github.com/OSPanel/SystemPreparationTool?tab=readme-ov-file#%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BC%D0%B5%D0%BD%D1%82-%D0%BF%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B8-%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B).
 
-For example, if all your projects are in `C:\OSPanel\home` and `D:\projects`, then in `.\config\program.ini` we set `projects_search_path = C:\OSPanel\home;D:\projects`, save the changes to the file and restart the program.
+### Installing Additional Modules
 
-After that, you need to create a `.osp` subdirectory in the root directory of each of your projects and the `.osp\project.ini` file with such content:
+To install additional modules, run the Open Server Panel installer again.
 
-```
-[domain_name]
-```
+### Using the Portable Version on Another Computer
 
-Now you can restart the program and select the necessary PHP and Nginx versions for your projects using the program menu. In order for your domain to be available in the browser, its PHP engine must be enabled! Don't forget to switch on other modules that your project requires.
+When using the portable version of Open Server Panel on another computer, you need to install the root SSL certificate and prepare the system on that computer. To do this, launch the CLI interface and run the commands `osp cacert init` and `osp sysprep`.
 
-**Important!** PHP modules without the FCGI prefix are actually composite Apache-2.4+PHP-xxx modules and are named so only for the sake of a quick set of names for such modules in the console.
+## Creating Projects
 
-Options for organizing the work of the web server:
+### Setting Up Project Search Paths
 
-1. To enable the Apache+PHP bundle, assign only the PHP module to the project, and then enable it.
-2. To enable the Nginx+Apache+PHP bundle, assign Nginx and PHP modules to the project, and then enable them.
-3. To enable the Nginx+PHP-FCGI bundle, assign Nginx and PHP-FCGI modules to the project, and then enable them.
-4. To enable Nginx only (without PHP), assign only the Nginx module to the project, and then enable it.
+1. **Open the Configuration File:** `.\config\program.ini`
 
-If your browser does not use the Windows Certificate Store (for example, Firefox browser), then you need to import it into the browser yourself (for Firefox: Settings->Certificates->View certificates...-> "Certificate Authorities" tab->Import...) the root certificate of the program: `data\ssl\root\cert.crt`. Do not forget to do a similar import after each re-creation of the root certificate with the command `osp cacert init`.
+2. **Specify Paths to Projects:**
+    * In the `projects_search_path` parameter, list the drives or directories where your projects are located, separated by semicolons (`;`).
+    * **Allowed Characters:** `A-Za-z0-9-+_.\:`
+    * **Example:** `projects_search_path = C:\OSPanel\home;D:\projects`
 
-To learn more about setting up projects, read [here](https://github.com/OSPanel/OpenServerPanel/wiki#setting-up-projects) and see examples of domains that are available by default after installing the program.
+3. **Save the changes** and **restart** Open Server Panel.
 
-Working in the console
-------------
+### Creating a Project Configuration File
 
-By default, the Open Server Panel uses CMD.exe (command line interpreter). It is recommended to install and use Windows Terminal, which is a new, modern terminal application for users of command—line shells such as Command Prompt, PowerShell and WSL. See the `use_win_terminal` option.
+1. **Create a Directory:** In the root directory of each project, create a subdirectory named `.osp`.
 
-**Attention!** Working in PowerShell is not supported. Do not use PowerShell to work with the Open Server Panel. When working in Windows Terminal, you should select the "Command Prompt" profile instead of "Windows PowerShell".
+2. **Create a Configuration File:** Inside the `.osp` directory, create a file named `project.ini` with the following content:
+
+    ```ini
+    [domain_name]
+    ```
+    Replace `[domain_name]` with the desired domain name for your project.
+
+### Choosing the Server Configuration
+
+After restarting Open Server Panel, you can select the desired PHP and Nginx versions for your projects through the program menu.
+
+**Web Server Organization Options:**
+
+* **Apache + PHP:** Select only the PHP module for your project.
+* **Nginx + Apache + PHP:** Select the Nginx and PHP modules for your project. In this configuration, Nginx acts as a proxy server.
+* **Nginx + PHP-FCGI:** Select the Nginx and PHP-FCGI modules for your project.
+* **Nginx Only (without PHP):** Select only the Nginx module for your project.
+
+**Important:**
+
+* To access the domain in a browser, you need to enable the corresponding PHP engine and/or Nginx engine.
+* Enable other modules required for your project to work.
+* PHP modules without the `FCGI` prefix are composite modules `Apache-2.4.x + PHP-x.x.x` and are named as such for ease of selection in the console.
+
+### Importing the Root SSL Certificate
+
+If your browser does not use the Windows certificate store (for example, Firefox), manually import the Open Server Panel root certificate:
+
+1. **Firefox:** **Settings** -> **Privacy & Security** -> **Certificates** -> **View Certificates...** -> **Authorities** tab -> **Import...**
+2. **Path to the Certificate:** `data\ssl\root\cert.crt`
+
+**Important:** Repeat the certificate import after each regeneration of the root certificate using the command `osp cacert init`.
+
+### Additional Information
+
+* Detailed information about project configuration is available [here](https://github.com/OSPanel/OpenServerPanel/wiki/%D0%94%D0%BE%D0%BA%D1%83%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F#%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BE%D0%B2).
+* Examples of domains available by default after installing Open Server Panel can be found in the `home` directory.
+
+## Working in the Console
+
+### Choosing the Console
+
+Open Server Panel uses `CMD.exe` (the standard Windows command-line interpreter) by default. To view environment variables and their values, use the `set` command.
+
+**Recommendation:** For a more convenient and modern experience, it is recommended to install and use **[Windows Terminal](https://github.com/microsoft/terminal)**. Windows Terminal is a new application for working with the command line that supports various shells, including Command Prompt, PowerShell, and WSL.
+
+You can control the console selection using the `use_win_terminal` parameter in the configuration file.
+
+**Important:**
+
+* **PowerShell is not supported.** Do not use PowerShell to work with Open Server Panel.
+* When using Windows Terminal, choose the **"Command Prompt"** profile, not **"Windows PowerShell"**.
 
 ### Management (CLI) ###
 
