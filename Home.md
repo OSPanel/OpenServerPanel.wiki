@@ -844,7 +844,7 @@ This section contains global project settings. They are applied if other values 
 
 This section contains global settings for modules. They are applied if the `auto` value (default) is specified in the module settings. Values from this section can be overridden in the module configuration file (`.\config\<module_name>\<profile_name>\settings.ini`).
 
-* **More information about module configuration:** [https://github.com/OSPanel/OpenServerPanel/wiki#menu-configuration](https://github.com/OSPanel/OpenServerPanel/wiki#menu-configuration)
+* **More information about module configuration:** [https://github.com/OSPanel/OpenServerPanel/wiki#module-configuration](https://github.com/OSPanel/OpenServerPanel/wiki#module-configuration)
 
 ### Section `[smtp]`
 
