@@ -1113,7 +1113,7 @@ This section contains the main settings of the module. All parameters are option
 
 | Parameter | Description |
 |---|---|
-| `ip` | IP address of the module.<br> **Multiple IP addresses:** You can specify multiple IP addresses (space-separated) and use IPv6 if the module supports it. When updating the [HOSTS](https://en.wikipedia.org/wiki/Hosts) file, the first IP address specified will be used.<br> **DNS:** This parameter is ignored for DNS modules. |
+| `ip` | IP address of the module.<br> **Multiple IP addresses:** You can specify multiple IP addresses (space-separated) and use IPv6 if the module supports it. When updating the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file, the first IP address specified will be used.<br> **DNS:** This parameter is ignored for DNS modules. |
 | `port` | Port of the module.<br> **PHP/Nginx/DNS:** This parameter is ignored for PHP, Nginx, and DNS modules. |
 | `clean_directories` | Directories to be cleared before starting the module (space-separated). For example: cache, temporary files, etc. Template variables can be used. |
 | `log_directory` | Directory for storing module logs. Created automatically if it doesn't exist. Template variables can be used. |
