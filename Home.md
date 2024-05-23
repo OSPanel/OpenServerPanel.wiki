@@ -838,13 +838,13 @@ This section contains the settings for the Open Server Panel menu.
 
 This section contains global project settings. They are applied if other values are not specified in the settings of a specific project. The values from this section can be overridden in the project configuration file (`<project>\.osp\project.ini`).
 
-* **More information about project configuration:** [https://github.com/OSPanel/OpenServerPanel/wiki/Documentation#project-configuration](https://github.com/OSPanel/OpenServerPanel/wiki#project-configuration)
+* **More information about project configuration:** [https://github.com/OSPanel/OpenServerPanel/wiki#project-configuration](https://github.com/OSPanel/OpenServerPanel/wiki#project-configuration)
 
 ### Section `[modules]`
 
 This section contains global settings for modules. They are applied if the `auto` value (default) is specified in the module settings. Values from this section can be overridden in the module configuration file (`.\config\<module_name>\<profile_name>\settings.ini`).
 
-* **More information about module configuration:** [https://github.com/OSPanel/OpenServerPanel/wiki/Documentation#module-configuration](https://github.com/OSPanel/OpenServerPanel/wiki#menu-configuration)
+* **More information about module configuration:** [https://github.com/OSPanel/OpenServerPanel/wiki#menu-configuration](https://github.com/OSPanel/OpenServerPanel/wiki#menu-configuration)
 
 ### Section `[smtp]`
 
