@@ -231,7 +231,7 @@ If your browser does not use the Windows certificate store (for example, Firefox
 
 ### Additional Information
 
-* Detailed information about project configuration is available [here](https://github.com/OSPanel/OpenServerPanel/wiki#setting-up-projects).
+* Detailed information about project configuration is available [here](https://github.com/OSPanel/OpenServerPanel/wiki#project-configuration).
 * Examples of domains available by default after installing Open Server Panel can be found in the `home` directory.
 
 ## Working in the Console
