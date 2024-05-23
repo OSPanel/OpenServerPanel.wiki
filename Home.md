@@ -784,173 +784,197 @@ The following Nginx modules have been added to the Open Server Panel distributio
 * `stream_realip_module`
 * `stream_ssl_preread_module`
 
+## Program configuration
 
-Program setup
-------------
-Program and module settings (global options) are set in the file `.\config\program.ini`.
+Open Server Panel and its modules store their settings in the `.\config\program.ini` file.
 
-**Attention!** To apply the changes, you need to restart the program.
+**Important:** You need to restart Open Server Panel to apply any changes.
 
-### Section `[main]` ###
-The section contains the main settings of the program.
-| Parameter | Description |
-| :---: | :--- |
-| `api_domain` | The local domain of the API and web interface.<br>If a VPN/proxy is used in the browser, then an exception for this domain must be set in the VPN/proxy settings.<br><br>Default value: `ospanel` |
-| `api_ip` | IPv4 address of the API and web interface. If a VPN/proxy is used in the browser, then an exception must be set for this IP in the VPN/proxy settings.<br><br>Default value: `127.127.127.127` |
-| `api_port` | API and Web interface port. The program will not be able to run if such a port is already in use.<br><br>Default value: `80` |
-| `clear_dns_cache` | Clear the DNS system cache when changing the HOSTS file (`on`/`off`). Disable this option only if you have manually made changes to the HOST file, cleared the DNS cache and no longer plan to make changes to the program and modules settings. You can also disable this option if you use a single domain — localhost.<br><br>Default value: `on` |
-| `lang` | The language of the program. As a value, use the name of any language file from the directory `.\system\lang`.<br><br>You can use the value `auto` (default), in this case the system language will be used (if there is such a language file). |
-| `log_max_filesize` | Maximum log size (`0` — disables the limit). The option sets limits for the following logs: program, api and mail server. If the size of any log exceeds the specified one, then the file of such a log will be automatically recreated.<br><br>The following designations are acceptable: `B` — bytes, `K` — kilobytes, `M` — megabytes, `G` — gigabytes, `T` — terabytes. To force the logs to be cleared at each start, set the value to `1` (`B` bytes are applied to numbers without symbols). |
-| `projects_search_depth` | Project search depth. The program may slow down if you increase this value and the directories listed in `projects_search_path` contain many subdirectories.<br><br>Default value: `3` |
-| `projects_search_path` | Directories where projects are searched. Use the `;` symbol to specify multiple directories. In the process of traversing subdirectories, the program skips subdirectories named `node_modules` and `vendor`.<br><br>Default value: `{root_dir}\home` |
-| `task_scheduler` | Enable/disable the built-in task scheduler.<br><br>Default value: `on` |
-| `terminal_ansi_fix` | Activation of support for ANSI color management codes in the console (`on`/`off`/`auto`). By default, the value `auto` is used:<br><br>- The fix is applied only to systems based on Windows 7, Windows 8, Windows 10 up to version 1903 (inclusive) and is not applied to newer versions of Windows, because they already have support for ANSI codes.<br>- The fix does not apply to some advanced terminal emulators, such as Windows Terminal. |
-| `update_check` | Enable update checking (Internet connection required)<br><br>Default value: `on` |
-| `use_hosts_file` | Use the HOSTS file (`on`/`off`).<br><br>If you are in an organization with strict access control to the HOSTS file, then you need to pre-configure all the modules and projects that you are going to work with, then contact the organization's administrator with a request to unlock the HOSTS file and fix its status after launching the Open Server Panel (while the program and the necessary modules are running). After the organization administrator commits changes to the HOSTS file, the option can be disabled. Never turn off `use_hosts_file` if you are not sure what you are doing.<br><br>Default value: `on` |
-| `use_win_terminal` | Enable the use of Windows Terminal. Windows Terminal must be normally installed in the system and correctly detected by the system environment.<br><br>In new versions of Windows, the Windows Terminal application can replace cmd.exe and register yourself in the system variable `%COMSPEC%`. For the program to work correctly, leave this option enabled if, regardless of the settings of this option, you always have Windows Terminal open.<br><br>**Important!** If you have new Windows Terminal instances open instead of tabs, go to its settings [Options→Launch] and set the value of the `New instance behavior` option = `Attach to the last used window`.<br><br>Default value: `off` |
+### Section `[main]`
 
-### Section `[menu]` ###
-
-The section contains the settings of the program menu.
+This section contains the main settings of Open Server Panel:
 
 | Parameter | Description |
-| :---: | :--- |
-| `do_not_group_single_item` | Do not group lists of a single element (see `show_addons_in_groups`, `show_modules_in_groups` and `show_projects_in_groups`)<br><br>Default value: `on` |
-| `show_icons` | Show icons in the program menu<br><br>Default value: `on` |
-| `show_addons` | Show the add-on menu<br><br>Default value: `on` |
-| `show_addons_in_groups` | Group add-ons in the menu<br><br>Default value: `on` |
-| `show_addons_in_submenu` | Show the add-on menu in a separate submenu<br><br>Default value: `on` |
-| `show_modules` | Show the module management menu<br><br>Default value: `on` |
-| `show_modules_in_groups` | Group modules in the menu<br><br>Default value: `on` |
-| `show_modules_in_submenu` | Display the menu of modules in a separate submenu.<br><br>Default value: `on` |
-| `show_projects` | Show the project management menu<br><br>Default value: `on` |
-| `show_projects_in_groups` | Use grouping by domain zone in the projects menu<br><br>Default value: `off` |
-| `show_projects_in_submenu` | Display the menu of projects in a separate submenu.<br><br>Default value: `off` |
-| `show_tray_icon` | Show the program icon. Disable this option if you are running the program in the [Windows Server Core environment](https://en.wikipedia.org/wiki/Server_Core) or plan to use the autorun type of the program that does not require a Windows user login (Windows Task Scheduler -> Startup when the computer boots).<br><br>Default value: `on` |
-| `show_hr_after_addons` | Show the line after the add-ons menu<br><br>Default value: `on` |
-| `show_hr_after_modules` | Show the line after the module menu<br><br>Default value: `on` |
-| `show_hr_after_projects` | Show the line after the project menu<br><br>Default value: `on` |
+|---|---|
+| `api_domain` |  Local domain for API and web interface.<br> **VPN/proxy:** Add this domain to VPN/proxy exceptions, if used.<br> **Default value:** `ospanel` |
+| `api_ip` |  IPv4 address for API and web interface.<br> **VPN/proxy:** Add this IP address to VPN/proxy exceptions, if used.<br> **Default value:** `127.127.127.127` |
+| `api_port` | Port for API and web interface. Open Server Panel will not start if this port is already in use.<br> **Default value:** `80` |
+| `clear_dns_cache` | Clear the system DNS cache when the [HOSTS](https://en.wikipedia.org/wiki/Hosts) file changes (`on`/`off`).<br> **Disabling:** Only disable this option in the following cases:<br> - You manually edited the HOSTS file, cleared the DNS cache, and are not planning to make any further changes to Open Server Panel or its modules.<br> - You are only using the `localhost` domain.<br> **Default value:** `on` |
+| `lang` | Language of the Open Server Panel interface. Use the name of any language file from the `.\system\lang` directory.<br> **`auto` value (default):** The system language will be used if the corresponding language file is available. |
+| `log_max_filesize` | Maximum log file size (0 — no limit).<br> **Log files:** program, API, mail server.<br> **File recreation:** If the log file size exceeds the specified value, the file will be recreated.<br> **Units:** `B` (bytes), `K` (kilobytes), `M` (megabytes), `G` (gigabytes), `T` (terabytes).<br> **Log cleaning on startup:** Set the value to 1 (byte) to clear logs on every startup. |
+| `projects_search_depth` | Maximum depth for project search.<br> **Performance:** Increasing this value may slow down Open Server Panel startup if the directories specified in `projects_search_path` contain many subdirectories.<br> **Default value:** `3` |
+| `projects_search_path` | Directories to search for projects. Use a semicolon (`;`) to separate multiple directories.<br>**Exclusions:** `node_modules` and `vendor` subdirectories are ignored.<br> **Default value:** `{root_dir}\home` |
+| `task_scheduler` | Enable/disable the built-in task scheduler (`on`/`off`).<br> **Default value:** `on` |
+| `terminal_ansi_fix` | Enable ANSI color code support in the console (`on`/`off`/`auto`).<br> **`auto` value (default):**<br> - Fix is applied only for Windows 7, Windows 8, Windows 10 up to version 1903 (inclusive). Newer versions of Windows already support ANSI codes.<br> - Fix is not applied for some advanced terminal emulators (e.g., Windows Terminal). |
+| `update_check` | Enable Open Server Panel update check (requires internet connection) (`on`/`off`).<br> **Default value:** `on` |
+| `use_hosts_file` | Use the [HOSTS](https://en.wikipedia.org/wiki/Hosts) file (`on`/`off`).<br> **Organizations with restricted access to HOSTS:**<br> 1. Configure all necessary modules and projects.<br> 2. Ask the administrator to unlock the HOSTS file and fix its state after starting Open Server Panel.<br> 3. After the administrator fixes the changes, you can disable this option.<br> **Important:** Do not disable `use_hosts_file` unless you are sure of your actions.<br> **Default value:** `on` |
+| `use_win_terminal` | Use Windows Terminal (`on`/`off`). Windows Terminal must be installed on the system and available through the `PATH` system variable.<br> **Windows Terminal as `cmd.exe`:** In newer versions of Windows, Windows Terminal can replace `cmd.exe` and be written to the `%COMSPEC%` system variable. In this case, leave this option enabled, even if Windows Terminal always launches instead of `cmd.exe`.<br> **New Windows Terminal instances:** If Windows Terminal opens new windows instead of tabs, change the settings: **Settings** -> **Startup** -> **New instance behavior** -> **Attach to the most recently used window**.<br> **Default value:** `off` |
 
-### Section `[projects]` ###
-The section contains global project settings. They are used if no other value is set in the project settings. These values can be overridden in the project settings file, see the file `<project>\.osp\project.ini`.
+### Section `[menu]`
 
-For more information about the parameters of this section, see [Setting up projects](https://github.com/OSPanel/OpenServerPanel/wiki#setting-up-projects).
+This section contains the settings for the Open Server Panel menu.
 
-### Section `[modules]` ###
-The section contains global module settings. They are used if the auto value is specified in the module settings (by default). These values can be redefined in the module settings file, see the file `.\config\<module_name>\<profile_name>\settings.ini`.
-
-For more information about the parameters of this section, see the section [Configuring modules](https://github.com/OSPanel/OpenServerPanel/wiki#configuring-modules).
-
-### Section `[smtp]` ###
-The section contains settings for the built-in SMTP server.
-
-| Variable | Description |
-| :---: | :--- |
-| `open_email_after_saving` | Open email messages after they are saved (you must have an email client installed, such as Microsoft Outlook).<br><br>Use this option with caution if you are testing email campaigns locally.<br><br>Default value: `off` |
-| `saved_email_extension` | File extension for saved email messages<br><br>Default value: `.eml` |
-| `smtp_port` | Port of the built-in mail server<br><br>Default value: `25` |
-| `smtp_server` | Enable/disable built-in SMTP server<br><br>Default value: `on` |
-
-### Section `[environment]` ###
-The section contains global module environment variables.<br><br>For any module, these variables can be redefined/deleted in its settings file `.\config\<module_name>\<profile_name>\settings.ini`.<br><br>To remove a variable from the environment, set an empty value or use a special filter (see `allowed_env_vars`).
-
-The following template variables are available:
-
-| Variable | Description |
-| :---: | :--- |
-| `{root_dir}` | The root directory of the program (full path) |
-| `{root_drive}` | Root directory disk |
-| `{root_path}` | The path to the root directory of the program |
-| `{terminal_codepage}` | Console encoding (see `terminal_codepage`) |
-| `{time_zone}` | Time zone in Etc/GMT format (see `time_zone`) |
-
-In addition to template variables, you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Default_values), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` etc.
-
-Setting up projects
-------------
-The project settings are set in the file `<project>\.osp\project.ini`. If the project directory contains not one, but several domains or subdomains, then add a new section with the domain or subdomain name and its settings to this file.
-
-**Attention!** To apply the changes, restart the program and, if necessary, clear the DNS cache in the browser.
-
-When changing the PHP, Nginx or Node version of the project engine using the program menu, all necessary restarts and initializations are performed automatically and restarting the program is not required in this case.
-
-**Important!** Browsers running on the Chromium engine (Chrome, Edge, Vivaldi, Yandex Browser, etc.) do not see local domains with IPv6 addresses in the absence of IPv6 access to the global Internet. To work with such domains, use the Firefox browser, or refuse to use IPv6 addresses for PHP/Nginx modules and domains.
-
-**Important!** If you use a VPN or proxy, then local domains may not be available in your browser. To access local domains, you need to add all local domains to the exceptions of your VPN client.
-
-**Important!** Never create domains whose names match the name of the module or add-on, this will disrupt the operation of the affected modules or add-ons.
-
-**Important!** Do not use `localhost` as the domain name. If it is still necessary, then set the value `127.0.0.1` as the `ip`.
-
-### Section `[domain_name]` ###
-
-The section contains the main project settings, all parameters of this section are optional. Internationalized domain names can be specified in both the regular and Punycode representation. It is forbidden to specify an IP address as a domain name, and if you need direct access to the domain by IP, then the IP address can be specified as an alias (see `aliases`).
+* **Detailed menu configuration:** For detailed customization of menu items, use the `menu.ini` file. For more information about menu customization, see [here](https://github.com/OSPanel/OpenServerPanel/wiki/Documentation#menu-customization).
 
 | Parameter | Description |
-| :---: | :--- |
-| `aliases` | Domain aliases (separated by a space). If an alias does not contain a dot `.`, then it is considered a subdomain and will be supplemented with a domain name, for example: `www->www.test.local`. You can also specify other domains as an alias, for example, when you need to use the old domain after moving the site to a new one.<br><br>**Important!** Do not use `*` as a wildcard! Aliases like `*.example.local` are not supported in Windows and will not be processed by the program.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: `www` |
-| `enabled` | Enabling/disabling domain usage<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: `on` |
-| `environment` | A list of add-ons and modules (separated by a space), among which they join the project environment when activated by the `osp project <DOMAIN>` command. The default value is `System`, which allows you to use the programs installed on the system, for example git.exe or ssh.exe. Disable `System` only if there is a conflict with the software installed in the system when working with the project environment in the console. The environments of the modules specified in `php_engine`, `nginx_engine` and `node_engine` are always connected and do not require additional indication here.<br><br>If the parameter is not specified, the global value from the main program settings is used. The default value is `System`.<br><br>The value `System` is unique and represents the original Windows system environment. |
-| `ip` | IP address of the domain. You can specify multiple IP (separated by a space) and IP in IPv6 format. If you specify multiple IP addresses, then when updating the HOSTS file the domain will be assigned the first specified IP. Do not assign the same IP address to domains with different values of `php_engine` or `nginx_engine`.<br><br>You can use an empty value, in which case the IP address will be assigned automatically.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
-| `nginx_engine` | The Nginx engine. The specified engine will be used as a web server for this domain.<br><br>If the parameter is set, then make sure that you have selected the FCGI PHP module as the PHP engine. Choose a regular PHP module (not FCGI) if you plan to use Nginx as a proxy server for Apache. If the parameter is set, but such an Nginx module does not exist (is not installed), then the domain is ignored.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
-| `node_engine` | The Node.js engine. The specified engine will be used to run Node applications of this domain. The required version of Node.js must first be installed using the NVM add-on.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
-| `php_engine` | The PHP engine. The specified engine will be used to process all PHP files of this domain. If the PHP module does not exist (is not installed), then such a domain is ignored.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
-| `project_dir` | The root directory of the project used by the command `osp project <DOMAIN>`. <br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: `{base_dir}` |
-| `project_url` | The URL that will be clicked when opening the project in the browser. Basically, this option is used to clarify the URL of the CMS administration panel so that when you open a project, you immediately get to where you need to go.<br><br>Default value: `https://{host_decoded}` |
-| `public_dir` | The public catalog of the project. Template variables can be used.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: `{base_dir}` |
-| `ssl` | Enabling/disabling the use of SSL. If SSL is disabled, then working with the domain over HTTPS will be impossible.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: `on` |
-| `ssl_cert_file` | Certificate file. Template variables can be used.<br><br>Default value: automatically generated certificate |
-| `ssl_key_file` | Key file. Template variables can be used.<br><br>Default value: automatically generated key |
-| `start_command` | The command to launch the project. For example: `nodemon app.js`<br><br>By default, the encoding 65001 (UTF-8) is used during command execution, it can be changed with the command `chcp <ENCODING>`.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
-| `terminal_codepage` | The encoding of the console when working with the project environment (for example, 65001 or 1251). If the parameter is not specified, the encoding specified for the PHP module environment will be used.<br><br>If the parameter is not specified, the global value from the main program settings is used. Default value: (empty) |
+|---|---|
+| `do_not_group_single_item` | Do not group lists containing only one item (see `show_addons_in_groups`, `show_modules_in_groups` and `show_projects_in_groups`).<br> **Default value:** `on` |
+| `show_icons` | Show icons in the Open Server Panel menu (`on`/`off`).<br> **Default value:** `on` |
+| `show_addons` | Show the Add-ons menu (`on`/`off`).<br> **Default value:** `on` |
+| `show_addons_in_groups` | Group add-ons in the menu (`on`/`off`).<br> **Default value:** `on` |
+| `show_addons_in_submenu` | Show the Add-ons menu in a separate submenu (`on`/`off`).<br> **Default value:** `on` |
+| `show_modules` | Show the Modules management menu (`on`/`off`).<br> **Default value:** `on` |
+| `show_modules_in_groups` | Group modules in the menu (`on`/`off`).<br> **Default value:** `on` |
+| `show_modules_in_submenu` | Show the Modules menu in a separate submenu (`on`/`off`).<br> **Default value:** `on` |
+| `show_projects` | Show the Projects management menu (`on`/`off`).<br> **Default value:** `on` |
+| `show_projects_in_groups` | Group projects by domain zone in the menu (`on`/`off`).<br> **Default value:** `off` |
+| `show_projects_in_submenu` | Show the Projects menu in a separate submenu (`on`/`off`).<br> **Default value:** `off` |
+| `show_tray_icon` | Show the Open Server Panel icon in the [notification area](https://en.wikipedia.org/wiki/Notification_area) (`on`/`off`).<br> **Disabling:** Disable this option if you are running Open Server Panel in [Windows Server Core](https://en.wikipedia.org/wiki/Server_Core) environment or using an autostart type that does not require a Windows user login (Windows Task Scheduler -> Start up at computer startup).<br> **Default value:** `on` |
+| `show_hr_after_addons` | Show a separator after the Add-ons menu (`on`/`off`).<br> **Default value:** `on` |
+| `show_hr_after_modules` | Show a separator after the Modules menu (`on`/`off`).<br> **Default value:** `on` |
+| `show_hr_after_projects` | Show a separator after the Projects menu (`on`/`off`).<br> **Default value:** `on` |
 
-The following template variables are available:
+### Section `[projects]`
+
+This section contains global project settings. They are applied if other values are not specified in the settings of a specific project. The values from this section can be overridden in the project configuration file (`<project>\.osp\project.ini`).
+
+* **More information about project configuration:** [https://github.com/OSPanel/OpenServerPanel/wiki/Documentation#project-configuration](https://github.com/OSPanel/OpenServerPanel/wiki/Documentation#project-configuration)
+
+### Section `[modules]`
+
+This section contains global settings for modules. They are applied if the `auto` value (default) is specified in the module settings. Values from this section can be overridden in the module configuration file (`.\config\<module_name>\<profile_name>\settings.ini`).
+
+* **More information about module configuration:** [https://github.com/OSPanel/OpenServerPanel/wiki/Documentation#module-configuration](https://github.com/OSPanel/OpenServerPanel/wiki/Documentation#module-configuration)
+
+### Section `[smtp]`
+
+This section contains settings for the built-in SMTP server.
+
+| Parameter | Description |
+|---|---|
+| `open_email_after_saving` | Open emails after saving (`on`/`off`).<br> **Important:** Use this option with caution when locally testing email sending.<br> **Default value:** `off` |
+| `saved_email_extension` | Extension of saved email files.<br> **Default value:** `.eml` |
+| `smtp_port` | Port of the built-in SMTP server.<br> **Default value:** `25` |
+| `smtp_server` | Enable/disable the built-in SMTP server (`on`/`off`).<br> **Default value:** `on` |
+
+### Section `[environment]`
+
+This section contains global environment variables for modules.
+
+* **Overriding/removing:** For each module, these variables can be overridden or removed in its settings file (`.\config\<module_name>\<profile_name>\settings.ini`).
+* **Removing a variable:** Set an empty value or use a special filter (see `allowed_env_vars`).
+
+### Template variables
 
 | Variable | Description |
-| :---: | :--- |
-| `{base_dir}` | The root directory of the project (the location of the service directory .osp) |
-| `{host}` | Domain name (Punycode format is used for internationalized domains) |
-| `{host_decoded}` | Domain display name (Punycode format is not used for internationalized domains) |
-| `{root_dir}` | The root directory of the program (full path) |
-| `{root_drive}` | Root directory disk |
-| `{root_path}` | The path to the root directory of the program |
+|---|---|
+| `{root_dir}` | Open Server Panel root directory (full path) |
+| `{root_drive}` | Root directory drive |
+| `{root_path}` | Path to Open Server Panel root directory |
+| `{terminal_codepage}` | Console codepage (see `terminal_codepage`) |
+| `{time_zone}` | Time zone in `Etc/GMT` format (see `time_zone`) |
 
-### Manual configuration ###
+In addition to template variables, you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Windows), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
-By default, the Open Server Panel uses a universal domain configuration, for Apache modules this configuration is set using a macro in the httpd.conf template, and for Nginx modules in the virtual_*_host.conf files, which are located in the conf folder of the module.
+## Project configuration
 
-**Method 1 (configuration addition)**
+### Configuration file
 
-To create your own domain configuration inside an automatically configured block `<VirtualHost>` (Apache) or `Server{}` (Nginx), follow these steps:
+Project settings are stored in the `<project>\.osp\project.ini` file.
 
-1. Create a directory `<project>\.osp\Apache` or `<project>\.osp\Nginx` and in it create a file `<domain_name>.conf` with the name of the domain whose configuration you are going to add.<br>For example: `<project>\.osp\Apache\example.local.conf`<br>For internationalized domains, the Punycode format should be used in the file name!
-2. Add entries describing the domain configuration to the created file.
-3. Restart the program.
+* **Multiple domains/subdomains:** If a project contains multiple domains or subdomains, add a separate section for each in the `project.ini` file.
 
-This is the recommended method that allows you to use your own domain configuration without having to configure the basic host parameters in detail. When creating a configuration in this way, keep in mind that you are already inside the `<VirtualHost>` (Apache) or `Server{}` (Nginx) block, and all the main host parameters are already automatically set.
+**Important:**
 
-**Method 2 (configuration replacement)**
+* **Applying changes:** Restart Open Server Panel to apply changes. If necessary, clear your browser's DNS cache.
+* **Switching PHP/Nginx/Node.js versions:** Restarting Open Server Panel is not required when changing the PHP, Nginx, or Node.js version through the program menu. All necessary restarts and initializations are performed automatically.
+* **Chromium-based browsers and IPv6:** Chromium-based browsers (Chrome, Edge, Vivaldi, Yandex.Browser, etc.) cannot see local domains with IPv6 addresses without IPv6 internet access. To work with such domains, use Firefox or disable IPv6 for PHP/Nginx modules and domains.
+* **VPN and proxy:** Local domains may be unavailable when using VPN or proxy. Add all local domains to VPN/proxy exceptions.
+* **Name conflicts:** Do not create domains with names that match the names of modules or add-ons.
+* **`localhost`:** Do not use `localhost` as a domain name. If this is absolutely necessary, specify `127.0.0.1` as the domain's `ip`.
 
-To create your own block `<VirtualHost>` (Apache) or `Server{}` (Nginx), follow these steps:
+### Section `[domain_name]`
 
-1. Create a directory `<project>\.osp\Apache` or `<project>\.osp\Nginx` and in it create a file `<domain_name>.conf` with the name of the domain whose configuration you are going to replace with your own.<br>For example: `<project>\.osp\Apache\example.local.conf`<br>For internationalized domains, the Punycode format should be used in the file name!
-2. Add the `<VirtualHost>` (Apache) or `Server{}` (Nginx) block describing the domain configuration in its entirety to the created file.
-3. Add the necessary service blocks "Listen ..." to the httpd.conf template if your project uses non-standard IP addresses.
-4. Restart the program.
+This section contains the main project settings. All parameters are optional.
 
-This is not a recommended way to create your own domain configuration. It involves creating a domain configuration from scratch and requires advanced Apache/Nginx and Open Server Panel configuration skills from the user.
+* **Internationalized domains:** Both regular and Punycode representations are allowed.
+* **IP addresses as domain names:** Using an IP address as a domain name is prohibited. For direct access to a domain by IP, use aliases.
 
-### Other features ###
+| Parameter | Description |
+|---|---|
+| `aliases` | Domain aliases (space-separated).<br> **Subdomains:** Aliases without a dot (`.`) are considered subdomains and are appended with the domain name (for example, `www` -> `www.test.local`).<br> **Other domains:** You can use other domains as aliases (for example, when moving a site to a new domain).<br> **Important:** Do not use `*` as a wildcard character. Aliases like `*.example.local` are not supported in Windows.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** `www` |
+| `enabled` | Enable/disable the project (`on`/`off`).<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** `on` |
+| `environment` | A list of add-ons and modules (space-separated), whose environments are appended to the project environment when it is activated with the `osp project <DOMAIN>` command.<br> **`System` (default):** Allows you to use programs installed on the system (for example, `git.exe` or `ssh.exe`). Only disable `System` if there are conflicts with system software.<br> **PHP/Nginx/Node.js modules:** The environments of these modules are always connected (if set for the domain) and do not need to be specified in this parameter.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** `System` |
+| `ip` | IP address of the domain.<br> **Multiple IP addresses:** You can specify multiple IP addresses (space-separated) and use IPv6. When updating the HOSTS file, the first specified IP will be assigned to the domain.<br> **Important:** Do not assign the same IP address to domains with different values for `php_engine` or `nginx_engine`.<br> **Automatic assignment:** Leave the value blank for automatic IP address assignment.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** (empty) |
+| `nginx_engine` | The Nginx engine used as a web server for this domain.<br> **FCGI:** When using `nginx_engine`, select the FCGI PHP module.<br> **Proxy server:** Select a regular PHP module (not FCGI) if Nginx is used as a proxy server for Apache.<br> **Non-existent module:** If the specified Nginx module is not installed, the domain will be ignored.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** (empty) |
+| `node_engine` | The Node.js engine used to run Node.js applications for this domain.<br> **Node.js installation:** First install the required version of Node.js using the NVM add-on.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** (empty) |
+| `php_engine` | The PHP engine used to process PHP files for this domain.<br> **Non-existent module:** If the specified PHP module is not installed, the domain will be ignored.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** (empty) |
+| `project_dir` | The project's root directory, used by the `osp project <DOMAIN>` command.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** `{base_dir}` |
+| `project_url` | The URL opened when selecting the **Open project in browser** item in the Open Server Panel menu.<br> **Admin panel:** Use this parameter to specify the URL of the CMS admin panel.<br> **Default value:** `https://{host_decoded}` |
+| `public_dir` | The project's public directory. Template variables can be used.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** `{base_dir}` |
+| `ssl` | Enable/disable SSL (`on`/`off`). If SSL is disabled, working with the domain over HTTPS will not be possible.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** `on` |
+| `ssl_cert_file` | Certificate file. Template variables can be used.<br> **Default value:** automatically generated certificate |
+| `ssl_key_file` | Key file. Template variables can be used.<br> **Default value:** automatically generated key |
+| `start_command` | Project start command (for example, `nodemon app.js`).<br> **Encoding:** By default, encoding 65001 (UTF-8) is used. You can change the encoding with the command `chcp <CODEPAGE>`.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** (empty) |
+| `terminal_codepage` | Console codepage when working with the project environment (for example, `65001` or `1251`). If the parameter is not set locally and globally, the codepage set for the PHP module environment will be used.<br> **Inheritance:** If the parameter is not set locally, the global value from the main Open Server Panel settings is used.<br> **Default value:** (empty) |
 
-In the catalog `.osp` of your project, you can create a subdirectory `.osp\bin` and place your service routines in it. This directory will be added to the PATH variable when the project environment is activated by the `project ...` command. The base and public directory of the project are added to the PATH variable when the project environment is activated by the `project' command...`always.
+#### Template variables
 
-The project can complement the menu and language constants of the program. You can study an example of such use using the example of the full-example.local project, which is available by default after installing the Open Server Panel.
+| Variable | Description |
+|---|---|
+| `{base_dir}` | The project's root directory (where the `.osp` directory is located) |
+| `{host}` | Domain name (Punycode is used for internationalized domains) |
+| `{host_decoded}` | Displayed domain name (without Punycode) |
+| `{root_dir}` | Open Server Panel root directory (full path) |
+| `{root_drive}` | Root directory drive |
+| `{root_path}` | Path to Open Server Panel root directory |
 
-For some routines, you may need to customize the project environment variables. To do this, you can create and use the `.osp\env.ini` file. An example of filling it out:
+### Manual configuration setup
 
-```
+#### Universal configuration
+
+Open Server Panel uses a universal domain configuration.
+
+* **Apache:** Configuration is set using a macro in the `httpd.conf` template.
+* **Nginx:** Configuration is set in the `virtual_*_host.conf` files located in the module's `conf` directory.
+
+#### Method 1. Configuration addition
+
+To add your own domain configuration inside the automatically configured `<VirtualHost>` (Apache) or `Server{}` (Nginx) block:
+
+1. **Create a directory and a file:** Create a `<project>\.osp\Apache` or `<project>\.osp\Nginx` directory and a `<domain_name>.conf` file in this directory.
+    * **Example:** `<project>\.osp\Apache\example.local.conf`
+    * **Punycode:** Use Punycode for internationalized domains.
+2. **Add configuration:** Add the necessary directives to the created file.
+3. **Restart Open Server Panel.**
+
+**Recommendation:** This method allows you to use your own configuration without having to configure the host parameters in detail. Keep in mind that you are already inside the `<VirtualHost>` (Apache) or `Server{}` (Nginx) block, and the main host parameters are already set.
+
+#### Method 2. Configuration replacement
+
+To create your own `<VirtualHost>` (Apache) or `Server{}` (Nginx) block:
+
+1. **Create a directory and a file:** Create a `<project>\.osp\Apache` or `<project>\.osp\Nginx` directory and a `<domain_name>.conf` file in this directory.
+    * **Example:** `<project>\.osp\Apache\example.local.conf`
+    * **Punycode:** Use Punycode for internationalized domains.
+2. **Add the configuration block:** Add the `<VirtualHost>` (Apache) or `Server{}` (Nginx) block with the full domain configuration to the created file.
+3. **Restart Open Server Panel.**
+
+**Important:** This method requires advanced knowledge of Apache/Nginx and Open Server Panel.
+
+### Other features
+
+* **Directory `.\osp\bin`:** Create a `.osp\bin` directory in the project directory to store utility scripts. This directory will be added to the `PATH` variable when activating the project environment. The project's base and public directories are always added to `PATH`.
+* **Additional menu items and language constants:** A project can add items to the Open Server Panel menu and define its own language constants. You can find an example in the `full-example.local` project, available after installing Open Server Panel.
+
+#### Setting environment variables
+
+To configure project environment variables, create a `.osp\env.ini` file.
+
+**Example:**
+
+```ini
 [full-example.local]
-
 ANY_VALUE = SOMETHING
 ```
 
