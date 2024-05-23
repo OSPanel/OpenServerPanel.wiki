@@ -978,317 +978,381 @@ To configure project environment variables, create a `.osp\env.ini` file.
 ANY_VALUE = SOMETHING
 ```
 
-Menu settings
-------------
+## Menu configuration
 
-Using the program menu, you can perform some of the basic settings (selecting the PHP version, selecting a profile, etc.) and commands (restarting modules, launching shell, etc.).
+The Open Server Panel menu provides access to basic settings (choosing a PHP version, choosing a profile, etc.) and commands (restarting modules, launching a shell, etc.).
 
-**Attention!** Along with changing the current PHP version of the domain or the current settings profile of the module, the affected modules are automatically initialized or restarted using the menu! Keep this in mind if any long-term operation is being performed on the server at the time of changing the settings.
+**Important:**
 
-The menu configuration is located in the file `.\config\menu.ini`, you can also create additional menu items there. To create a new menu item, add a new section with the name of the item and its settings to this file. To apply the changes, you need to restart the program.
+* **Automatic initialization/restart:** When changing the PHP version of a project or the profile of a module's settings through the menu, the affected modules will be automatically initialized or restarted. Consider this when performing lengthy operations on the server.
 
-### Section `[ID]` ###
-The section contains the settings of the menu item, all the parameters of this section are optional. Any unique value must be set as the section ID. The menu items are sorted in the same order as the sections describing them in the `.\config\menu.ini` file.
+The menu configuration is stored in the `.\config\menu.ini` file. You can also create additional menu items in this file. Restart Open Server Panel to apply the changes.
 
-**Important!** Do not use the same IDs in the names of sections, this will lead to incorrect operation of the menu!
+To create a new menu item, add a new section to the `menu.ini` file.
+
+### Section `[ID]`
+
+This section contains the settings for the menu item. All parameters are optional.
+
+* **ID:** Unique identifier of the section.
+* **Sorting order:** Menu items are sorted in the same order as the corresponding sections are located in the `menu.ini` file.
+
+**Important:** Do not use the same ID for different sections.
 
 | Parameter | Description |
-| :---: | :--- |
-| `caption` | The text of the menu item. You can use language constants in the text, for example: `{lang_xxx}`.<br><br>Default value: (empty) |
-| `category` | The category of the menu item. You can use language constants in the category name, for example: `{lang_xxx}`. Along with the category, you can specify a subcategory with a nesting level of no more than one, for example: `My Bookmarks\Work`. If the category is not specified, the item will be created at the root of the menu.<br><br>You can also use special values as a category: `projects`, `modules`, `addons` and `projects\<domain name>`, `modules\<module_name>`, `addons\<addon_name>`. In the first case, the item will be added to the menu of actions on projects, modules or add-ons, and in the second there, but only for a specific project, module or add-on.<br><br>Default value: (empty) |
-| `command` | The command that will be executed when this menu item is selected. If the command is not specified, the menu item will be ignored.<br><br>Default value: (empty) |
-| `enabled` | Display this menu item or not.<br><br>Default value: `on` |
-| `hide` | Hide the window of the called application.<br><br>The option affects only the called subroutine and does not affect new processes created by the called subroutine in any way.<br><br>Default value: `off` |
-| `hr_after` | Horizontal separator under the menu item.<br><br>Default value: `off` |
-| `hr_before` | Horizontal separator in front of the menu item.<br><br>Default value: `off` |
-| `icon` | The name of the icon from the Font Awesome Free (Solid/Regular/Brands) set<br><br>Default value: (empty) |
-| `need_category` | Show the menu item only for those modules or addons that correspond to a given category (MySQL, PHP, etc.), do not confuse it with the category of the menu item. This option only works for the `modules`, `addons`, `modules\<module_name>`, `addons\<addon_name>` menu categories.<br><br>Default value: (empty) |
-| `need_module_shell` | Show the menu item only when the presence of the shell/cli shell of the module designated in the parent menu item, corresponds to the value of the option. This option only works for the `modules` or `modules\<module_name>` categories.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
-| `need_state` | Show the menu item only when the module indicated in the parent menu item is in the desired state. This option only works for the `modules` or `modules\<module_name>` categories.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
-| `need_start_command` | Show the menu item only when the project settings have a command to launch it (see `start_command`). This option only works for the `projects` or `projects\<domain name>` categories.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
-| `need_use_win_terminal` | Show the menu item only when the `use_win_terminal` option in the program settings is in the desired state.<br><br>Default value: (empty)<br>Acceptable values: `on` `off` |
-| `work_directory` | The working directory where the command will be executed (see `command`).<br><br>**Attention!** During execution of some commands (for example, `osp project ...`) the current directory may change and not match the starting working directory, which is specified in the `work_directory`.<br><br>Default value: `{root_dir}` |
+|---|---|
+| `caption` | The text of the menu item. You can use language constants (for example, `{lang_xxx}`).<br> **Default value:** (empty) |
+| `category` | Category of the menu item. You can use language constants (for example, `{lang_xxx}`).<br> **Subcategories:** One level of nesting is allowed (for example, `My Bookmarks\Work`).<br> **Menu root:** If no category is specified, the item will be created in the menu root.<br> **Special values:**<br> - `projects`, `modules`, `addons`: The item will be added to the action menu for projects, modules, or add-ons.<br> - `projects\<domain_name>`, `modules\<module_name>`, `addons\<addon_name>`: The item will be added to the action menu for a specific project, module, or add-on.<br> **Default value:** (empty) |
+| `command` | The command to execute when selecting this menu item. If no command is specified, the menu item will be ignored.<br> **Default value:** (empty) |
+| `enabled` | Show the menu item (`on`/`off`).<br> **Default value:** `on` |
+| `hide` | Hide the window of the called application (`on`/`off`).<br> **Note:** This option only affects the called subroutine and does not affect new processes created by this subroutine.<br> **Default value:** `off` |
+| `hr_after` | Display a separator below the menu item (`on`/`off`).<br> **Default value:** `off` |
+| `hr_before` | Display a separator above the menu item (`on`/`off`).<br> **Default value:** `off` |
+| `icon` | Icon name from the Font Awesome Free (Solid/Regular/Brands) set.<br> **Default value:** (empty) |
+| `need_category` | Show the menu item only for modules or add-ons belonging to the specified category (MySQL, PHP, etc.). Not to be confused with the menu item category.<br> **Supported categories:** `modules`, `addons`, `modules\<module_name>`, `addons\<addon_name>`.<br> **Default value:** (empty) |
+| `need_module_shell` | Show the menu item only if the module specified in the parent menu item has/doesn't have a shell/cli shell.<br> **Supported categories:** `modules`, `modules\<module_name>`.<br> **Default value:** (empty)<br> **Allowed values:** `on`, `off` |
+| `need_state` | Show the menu item only when the module specified in the parent menu item is in the desired state (enabled/disabled).<br> **Supported categories:** `modules`, `modules\<module_name>`.<br> **Default value:** (empty)<br> **Allowed values:** `on`, `off` |
+| `need_start_command` | Show the menu item only if a start command is specified in the project settings (see `start_command`).<br> **Supported categories:** `projects`, `projects\<domain_name>`.<br> **Default value:** (empty)<br> **Allowed values:** `on`, `off` |
+| `need_use_win_terminal` | Show the menu item only when the `use_win_terminal` option is enabled/disabled in the Open Server Panel settings.<br> **Default value:** (empty)<br> **Allowed values:** `on`, `off` |
+| `work_directory` | Working directory to execute the command (see `command`).<br> **Important:** The current directory may change during the execution of some commands (for example, `osp project ...`) and may not match the initial working directory.<br> **Default value:** `{root_dir}` |
 
-The following template variables are available for the `command` and `work_directory` parameters:
+#### Template variables
+
+The following template variables can be used in the `command` and `work_directory` parameters:
 
 | Variable | Description |
-| :---: | :--- |
-| `{root_dir}` | The root directory of the program (full path) |
-| `{root_drive}` | Root directory disk |
-| `{root_path}` | The path to the root directory of the program |
-| `{web_panel_url}` | URL of the web interface |
-| **Special variables** | Available only when the section name starts with `projects` or `projects\<domain_name>` |
-| `{base_dir}` | Project base dir |
-| `{host}` | Domain name (Punycode format is used for internationalized domains) |
-| `{host_decoded}` | Domain display name (Punycode format is not used for internationalized domains) |
-| `{nginx_engine}` | Project Nginx engine |
-| `{node_engine}` | Project Node engine |
-| `{php_engine}` | Project PHP engine |
-| `{project_dir}` | The root directory of the project |
+|---|---|
+| `{root_dir}` | Open Server Panel root directory (full path) |
+| `{root_drive}` | Root directory drive |
+| `{root_path}` | Path to Open Server Panel root directory |
+| `{web_panel_url}` | Web interface URL |
+| **Special variables** | **(only for `projects` and `projects\<domain_name>`)** |
+| `{base_dir}` | Project base directory |
+| `{host}` | Domain name (Punycode) |
+| `{host_decoded}` | Displayed domain name (without Punycode) |
+| `{nginx_engine}` | Nginx engine |
+| `{node_engine}` | Node.js engine |
+| `{php_engine}` | PHP engine |
+| `{project_dir}` | Project root directory |
 | `{project_url}` | Project URL |
 | `{public_dir}` | Project public directory |
 | `{start_command}` | Project start command (if configured) |
-| `{terminal_codepage}` | Console encoding (see `terminal_codepage`) |
-| **Special variables** | Available only for categories `addons` or `addons\<addon_name>` |
+| `{terminal_codepage}` | Console codepage (see `terminal_codepage`) |
+| **Special variables** | **(only for `addons` and `addons\<addon_name>`)** |
 | `{addon_name}` | Add-on name |
-| `{terminal_codepage}` | Console encoding (see `terminal_codepage`) |
-| **Special variables** | Available only for the categories `modules` or `modules\<module_name>` |
-| `{ip}` | IP address of the module |
-| `{log_level}` | Value of the error logging level |
+| `{terminal_codepage}` | Console codepage (see `terminal_codepage`) |
+| **Special variables** | **(only for `modules` and `modules\<module_name>`)** |
+| `{ip}` | Module IP address |
+| `{log_level}` | Error logging level |
 | `{module_name}` | Module name |
 | `{port}` | Module port |
 | `{profile_name}` | Name of the current module settings profile |
-| `{query_log_level}` | The value of the query logging level |
-| `{shell_command}` | The command to run the shell/cli of the module shell (if configured) |
-| `{terminal_codepage}` | Console encoding (see `terminal_codepage`) |
+| `{query_log_level}` | Query logging level |
+| `{shell_command}` | Command to launch the module's shell/cli shell (if configured) |
+| `{terminal_codepage}` | Console codepage (see `terminal_codepage`) |
 | `{time_zone}` | Time zone |
 
-In addition to template variables for the `command` and `work_directory` parameters you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Default_values), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` etc.
+In addition to template variables, you can use [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Windows), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
-### Usage examples ###
+### Examples of use
 
-```
+```ini
 [21]
-
-caption              = Open in PhpStorm
-category             = projects
-command              = "%COMSPEC%" /c "osp project {host_decoded} & start "" "C:\Program Files\JetBrains\PhpStorm 2018.2\bin\phpstorm64.exe" "{project_dir}""
-hide                 = on
-icon                 = code
+caption  = Open in PhpStorm
+category = projects
+command  = "%COMSPEC%" /c "osp project {host_decoded} & start "" "C:\Program Files\JetBrains\PhpStorm 2018.2\bin\phpstorm64.exe" "{project_dir}""
+hide     = on
+icon     = code
 
 [22]
-
-caption              = Google
-category             = My Bookmarks\Search
-command              = "%COMSPEC%" /c "start "" "https://google.com""
-hide                 = on
-icon                 = bookmark
+caption  = Google
+category = My Bookmarks\Search Engines
+command  = "%COMSPEC%" /c "start "" "https://google.com""
+hide     = on
+icon     = bookmark
 ```
 
-Options: `/c` — run Command and then terminate, `/k` — run Command and then remain open, at the CMD prompt.
+**`cmd.exe` options:**
 
-Configuring modules
-------------
-The settings of any of the modules in the Open Server Panel are set in the file `.\config\<module name>\<profile name>\settings.ini`. By default, the `default` profile is used. You can change the active profile of the module using the program menu.<br><br>A backup copy of the original settings and the original module configuration files is stored in the `.\modules\<module name>\ospanel_data\default`. A backup copy of the original module data files (if the module is supplied with initial data) is located in the directory `.\modules\<module name>\ospanel_data\default_data`. In the future, all this data will be used in the control panel of the program for the function of restoring the original configuration of the module.
+* `/c`: Execute the command and close the terminal.
+* `/k`: Execute the command and leave the terminal open.
 
-You can create additional module settings profiles yourself. To create a new profile, for example `MyProfile`, it is enough to create a copy of any existing profile of the selected module, for example by copying the directory of the original profile `.\config\<module_name>\Default` to `.\config\<module_name>\MyProfile`. If the module works with data in the `.\data` directory, then you will need to create a directory with data for the new profile, for example by copying the directory of the original profile `.\data\<module_name>\Default` to `.\data\<module_name>\MyProfile`. Instead of copying an existing profile, you can also use the original module settings and data storage (`.\modules\<module_name>\ospanel_data\default` and`.\modules\<module_name>\ospanel_data\default_data` respectively).
+## Module configuration
 
-**Attention!** To apply the changes to the module settings, you must restart the Open Server Panel. To apply changes to the module configuration templates, it is enough to restart or reinitialize it.
-<br><br>**Important!** Do not edit the module's basic settings file `.\config\<module_name>\module.ini`. The process of working with it is fully automated and does not require user intervention.
+The settings for each module are stored in the `.\config\<module_name>\<profile_name>\settings.ini` file.
 
-### Section `[main]` ###
-The section contains the basic settings of the module, all parameters of this section are optional.
+* **Default profile:** `default`.
+* **Changing profile:** The active profile can be changed through the Open Server Panel menu.
+* **Backups:**
+    * Original settings and configuration files: `.\modules\<module_name>\ospanel_data\default`.
+    * Original data files (if any): `.\modules\<module_name>\ospanel_data\default_data`.
+    * **Future functionality:** This data will be used to restore the original module configuration in the control panel.
+
+**Important:**
+
+* **Applying settings changes:** Restart Open Server Panel.
+* **Applying changes to templates:** Restart or reinitialize the module.
+* **Do not edit the `.\config\<module_name>\module.ini` file:** This file is managed automatically.
+
+### Creating additional profiles
+
+To create a new settings profile:
+
+1. **Copy an existing profile:** Copy the directory of an existing profile (for example, `.\config\<module_name>\Default`) to a new directory (for example, `.\config\<module_name>\MyProfile`).
+2. **Copy data (if any):** If the module uses data from the `.\data` directory, copy the data directory of the existing profile (for example, `.\data\<module_name>\Default`) to a new directory (for example, `.\data\<module_name>\MyProfile`).
+3. **Using original settings and data:** Instead of copying an existing profile, you can use the original settings and data of the module from the `.\modules\<module_name>\ospanel_data\default` and `.\modules\<module_name>\ospanel_data\default_data` directories, respectively.
+
+* **Allowed characters in the profile name:** `A-Za-z0-9-+_.`
+* **Advantages of additional profiles:**
+    * Testing new configurations
+    * Experimenting with settings
+
+### Section `[main]`
+
+This section contains the main settings of the module. All parameters are optional.
 
 | Parameter | Description |
-| :---: | :--- |
-| `ip` | IP address of the module. You can specify multiple IP (separated by a space) and IP in IPv6 format in cases when the module supports it. If you specify multiple IP addresses, then when updating the HOSTS file the first specified IP will be used as the IP for the module name. The IP setting is ignored for DNS modules. |
-| `port` | Module port. The port setting is ignored for modules of the PHP, Nginx and DNS classes. |
-| `clean_directories` | Directories to be cleaned before starting the module (separated by a space). For example: cache, temporary files, and the like. Template variables can be used. |
-| `log_directory` | A directory for storing the module's own logs. If the directory does not exist, it will be created during the module startup. Template variables can be used. |
-| `log_level_values` | Available logging levels (takes different values and is not supported by all modules) |
-| `log_level` | Logging level (must be equal to any value from `log_level_values`) |
-| `query_log_values` | Available query logging levels (takes different values and is not supported by all modules) |
-| `query_log_level` | Query logging level (must be equal to any value from `query_log_values`) |
-| `shell_command` | The command to launch the SHELL shell or the CLI interface of the module. Template variables can be used. |
-| `ssl_auto_cert` | Automatic generation and use of SSL certificate files. The value of the option is always `off` if no IP address is set for the module. The domain and IP address(s) of the module are registered in the certificate.<br><br>If your browser does not use the Windows Certificate Store (for example, Firefox browser), then you need to import it into the browser yourself (for Firefox: Settings->Certificates->View certificates...-> "Certificate Authorities" tab->Import...) the root certificate of the program: `data\ssl\root\cert.crt`. Do not forget to do a similar import after each re-creation of the root certificate with the command `osp cacert init`.<br><br>**Important!** If this option is disabled, you will need to reconfigure the module configs yourself (disable SSL or specify your keys and certificates), otherwise the module may stop running or work correctly. |
-| `start_command` | The command to start the module. Template variables can be used. |
-| `start_directory` | The module startup directory (the directory must exist). Template variables can be used. |
-| `work_directories` | Directories required for the module to work (separated by a space). If the directory does not exist, it will be created during the module startup. Template variables can be used. |
-| `used_addons_environment` | A list of add-ons (separated by a space) whose environments, if any, are transparently attached to the module environment. Keep in mind that the information indicators in the console do not report such additional environments that are used by the module. Do not use this option if you do not clearly understand exactly what you are doing. |
-| `allowed_system_env_vars` | List of Windows environment variables (separated by a space) transmitted to the module environment. The white list of variables is necessary to filter the working environment of modules from the environment of similar software installed in the system.<br><br>Make changes to this list only if you know exactly what you are doing, because this may disrupt the normal operation of the modules.<br><br>You can use the value `auto`, in this case the global value from the main program settings will be used. |
-| `log_max_filesize` | Maximum log size (`0` — disables the limit). If the size of any log exceeds the specified one, its log file will be recreated when the module is started again.<br><br>You can use the value `auto`, in this case the global value from the main program settings will be used.<br><br>The following designations are acceptable: `B` — bytes, `K` — kilobytes, `M` — megabytes, `G` — gigabytes, `T` — terabytes. To force the logs to be cleared at each start, set the value to `1` (`B` bytes are applied to numbers without symbols). |
-| `log_write_title` | Add a header to the module log at each startup (`on`/`off`). It is useful for visual differentiation of work sessions if automatic clearing of the module log is not used.<br><br>You can use the value `auto`, in this case the global value from the main program settings will be used. |
-| `max_probation_fails` | The maximum number of consecutive (consecutive) failures of the trial period, after which the module will enter the "Error" state (see probation).<br><br>You can use the value `auto`, in this case the global value from the main program settings will be used. |
-| `max_shutdown_time` | Maximum module shutdown time (`0` — disables the limit). If the workflow of the module did not have time to complete its work within the specified time, then upon completion of the wait, it will be forcibly stopped (terminated). It is unacceptable to set the value to less than 30 seconds. (a lower value other than zero will not be used by the program).<br><br>You should not set this limit if you do not know exactly what you are doing, because premature forced shutdown of the module workflow can lead to various problems (database corruption, incomplete logging, etc.).<br><br>You can use the value `auto`, in this case the global value from the main program settings will be used.<br><br>It is permissible to use the following notation: `s` — seconds, `m` — minutes, `h` — hours, `d` — days (`s` — seconds are applied to numbers without notation). |
-| `probation` | The time of checking the module's operability (trial period). The countdown starts from the moment the module workflow is successfully started.<br><br>If, during the trial period, the module workflow unexpectedly terminated its work, it will not be automatically restarted and the module will enter the "Error" state, waiting for additional actions from the user (for example, correcting configuration files). The "Error" status will also be set if the process being started could not start at the system level.<br><br>The value `0` completely disables the trial period, in case of an unexpected shutdown, the process will always restart automatically, in case of a cyclic failure — indefinitely. It is not recommended to set the value to `0` or to set the verification period too short (less than 30 seconds).<br><br>You can use the value `auto`, in this case the global value from the main program settings will be used.<br><br>It is permissible to use the following notation: `s` — seconds, `m` — minutes, `h` — hours, `d` — days (`s` — seconds are applied to numbers without notation). |
-| `silent_mode` | Quiet operation mode (`on`/`off`). Pop-up error messages generated by the Windows Error Reporting service or the module itself are not displayed in this mode. Disable this mode only when you need to deal with problems in the module, the rest of the time it should be constantly on.<br><br>You can use the value `auto`, in this case the global value from the main program settings will be used. |
-| `terminal_codepage` | Encoding of the console when working with the module environment. You can use special values `system` (system encoding) or `auto` (global value from the main program settings).<br><br>If you set an empty value or do not set it at all, then the encoding in the console will not change when the module environment or its SHELL shell is activated (the current active encoding is used). |
-| `time_zone` | Time zone (time zone). As the value of this parameter, you must specify the time zone in the Etc/GMT format (for example: `Etc/GMT-3`). You can use special values `system` (system time zone) or `auto` (global value from the main program settings).<br><br>**Attention!** The Etc/GMT format differs from UTC in reverse order, for example: `Etc/GMT-3`=`UTC/GMT+3`=`UTC+03:00`=`Europe/Moscow`. |
+|---|---|
+| `ip` | IP address of the module.<br> **Multiple IP addresses:** You can specify multiple IP addresses (space-separated) and use IPv6 if the module supports it. When updating the [HOSTS](https://en.wikipedia.org/wiki/Hosts) file, the first IP address specified will be used.<br> **DNS:** This parameter is ignored for DNS modules. |
+| `port` | Port of the module.<br> **PHP/Nginx/DNS:** This parameter is ignored for PHP, Nginx, and DNS modules. |
+| `clean_directories` | Directories to be cleared before starting the module (space-separated). For example: cache, temporary files, etc. Template variables can be used. |
+| `log_directory` | Directory for storing module logs. Created automatically if it doesn't exist. Template variables can be used. |
+| `log_level_values` | Available logging levels (not supported by all modules). |
+| `log_level` | Logging level (value from `log_level_values`). |
+| `query_log_values` | Available query logging levels (not supported by all modules). |
+| `query_log_level` | Query logging level (value from `query_log_values`). |
+| `shell_command` | Command to launch the module's shell/cli shell. Template variables can be used. |
+| `ssl_auto_cert` | Automatic generation and use of SSL certificate (`on`/`off`).<br> **Disabling:**<br> - This parameter is always set to `off` if the module's IP address is not specified.<br> - When disabling this parameter, you must manually configure the module's SSL settings (disable SSL or specify your own keys and certificates).<br> - **Browsers without Windows Certificate Store (e.g., Firefox):** Import the Open Server Panel root certificate (`data\ssl\root\cert.crt`) into the browser. Repeat the import after each regeneration of the root certificate with the command `osp cacert init`. |
+| `start_command` | Command to start the module. Template variables can be used. |
+| `start_directory` | Module start directory (must exist). Template variables can be used. |
+| `work_directories` | Directories required for the module to work (space-separated). Created automatically if they don't exist. Template variables can be used. |
+| `used_addons_environment` | List of add-ons (space-separated) whose environments (if any) are appended to the module's environment. Information indicators in the console do not display these additional environments.<br> **Important:** Use this option only if you fully understand its purpose. |
+| `allowed_system_env_vars` | List of Windows environment variables (space-separated) passed to the module's environment.<br> **Purpose:** Filtering the module's working environment from the environment of similar software installed on the system.<br> **Important:** Only modify this list if you fully understand the consequences.<br> **`auto` value (default):** The global value from the main Open Server Panel settings is used. |
+| `log_max_filesize` | Maximum log file size (0 — no limit).<br> **File recreation:** When the specified size is exceeded, the log file will be recreated on the next module startup.<br> **`auto` value (default):** The global value from the main Open Server Panel settings is used.<br> **Units:** `B` (bytes), `K` (kilobytes), `M` (megabytes), `G` (gigabytes), `T` (terabytes).<br> **Log cleaning on startup:** Set the value to 1 (byte) to clear logs on every module startup. |
+| `log_write_title` | Add a header to the log file each time the module is started (`on`/`off`). Useful for separating work sessions if automatic log cleaning is disabled.<br> **`auto` value (default):** The global value from the main Open Server Panel settings is used. |
+| `max_probation_fails` | Maximum number of consecutive (in a row) unsuccessful module starts (see `probation`), after which the module will go into the "Error" state.<br> **`auto` value (default):** The global value from the main Open Server Panel settings is used. |
+| `max_shutdown_time` | Maximum module shutdown time (0 — no limit).<br> **Forced shutdown:** If the module does not shut down within the specified time, it will be forcibly terminated.<br> **Minimum value:** 30 seconds.<br> **Important:** Do not set this limit without fully understanding the consequences. Premature termination of the module can lead to problems (data corruption, incomplete log writing, etc.).<br> **`auto` value (default):** The global value from the main Open Server Panel settings is used.<br> **Units:** `s` (seconds), `m` (minutes), `h` (hours), `d` (days). |
+| `probation` | Module health check time (probation period).<br> **Countdown start:** From the moment the module starts successfully.<br> **"Error" state:** If the module terminates unexpectedly during the probation period, it will not be restarted and will go into the "Error" state. This state is also set if the module cannot start at the system level.<br> **Disabling:** A value of 0 disables the probation period. The module will always be restarted on failure.<br> **Recommendations:** It is not recommended to set a value of 0 or a very short check period (less than 30 seconds).<br> **`auto` value (default):** The global value from the main Open Server Panel settings is used.<br> **Units:** `s` (seconds), `m` (minutes), `h` (hours), `d` (days). |
+| `silent_mode` | Silent mode (`on`/`off`). This mode disables pop-up error messages from the Windows Error Reporting service and the module itself.<br> **Disabling:** Only disable this mode to diagnose problems with the module.<br> **`auto` value (default):** The global value from the main Open Server Panel settings is used. |
+| `terminal_codepage` | Console codepage when working with the module's environment.<br> **Special values:**<br> - `system`: System codepage.<br> - `auto`: Global value from the main Open Server Panel settings.<br> **Empty value:** The console codepage will not change when activating the module's environment or its shell/cli shell. |
+| `time_zone` | Time zone in `Etc/GMT` format (for example, `Etc/GMT-3`).<br> **Special values:**<br> - `system`: System time zone.<br> - `auto`: Global value from the main Open Server Panel settings.<br> **Important:** The `Etc/GMT` format differs from UTC in reverse order (for example, `Etc/GMT-3` = `UTC/GMT+3` = `UTC+03:00` = `Europe/Moscow`). |
 
-The following template variables are available:
+#### Template variables
+
+The following template variables can be used in the `clean_directories`, `log_directory`, `shell_command`, `start_command`, `start_directory`, and `work_directories` parameters:
 
 | Variable | Description |
-| :---: | :--- |
+|---|---|
 | `{module_name}` | Module name |
 | `{profile_name}` | Name of the current module settings profile |
-| `{root_dir}` | The root directory of the program (full path) |
-| `{root_drive}` | Root directory disk |
-| `{root_path}` | The path to the root directory of the program |
+| `{root_dir}` | Open Server Panel root directory (full path) |
+| `{root_drive}` | Root directory drive |
+| `{root_path}` | Path to Open Server Panel root directory |
 
-The following template variables are also available for the `cmd` and `shell` parameters of the `[main]` section (if the parameters of the same name are set in the same section):
+The following variables are also available in the `shell_command` and `start_command` parameters if the corresponding parameters are set in the same section:
 
 | Variable | Description |
-| :---: | :--- |
-| `{ip}` | IP address(s) of the module |
+|---|---|
+| `{ip}` | Module IP address(es) |
 | `{port}` | Module port |
 | `{log_level}` | Logging level |
-| `{query_log_level}` | Request logging level |
-| `{terminal_codepage}` | Console encoding |
-| `{time_zone}` | Time zone in Etc/GMT format |
+| `{query_log_level}` | Query logging level |
+| `{terminal_codepage}` | Console codepage |
+| `{time_zone}` | Time zone in `Etc/GMT` format |
 
-In addition to template variables, you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Default_values), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` etc.
+In addition to template variables, you can use [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Windows), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
-### Section `[environment]` ###
-The section is used to set/redefine module environment variables (supported variables depend on the module). To remove a variable from the environment, set an empty value.
+### Section `[environment]`
 
-The following template variables are available:
+In this section, you can set/override the module's environment variables (supported variables depend on the module).
+
+* **Deleting a variable:** Set an empty value.
+
+#### Template variables
 
 | Variable | Description |
-| :---: | :--- |
+|---|---|
 | `{module_name}` | Module name |
 | `{profile_name}` | Name of the current module settings profile |
-| `{root_dir}` | The root directory of the program (full path) |
-| `{root_drive}` | Root directory disk |
-| `{root_path}` | The path to the root directory of the program |
+| `{root_dir}` | Open Server Panel root directory (full path) |
+| `{root_drive}` | Root directory drive |
+| `{root_path}` | Path to Open Server Panel root directory |
 
-The following template variables are also available if the parameters of the same name are set in the `[main]` section:
+The following variables are also available if the corresponding parameters are set in the `[main]` section:
 
 | Variable | Description |
-| :---: | :--- |
-| `{ip}` | IP address(s) of the module |
+|---|---|
+| `{ip}` | Module IP address(es) |
 | `{port}` | Module port |
 | `{log_level}` | Logging level |
-| `{query_log_level}` | Request logging level |
-| `{terminal_codepage}` | Console encoding |
-| `{time_zone}` | Time zone in Etc/GMT format |
+| `{query_log_level}` | Query logging level |
+| `{terminal_codepage}` | Console codepage |
+| `{time_zone}` | Time zone in `Etc/GMT` format |
 
-In addition to template variables, you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Default_values), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` etc.
+In addition to template variables, you can use [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Windows), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
-### Section `[file_name]` ###
-Sections of this type describe working with templates of configuration files and with templates of other service files of the module (the number of sections is not limited). The templates are located in the directory `.\config\<module_name>\<profile_name>\templates`. During the initialization of the module, the templates described in such sections are converted into temporary working files that are necessary for the module to work.
+### Section `[filename]`
+
+Sections with this name describe working with configuration file templates and other module service files. The number of such sections is not limited.
+
+* **Location of templates:** `.\config\<module_name>\<profile_name>\templates`.
+* **Temporary files:** During module initialization, templates are converted into temporary working files.
 
 | Parameter | Required | Description |
-| :---: | :---: | :--- |
-| `comment` | yes | A comment character to use in the configuration file. |
-| `destination` | yes | Destination file. This is a temporary file, it is recreated every time the module is initialized and cannot be edited. |
-| `enabled` | no | Enabling/disabling the use of this configuration file. Set the value to `off` if this file is temporarily not required for the module to work (by silence `on`). |
-| `encoding` | no | Encoding of the configuration file (by default `UTF8`).<br>Valid values are `UTF8`, `ANSI`, `ASCII`. |
-| `directory_separator` | yes | The separator character used in the names of paths to the necessary resources. |
-| `source_dir` | no | Directory to search for the source template file. If the directory is not specified (by default), then the template file is searched in the `.\config\<module_name>\<profile_name>\templates` directory. |
+|---|---|---|
+| `comment` | Yes | The comment character used in the configuration file. |
+| `destination` | Yes | Path to the temporary file. This file is recreated every time the module is initialized and cannot be edited. |
+| `enabled` | No | Enable/disable the use of this configuration file (`on`/`off`).<br> **`off` value:** The file is temporarily not used.<br> **Default value:** `on` |
+| `encoding` | No | Configuration file encoding.<br> **Allowed values:** `UTF8`, `ANSI`, `ASCII`.<br> **Default value:** `UTF8` |
+| `directory_separator` | Yes | The directory separator used in resource paths. |
+| `source_dir` | No | Directory to search for the source template file.<br> **Default value:** `.\config\<module_name>\<profile_name>\templates` |
 
-The following template variables are available:
+#### Template variables
 
-| Variable | Description |
-| :---: | :--- |
-| `{module_name}` | Module name |
-| `{profile_name}` | Name of the current module settings profile |
-| `{root_dir}` | The root directory of the program (full path) |
-| `{root_drive}` | Root directory disk |
-| `{root_path}` | The path to the root directory of the program |
-
-In addition to template variables, you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Default_values), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` etc.
-
-In the source code of template files described in similar sections, you can use the following template variables:
+The following template variables can be used in the `destination` and `source_dir` parameters:
 
 | Variable | Description |
-| :---: | :--- |
+|---|---|
 | `{module_name}` | Module name |
 | `{profile_name}` | Name of the current module settings profile |
-| `{root_dir}` | The root directory of the program (full path) |
-| `{root_drive}` | Root directory disk |
-| `{root_path}` | The path to the root directory of the program |
-| **Special variables** | Available only if specified in the `[main]` section of the module settings file |
-| `{ip}` | IP address(s) of the module |
+| `{root_dir}` | Open Server Panel root directory (full path) |
+| `{root_drive}` | Root directory drive |
+| `{root_path}` | Path to Open Server Panel root directory |
+
+#### Template variables in template files
+
+The following template variables can be used in template files:
+
+| Variable | Description |
+|---|---|
+| `{module_name}` | Module name |
+| `{profile_name}` | Name of the current module settings profile |
+| `{root_dir}` | Open Server Panel root directory (full path) |
+| `{root_drive}` | Root directory drive |
+| `{root_path}` | Path to Open Server Panel root directory |
+| **Special variables** |**(only if set in the `[main]` section)**|
+| `{ip}` | Module IP address(es) |
 | `{port}` | Module port |
 | `{log_level}` | Logging level |
-| `{query_log_level}` | Request logging level |
-| `{shell_command}` | Command to run shell/cli module shell |
-| `{terminal_codepage}` | Console encoding |
-| `{time_zone}` | Time zone in Etc/GMT format |
-| **Service variables** | Only for module writing specialists |
-| `{apache_hosts}` | The host configuration block for Apache |
+| `{query_log_level}` | Query logging level |
+| `{shell_command}` | Command to launch the module's shell/cli shell |
+| `{terminal_codepage}` | Console codepage |
+| `{time_zone}` | Time zone in `Etc/GMT` format |
+| **Service variables** |**(for module developers only)**|
+| `{apache_hosts}` | Apache hosts configuration block |
 | `{api_domain}` | API domain |
-| `{cmd_api_url}` | URL for accessing the API via the command line interface |
-| `{environment}` | Module environment generation block (Batch script format) |
-| `{lang_N}` | A text string with the number (N) from the language file (currently used language) |
-| `{nginx_hosts}` | The host configuration block for Nginx |
-| `{osp_version}` | Program version |
-| `{osp_version_datetime}` | Release date of the version (compilation date) |
-| `{web_api_url}` | URL for accessing the API via the web interface |
-| `{web_panel_url}` | URL of the web interface |
-| `{windows_environment}` | Windows environment (original, formed at the time of the program launch) |
+| `{cmd_api_url}` | API URL for the command line interface |
+| `{environment}` | Module environment formation block (Batch script format) |
+| `{lang_N}` | Text string with number N from the language file (current language) |
+| `{nginx_hosts}` | Nginx hosts configuration block |
+| `{osp_version}` | Open Server Panel version |
+| `{osp_version_datetime}` | Version release date (compilation date) |
+| `{web_api_url}` | API URL for the web interface |
+| `{web_panel_url}` | Web interface URL |
+| `{windows_environment}` | Windows environment (original, formed when Open Server Panel starts) |
 
-### Section `[services]` ###
-This section describes the configuration of system services required by the module. The section is used only to check the status of Windows services before starting the module, the configuration does not affect the actual state of the services themselves in any way and does not control the services.
+In addition to template variables, you can use [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Windows), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
-Example of filling (service name = its required state):
+### Section `[services]`
 
-```
+This section describes the system service configuration required by the module.
+
+* **Purpose:** Checking the status of Windows services before starting the module.
+* **Service management:** This section does not manage the state of services.
+
+**Example:**
+
+```ini
 [services]
-
 Dhcp     = on
 EMDMgmt  = off
 SysMain  = on
 ```
 
-How to create modules
-------------
+## Creating modules
 
-Before creating your first module, let's look at its intended structure. The minimum file structure of any module looks like this:
+### Module structure
 
-    .
-    ├── data
-    │   └── <new_module_name>         # Module data storage (optional directory)
-    └── modules
-        └── <new_module_name>         # The main directory of the module
-            └── ospanel_data          # Service files (source files of settings and configs)
-                ├── default           # Directory of the initial profile (source)
-                │   ├── settings.ini  # Module settings file
-                │   └── templates     # Directory for placing templates
-                ├── default_data      # Directory with initial profile data (if required)
-                ├── module.dat        # Descriptive module file
-                ├── menu.ini          # The file with the module menu settings (additional items)
-                └── lang              # Directory for placing language files (English.ini, Russian.ini, etc.)
+Each Open Server Panel module has the following minimum file structure:
 
-Now you can create your own module using the above example directory structure.
+```
+.
+├── data
+│   └── <module_name>                  # Module data directory (optional)
+└── modules
+    └── <module_name>                  # Main module directory
+        └── ospanel_data              # Service files (source settings and configurations)
+            ├── default               # Original profile directory
+            │   ├── settings.ini      # Module settings file
+            │   └── templates         # Templates directory
+            ├── default_data          # Original profile data directory (optional)
+            ├── module.dat            # Module description file
+            ├── menu.ini              # Module menu configuration file (additional items)
+            └── lang                  # Language files directory (English.ini, Russian.ini, etc.)
+```
 
-Language files can be placed in the directory `.\modules\<new_module_name>\ospanel_data\lang` and should contain only module constants in the `[main]` section. If your module will include language files, be sure to use a unique prefix in the name of all constants inside such files, for example: `mymod_...`.
+### Creating a module
 
-An additional module menu (if necessary) is specified in the file `.\modules\<newmodule name>\ospanel_data\menu.ini`. The IDs of the sections with settings in this file must be unique and not match the IDs from the main menu settings file `.\config\menu.ini`. When generating an ID, it is recommended to use a unique prefix equal to the module name.
+1.  **Create a directory structure:** Create directories as shown in the example above.
+2.  **Language files (optional):**
+    * **Location:** `.\modules\<module_name>\ospanel_data\lang`
+    * **Content:** Module constants in the `[main]` section.
+    * **Unique prefix:** Use a unique prefix in the constant names (for example, `mymod_...`).
+3.  **Additional menu (optional):**
+    * **Location:** `.\modules\<module_name>\ospanel_data\menu.ini`
+    * **Unique IDs:** Use unique IDs for sections that do not match the IDs from the `.\config\menu.ini` file. It is recommended to use a prefix equal to the module name.
+4.  **Settings file:**
+    * **Location:** `.\modules\<module_name>\ospanel_data\default\settings.ini`
+5.  **Configuration file templates:**
+    * **Location:** `.\modules\<module_name>\ospanel_data\default\templates`
+6.  **Source data (optional):**
+    * **Location:** `.\modules\<module_name>\ospanel_data\default_data` (for example, databases)
+7.  **Description file:**
+    * **Location:** `.\modules\<module_name>\ospanel_data\module.dat`
+    * **Format:** INI file
+    * **Section `[main]` with parameters:**
 
-The settings file `settings.ini` must be created in the directory `.\modules\<new_module_name>\ospanel_data\default`, and the configuration file templates must be placed in the directory `.\modules\<new_module_name>\ospanel_data\default\templates`. Place the initial data, if any (for example databases), in the directory `.\modules\<new_module_name>\ospanel_data\default_data`.
+        | Parameter | Description |
+        |---|---|
+        | `architecture` | Module architecture: `x64` or `x86` |
+        | `category` | Module category (you can use existing categories or create a new one) |
+        | `fast_start` | Fast module start (without waiting for console initialization): `yes` or `no` |
+        | `fast_stop` | Fast module stop (forced process termination): `yes` or `no` |
+        | `ipv6_support` | IPv6 support: `yes` or `no` |
+        | `ip_separator` | IP address separator in the module configuration (if multiple IP addresses are supported) |
+        | `kill_names` | List of processes to terminate forcibly if the module cannot stop them on its own (for example, `epmd.exe test.exe`) |
+        | `license` | Link to the module license |
+        | `license_type` | Type of module license |
+        | `min_windows_ver` | Minimum supported Windows version (see the table below) |
+        | `timestamp` | Module release timestamp |
+        | `version` | Module version |
 
-**Important!** Never use directories `.\modules\<new_module_name>\ospanel_data\default` and `.\modules\<new_module_name>\ospanel_data\default_data` for everyday work, because it won't have any effect. These directories are the repository of the original profile and are no longer used by the program. In the future, they will be used to restore the original profile when resetting the module settings.
+    * **Minimum Windows version:**
 
-You also need to create and fill in a descriptive module file `.\modules\<new_module_name>\ospanel_data\module.dat`. The file format is similar to the format of .ini files, in it you need to create a section `[main]` with the following parameters:
+        | Version number | Windows version |
+        |---|---|
+        | `6.1.7601` | Windows 7 SP1 |
+        | `6.2.9200` | Windows 8 |
+        | `6.3.9600` | Windows 8.1 |
+        | `10.0.10240` | Windows 10 1507 |
+        | `10.0.10586` | Windows 10 1511 |
+        | `10.0.14393` | Windows 10 1607 |
+        | `10.0.15063` | Windows 10 1703 |
+        | `10.0.16299` | Windows 10 1709 |
+        | `10.0.17134` | Windows 10 1803 |
+        | `10.0.17763` | Windows 10 1809 |
+        | `10.0.18362` | Windows 10 1903 |
+        | `10.0.18363` | Windows 10 1909 |
+        | `10.0.19041` | Windows 10 2004 |
+        | `10.0.19042` | Windows 10 20H2 |
+        | `10.0.19043` | Windows 10 21H1 |
+        | `10.0.19044` | Windows 10 21H2 |
+        | `10.0.19045` | Windows 10 22H2 |
+        | `10.0.22000` | Windows 11 21H2 |
+        | `10.0.22621` | Windows 11 22H2 |
+8.  **Copying settings and data:**
+    *  **Settings:** Create a directory `.\config\<module_name>\default` and copy the contents of the directory `.\modules\<module_name>\ospanel_data\default` into it.
+    * **Data:** Create a directory `.\data\<module_name>\default` and copy the contents of the directory `.\modules\<module_name>\ospanel_data\default_data` into it (if any).
+9.  **Restart Open Server Panel.**
 
-| Variable | Description |
-| :---: | :--- |
-| `architecture` | Module architecture: `x64` or `x86` |
-| `category` | Module category (you can use categories of other modules or come up with your own) |
-| `fast_start` | Quick start of the module (without waiting for the process console to initialize) |
-| `fast_stop` | Quick stop of the module (forced closing of the process) |
-| `ipv6_support` | IPv6 support: `yes` or `no` |
-| `ip_separator` | The sign of the IP address separator in the module configs (if multiple IP addresses are supported) |
-| `kill_names` | A list of processes to be forcibly closed when the module cannot stop them on its own (for example: `epmd.exe test.exe`) |
-| `license` | Link to the module license |
-| `license_type` | Module license designation |
-| `min_windows_ver` | The minimum version of Windows supported by the module (see the list of versions below) |
-| `timestamp` | Timestamp of the release date/time of this version of the module |
-| `version` | Module version |
-
-When filling in the value of the variable `min_windows_ver`, follow the following table:
-
-| Version number | Traditional designation |
-| :---: | :--- |
-| `6.1.7601` | Windows 7 SP1 |
-| `6.2.9200` | Windows 8 |
-| `6.3.9600` | Windows 8.1 |
-| `10.0.10240` | Windows 10 1507 |
-| `10.0.10586` | Windows 10 1511 |
-| `10.0.14393` | Windows 10 1607 |
-| `10.0.15063` | Windows 10 1703 |
-| `10.0.16299` | Windows 10 1709 |
-| `10.0.17134` | Windows 10 1803 |
-| `10.0.17763` | Windows 10 1809 |
-| `10.0.18362` | Windows 10 1903 |
-| `10.0.18363` | Windows 10 1909 |
-| `10.0.19041` | Windows 10 2004 |
-| `10.0.19042` | Windows 10 20H2 |
-| `10.0.19043` | Windows 10 21H1 |
-| `10.0.19044` | Windows 10 21H2 |
-| `10.0.19045` | Windows 10 22H2 |
-| `10.0.22000` | Windows 11 21H2 |
-| `10.0.22621` | Windows 11 22H2 |
-
-When everything is ready, create the `.\config\<new_module_name>\default` directory and copy the contents of the `.\modules\<new_module_name>\ospanel_data\default` directory there. If your module has initial data, then create the `.\data\<new_module_name>\default` directory and copy the contents of the `.\modules\<new_module_name>\ospanel_data\default_data` directory there. Now you can restart the program so that it sees the module you created.
+**Important:** Do not use the directories `.\modules\<module_name>\ospanel_data\default` and `.\modules\<module_name>\ospanel_data\default_data` to work with the module. These directories store the original profile and are used to restore the module settings.
