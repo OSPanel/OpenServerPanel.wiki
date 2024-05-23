@@ -814,7 +814,7 @@ This section contains the main settings of Open Server Panel:
 
 This section contains the settings for the Open Server Panel menu.
 
-* **Detailed menu configuration:** For detailed customization of menu items, use the `menu.ini` file. For more information about menu customization, see [here](https://github.com/OSPanel/OpenServerPanel/wiki/Documentation#menu-customization).
+* **Detailed menu configuration:** For detailed customization of menu items, use the `menu.ini` file. For more information about menu customization, see [here](https://github.com/OSPanel/OpenServerPanel/wiki#menu-configuration).
 
 | Parameter | Description |
 |---|---|
