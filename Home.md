@@ -465,57 +465,66 @@ mysql -V
 redis-cli -v
 ```
 
-### Working with Composer ###
+### Working with Development Tools
 
-Composer is installed and available "out of the box", no configuration is required. To work with Composer in the console, it is enough to activate the environment of any PHP project or module. It is worth considering that each PHP module has its own version of Composer and a separate home directory for Composer.
+#### [Composer](https://getcomposer.org/)
 
-Example of installing Zephyr in PHP 7.4 using Composer:
+* **Ready to Use:** Composer is pre-installed and ready to use without additional configuration.
+* **Environment Activation:** To work with Composer in the console, activate the environment of any project or PHP module.
+* **Isolated Versions:** Each PHP module has its own version of Composer and a separate home directory.
 
-In the php.ini PHP 7.4 template `.\config\PHP-7.4\default\templates\php.ini`, uncomment the zephir_parser extension and save the changes. Next, we will perform all the actions in the console [Menu→Command line interface].
+**Example of installing [Zephir](https://zephir-lang.com/) in PHP 7.4 using Composer:**
 
-```
-osp restart php-7.4
-osp use php-7.4
-cd %COMPOSER_HOME%
-composer require phalcon/zephir
-zephir help
-```
+1. **Enable the Extension:** Uncomment the line `extension=zephir_parser` in the `.\config\PHP-7.4\default\templates\php.ini` file.
+2. **Restart PHP:** Run the command `osp restart php-7.4` in the CLI interface (**Menu** -> **Command Line Interface**).
+3. **Activate the Environment:** Run the command `osp use php-7.4`.
+4. **Install Zephir:**
+   ```
+   cd %COMPOSER_HOME%
+   composer require phalcon/zephir
+   ```
+5. **Verify Installation:** Run the command `zephir help`.
 
-### Working with NVM ###
+#### [NVM](https://github.com/nvm-sh/nvm) (Node Version Manager)
 
-Node Version Manager (NVM) is included in the Open Server Panel distribution and is installed as an add-on. NVM is not directly accessible to the user, all interaction with it takes place through a special layer in the form of the command `osp node ...`.
+* **Built-in Tool:** NVM is included in the Open Server Panel distribution and is installed as an add-on.
+* **Working Through a Layer:** Interaction with NVM is carried out through a special layer using the command `osp node ...`.
+* **Important:**
+    * Pay attention only to error messages from NVM.
+    * Ignore NVM advice on using `nvm ...` commands - they are not available in Open Server Panel.
+    * This NVM implementation is due to the fact that the original NVM does not support the simultaneous use of multiple versions of Node.js.
 
-Since working with NVM occurs through a layer, the user should only take note of error messages from NVM. Do not accept and ignore the NVM output tips for using the `nvm ...` commands - they are unavailable. This use of NVM is forced, because the original NVM cannot use multiple versions of Node.js is simultaneous and can only switch between them.
+**Recommendation:** For convenient application launching, use [nodemon](https://nodemon.io). An example of using `nodemon` can be found [here](https://www.digitalocean.com/community/tutorials/how-to-automate-your-node-js-development-workflow-with-nodemon).
 
-For convenient application launch, it is recommended to use **nodemon** ([more details](https://www.digitalocean.com/community/tutorials/workflow-nodemon)). The application launch command can be set in the domain settings using the `start_command` option, for example:
-```
-start_command = nodemon app.js
-```
+* **Configuring the Launch Command:** Specify the application launch command in the project settings using the `start_command` parameter.
+* **Example:** `start_command = nodemon app.js`
 
-Task Scheduler
-------------
-The task scheduler built into the program works similarly to the Cron daemon (a computer program in UNIX-class systems). Regular actions are described by tasks placed in the file `<project>\.osp\tasks.ini`.
+## Task Scheduler
 
-**Attention!** To apply the changes, you must restart the program.
+The built-in task scheduler works similarly to the [Cron](https://en.wikipedia.org/wiki/Cron) daemon in Unix systems. Scheduler tasks are described in the `<project>\.osp\tasks.ini` file.
 
-All tasks are started in the base directory of the project, see `base_dir`.<br>Tasks are not activated if their project is in the status "Disabled" or "Error".
+**Important:** To apply changes to the `tasks.ini` file, you must restart Open Server Panel.
 
-### Section `[domain_name]` ###
-Each section describes a separate set of scheduler tasks for the project, which is specified in the section name.
+* **Base Directory:** All tasks are run in the base directory of the project (see `base_dir`).
+* **Project Status:** Tasks are not executed if the project is in the "Off" or "Error" state.
 
-The task completion plan consists of 7 columns separated by spaces. The columns set the execution time and settings of the task (minute, hour, day, month, day of the week, limit, switch). The first 5 columns may contain a number, a list of numbers separated by commas, a range of numbers separated by a hyphen, the characters `*` or `/`. Columns 6-7 can contain only numbers and the symbol `*`.
+### Section `[domain_name]`
+
+Each section in the `tasks.ini` file describes a set of tasks for the project, the name of which is specified in the section title.
+
+The task execution schedule consists of 7 columns separated by spaces. The columns specify the execution time and task settings (minute, hour, day, month, day of the week, limit, switch). The first 5 columns can contain a number, a list of numbers separated by commas, a range of numbers separated by a hyphen, the characters `*` or `/`. Columns 6-7 can only contain numbers and the `*` symbol.
 
 ```
 * * * * * * * command
 - - - - - - -
 | | | | | | |
-| | | | | | ----- enabling/disabling a task (* or 1 - enabled, 0 - disabled)
+| | | | | | ----- enable/disable task (* or 1 - enabled, 0 - disabled)
 | | | | | ------- limit on the number of launches (* or 0 - unlimited)
-| | | | --------- day of the week (1—7)
-| | | ----------- month (1—12)
-| | ------------- day (1—31)
-| --------------- hour (0—23)
------------------ minute (0—59)
+| | | | --------- day of the week (1-7)
+| | | ----------- month (1-12)
+| | ------------- day of the month (1-31)
+| --------------- hour (0-23)
+----------------- minute (0-59)
 
 Examples:
 
@@ -525,210 +534,256 @@ Examples:
 5 4 * * 7 * *         # execute at 4:05 on Sundays
 15 10,13 * * 1,4 * *  # execute on Monday and Thursday at 10:15 and 13:15
 * * * * * * *         # execute every minute
-0-59/2 * * * * * *    # execute in even minutes
-1-59/2 * * * * * *    # execute at odd minutes
+0-59/2 * * * * * *    # execute on even minutes
+1-59/2 * * * * * *    # execute on odd minutes
 */5 * * * * * *       # execute every 5 minutes
-* * * * * 1 0         # run 1 time after starting the program (the task is disabled)
+* * * * * 1 0         # execute once after starting the program (task disabled)
 ```
 
-The following template variables are available:
+You can use the following template variables in scheduled tasks:
 
 | Variable | Description |
-| :---: | :--- |
-| `{root_dir}` | The root directory of the program (full path) |
-| `{root_drive}` | Root directory disk |
-| `{root_path}` | The path to the root directory of the program |
+|---|---|
+| `{root_dir}` | Open Server Panel root directory (full path) |
+| `{root_drive}` | Root directory drive letter |
+| `{root_path}` | Path to the Open Server Panel root directory |
 | `{base_dir}` | Project base directory |
-| `{host}` | Domain name (Punycode format is used for internationalized domains) |
-| `{host_decoded}` | Domain display name (Punycode format is not used for internationalized domains) |
-| `{nginx_engine}` | Project Nginx engine |
-| `{node_engine}` | Project Node engine |
-| `{php_engine}` | Project PHP engine |
-| `{project_dir}` | The root directory of the project |
+| `{host}` | Domain name (Punycode is used for internationalized domain names) |
+| `{host_decoded}` | Visible domain name (without Punycode) |
+| `{nginx_engine}` | Nginx engine |
+| `{node_engine}` | Node.js engine |
+| `{php_engine}` | PHP engine |
+| `{project_dir}` | Project root directory |
 | `{project_url}` | Project URL |
 | `{public_dir}` | Project public directory |
-| `{start_command}` | Project start command |
+| `{start_command}` | Project launch command (if configured) |
 | `{terminal_codepage}` | Console encoding (see `terminal_codepage`) |
 
-In addition to template variables, you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Default_values), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%` etc.
+In addition to template variables, you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Windows), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
-Please note that if you need to execute a command within the project environment, you need to specify the path to cmd.exe (via the environment variable `%COMSPEC%`) and activate the project environment via `osp project` before executing the command itself.
+Please note that if you need to execute a command within the project environment, you need to specify the path to `cmd.exe` (using the `%COMSPEC%` environment variable) and activate the project environment using `osp project` before executing the command itself.
 
-Example `tasks.ini` file
+### Executing a Command in a Project Environment
 
-```
+To execute a command in a project environment:
+
+1. Specify the path to `cmd.exe` using the `%COMSPEC%` environment variable.
+2. Activate the project environment using the `osp project` command before executing the command.
+
+**Example of the `tasks.ini` file:**
+
+```ini
 [example.local]
 
-Launch Node app  = * * * * * 1 *      "%COMSPEC%" /c "osp project {host} start"
-Backup           = */5 * * * * * *    "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
-Laravel Schedule = * * * * * * *      "%COMSPEC%" /c "osp project {host} & php artisan schedule:run"
+Launch Node App         = * * * * * 1 *      "%COMSPEC%" /c "osp project {host} start"
+Backup                  = */5 * * * * * *    "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
+Laravel Schedule        = * * * * * * *      "%COMSPEC%" /c "osp project {host} & php artisan schedule:run"
 
 [forum.example.local]
 
-Cron via HTTPS   = */30 * * * * * 0   wget.exe --secure-protocol=TLSv1_2 -q --no-cache https://{host}/cron.php -O nul
-Cron via PHP     = 0-59/2 * * * * * * "%COMSPEC%" /c "osp project {host} & php.exe -q -f cron.php"
-Backup           = */5 * * * * 1 *    "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
+Call cron.php via HTTPS = */30 * * * * * 0   wget --secure-protocol=TLSv1_2 -q --no-cache https://{host}/cron.php -O nul
+Call cron.php from PHP   = 0-59/2 * * * * * * "%COMSPEC%" /c "osp project {host} & php -f cron.php"
+Backup                  = */5 * * * * 1 *    "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
 ```
 
-Working with modules
-------------
+**Example of a task with saving output to a file:**
 
-By default, no modules are enabled. Before you start working with the Open Server Panel, make sure that you have enabled the modules you need.
+```ini
+[my-project.loc]
 
-Any modules can be turned on in parallel and do not interfere with each other's work in any way. Each module runs in its own isolated environment and does not conflict with other similar software on your system. In parallel, even modules of the same type can be enabled, for example: MySQL-5.5 and MySQL-8.0.
+Test Task               = * * * * * * *      "%COMSPEC%" /c "osp project {host} & php -f {base_dir}\script.php >> {base_dir}\log.txt"
+```
 
-All modules are configured to use only local IP addresses (except Bind and Unbound), standard ports for them and standard logins, passwords or any restrictions are not used by default. You can always change these settings yourself at your discretion.
+In this example, the task will run every minute and execute the `script.php` script using the PHP engine selected for the project. The result of the script execution will be written to the `log.txt` file.
 
-**Attention!** It is not possible to run PostgreSQL modules with account Control (UAC) disabled or with Administrator rights!
+## Working with Modules
 
-**Important!** Do not run Open Server Panel on public IP without additional protection and prior careful configuration, this is extremely dangerous and can lead to unauthorized access to your computer, up to full control over the system and loss of all files.
+### Basic Principles
 
-Be sure to set strong passwords for all users (if the module has such an opportunity) and configure remote access rights before you launch any module on a public IP (if you plan to).
+* **Modules are disabled by default:** Before you start, enable the modules you need.
+* **Parallel operation:** Modules can be launched in parallel without conflicts.
+* **Isolated environment:** Each module runs in its own isolated environment, which prevents conflicts with other software.
+* **Support for modules of the same type:** You can run multiple versions of the same module simultaneously (for example, MySQL 5.5 and MySQL 8.0).
+* **Local IP addresses:** By default, all modules are configured to use only local IP addresses (except for Bind and Unbound).
+* **Standard ports and credentials:** Standard ports and logins are used. There are no default passwords or restrictions. These settings can be changed.
 
-For all PHP modules, a mail server embedded in the program is available, letters sent from PHP are saved to the `.\logs\mail` directory.
+**Important:**
 
-FCGI PHP modules includes support for configuration .user.ini on a per-directory basis. In addition to the main php.ini file, PHP searches for .user.ini in each directory, starting with the directory of the requested PHP file and continues the search to the root directory of the domain. Only INI settings with INI_PERDIR and INI_USER modes will be recognized in .user.ini files.
+* **PostgreSQL and UAC:** Launching PostgreSQL modules is not possible when User Account Control (UAC) is disabled or when Open Server Panel is run with administrator rights.
+* **Security:** Running Open Server Panel on public IP addresses without additional protection is **extremely dangerous**. This can lead to unauthorized access to your computer, up to and including complete control over the system and data loss.
 
-### Initialization ###
+**Security recommendations:**
 
-When the program starts, all available modules are initialized, during which their configuration is checked and temporary files are created. Thus, you can always use the console utilities and commands of the module, regardless of whether it is enabled now or not, but do not forget that some utilities and commands may not work when the module is turned off. This can be useful if you need to repair databases, update the data warehouse before starting the module, check the temporary configuration file for correctness, as well as in many other situations.
+* **Strong passwords:** Set strong passwords for all users whenever possible.
+* **Access restriction:** Configure firewall rules, allowing access to modules only from trusted IP addresses.
+
+### Additional Features
+
+* **Built-in mail server:** A built-in mail server is available for all PHP modules. Emails sent from PHP are saved to the `.\logs\mail` directory.
+* **Support for `.user.ini`:** PHP FCGI modules support `.user.ini` files at the directory level. PHP looks for `.user.ini` in each directory, starting with the directory of the requested PHP file, and continues searching up to the root directory of the project. Only INI settings with `INI_PERDIR` and `INI_USER` modes are recognized in `.user.ini` files.
+
+### Module Initialization
+
+* When Open Server Panel starts, all available modules are initialized.
+* During initialization, the module configuration is checked and temporary files are created.
+* This allows you to use the console utilities and commands of the module, regardless of whether it is enabled or not.
+* **Important:** Some utilities and commands may not work if the module is disabled.
+
+Initializing modules without enabling them can be useful for:
+
+* Restoring databases
+* Updating the data store
+* Checking temporary configuration files
+
+### Module Launch Scheme
+
+The diagram below shows the module launch scheme in Open Server Panel:
 
 ```mermaid
 %%{init: {'theme':'forest'}}%%
 graph TD;
 
-      A(Launching<br>the Open Server Panel)-->B(Initializing the module);
-      B-->|"Failure"| C(Status<br>'Error');
-      B-->|"Success"| D(Checking the condition);
+      A(Start<br>Open Server Panel)-->B(Module Initialization);
+      B-->|"Fail"| C(Status<br>'Error');
+      B-->|"Success"| D(Status Check);
       D-->|"If disabled"| F(Status<br>'Disabled');
-      D-->|"If enabled"| G(Launching);
-      G-->|"Failure"| C;
+      D-->|"If enabled"| G(Module Launch);
+      G-->|"Fail"| C;
       G-->|"Success"| H(Status<br>'Enabled');
-      H-->|"If the process died<br>during the probation period"| C;
-      H-->|"If the process has died"| G;
+      H-->|"If process<br>unexpectedly terminates<br>during probation"| C;
+      H-->|"If process<br>unexpectedly terminates"| G;
 ```
 
-### Connecting ###
+**Description:**
 
-To connect to modules from PHP scripts and any third-party software, use the standard port of the module and the name of the module itself as the address (host, server), examples:
+1. **Start Open Server Panel:** When Open Server Panel starts, all available modules are initialized.
+2. **Module Initialization:** The module configuration is checked and temporary files are created.
+3. **"Error" Status:** If initialization fails, the module enters the "Error" state.
+4. **Status Check:** If initialization is successful, the module status is checked (enabled/disabled).
+5. **"Disabled" Status:** If the module is disabled, it remains in this state.
+6. **Module Launch:** If the module is enabled, it is launched.
+7. **"Enabled" Status:** If the launch is successful, the module enters the "Enabled" state.
+8. **Process Termination During Probation:** If the module process unexpectedly terminates during the probation period (see the `probation` parameter in the module settings), the module enters the "Error" state.
+9. **Process Termination:** If the module process unexpectedly terminates after the probation period, the module is restarted.
 
-**Connection to MySQL-5.7**
+## Connecting to Modules
 
-Host: MySQL-5.7 (the hostname can be used in any case, for example: mysql-5.7 or mysql-5.7.local)
-<br>Port: 3306
-<br>User: root
-<br>Password: (empty)
+To connect to modules from PHP scripts and third-party applications, use the following parameters:
 
-**Connection to Memcached-1.6**
+* **Host:** Module name (for example, `MySQL-5.7`). Case does not matter (`mysql-5.7` or `MYSQL-5.7` are also valid). You can add `.local` for compatibility with applications that require a domain name (for example, `mysql-5.7.local`).
+* **Port:** Standard port of the module.
+* **User:** Standard module user (if applicable).
+* **Password:** No password (if applicable).
 
-Host: Memcached-1.6
-<br>Port: 11211
+### Connection Examples
 
-**Connection to MongoDB-4.4**
+| Module | Host | Port | User | Password |
+|---|---|---|---|---|
+| MySQL-5.7 | `MySQL-5.7`, `mysql-5.7`, `mysql-5.7.local` | 3306 | `root` | - |
+| Memcached-1.6 | `Memcached-1.6` | 11211 | - | - |
+| MongoDB-4.4 | `MongoDB-4.4` | 27017 | - | - |
+| PostgreSQL-12 | `PostgreSQL-12` | 5432 | `postgres` | - |
+| RabbitMQ-3.13 | `RabbitMQ-3.13` | 5672 | - | - |
+| Redis-5.0 | `Redis-5.0` | 6379 | - | - |
+| SMTP | `ospanel` (see `api_domain` option) | 25 | - | - |
 
-Host: MongoDB-4.4
-<br>Port: 27017
-<br>User: (empty)
-<br>Password: (empty)
+**SMTP Server:**
 
-**Connection to PostgreSQL-12**
+* For the SMTP server to successfully process an email, the sent email must contain a `FROM` header.
+* If the `FROM` header is missing, activate and fill in the `sendmail_from` variable in the `php.ini` file template.
 
-Host: PostgreSQL-12
-<br>Port: 5432
-<br>User: postgres
-<br>Password: (empty)
+**Important:**
 
-**Connection to RabbitMQ-3.13**
+* **Do not use internal module IP addresses:** Internal IP addresses are used only for internal module operation and are subject to change. They are not intended for connecting to modules.
 
-Host: RabbitMQ-3.13
-<br>Port: 5672
+### Recommendation
 
-**Connection to Redis-5.0**
+It is recommended to use **[DBeaver](https://dbeaver.io)** as a universal database manager. DBeaver supports various types of databases (MySQL, MariaDB, PostgreSQL, SQLite), is regularly updated, and works stably.
 
-Host: Redis-5.0
-<br>Port: 6379
+## PHP Extensions
 
-**Connection to SMTP**
+Open Server Panel includes over 115 PHP extensions, which are disabled by default.
 
-Host: ospanel (see `api_domain`)
-<br>Port: 25
-<br>To successfully process an email by the SMTP server, the message must contain the `FROM` header, otherwise activate and fill in the `sendmail_from` variable in the php.ini file template.
+To enable an extension:
 
-etc...
-
-For those scripts and software that check the correctness of the domain name, you can use the domain zone as the connection address.local, for example: `MySQL-5.7.local`.
-
-**Attention!** Never use the service IP addresses of the modules to connect to them! Service IP addresses are necessary only for the technical support of the modules and may change from release to release, they are not intended for normal use.
-
-It is highly recommended to use [DBeaver](https://dbeaver.io) as a universal database manager. DBeaver supports working with all types of databases (MySQL, MariaDB, PostgreSQL, SQLite), is updated frequently and works flawlessly.
-
-PHP extensions
-------------
-We have added more than 115 PHP extensions to the distribution, all of these extensions are disabled by default. To activate the extension, it is enough to uncomment it in the PHP configuration template and restart the PHP module.
+1. Uncomment the corresponding line in the PHP configuration file template (`php.ini`).
+2. Restart the PHP module.
 
 **PHPINFO:** [PHP 7.2](https://ospanel.io/phpinfo/php72.html) | [PHP 7.3](https://ospanel.io/phpinfo/php73.html) | [PHP 7.4](https://ospanel.io/phpinfo/php74.html) | [PHP 8.0](https://ospanel.io/phpinfo/php80.html) | [PHP 8.1](https://ospanel.io/phpinfo/php81.html) | [PHP 8.2](https://ospanel.io/phpinfo/php82.html) | [PHP 8.3](https://ospanel.io/phpinfo/php83.html)
 
-If an extension is not available for a certain version of PHP, it means that the extension developers either do not distribute, or have not developed, or have not compiled the windows version of the extension for this version of PHP.
+**Note:** If an extension is not available for a particular version of PHP, it means that the extension developers do not provide, develop, or compile a Windows version for that version of PHP.
 
-### Compatibility of extensions ###
+### Extension Compatibility
 
-**Important!** Do not change the order of connection of extensions in the PHP configuration template. Extensions are connected in the order of dependence on each other and may not work if the order of their activation is changed.
+**Important:**
 
-**Important!** Never connect extensions unnecessarily. Activate the extension only if your projects really need it.
+* **Do not change the order of extensions** in the `php.ini` file template. Extensions are connected in a certain order, depending on each other, and may not work if the activation order is changed.
+* **Enable only the extensions you need.** Activate an extension only if it is really required by your projects.
 
-| Extension | Dependence | Incompatibility |
-| :---: | :---: | :---: |
-| blackfire | Caution! The extension has a memory leak problem. | ioncube, opcache, opencensus, pcov, xdebug, xhprof |
-| crypto | openssl | |
-| ev | openssl, sockets | |
-| event | openssl, sockets | |
-| exif | mbstring | |
-| http | curl, intl, propro, psr, raphf, sockets | |
-| http_message | psr | |
-| ioncube | | blackfire, opencensus, pcov, xhprof, xdebug |
-| libevent | sockets | |
-| mailparse | mbstring | |
-| memcached | igbinare | |
-| oauth | curl | |
-| opcache | | blackfire<br>When activating xdebug or pcov, Jit compilation is disabled! |
-| opencensus | | blackfire, ioncube, pcov, xdebug, xhprof |
-| pcov | | blackfire, ioncube, opencensus, xdebug, xhprof |
-| phalcon | curl, fileinfo, gd2, gettext,<br>imagick, mbstring, openssl, pdo | |
-| rdkafka | | simple_kafka_client |
-| redis | igbinary | |
-| simple_kafka_client | | rdkafka |
-| solr | curl | |
-| ssh2 | openssl | |
-| stomp | openssl | |
-| xdebug |  | blackfire, ioncube, opencensus, pcov, xhprof |
-| xhprof |  | blackfire, ioncube, opencensus, pcov, xdebug |
-| yac | | Simultaneous activation in several PHP modules is unacceptable! |
-| yar | curl | |
+| Extension | Dependency | Incompatibility |
+|---|---|---|
+| `blackfire` | **Caution!** The extension may cause a memory leak. | `ioncube`, `opcache`, `opencensus`, `pcov`, `xdebug`, `xhprof` |
+| `crypto` | `openssl` | |
+| `ev` | `openssl`, `sockets` | |
+| `event` | `openssl`, `sockets` | |
+| `exif` | `mbstring` | |
+| `http` | `curl`, `intl`, `propro`, `psr`, `raphf`, `sockets` | |
+| `http_message` | `psr` | |
+| `ioncube` | | `blackfire`, `opencensus`, `pcov`, `xhprof`, `xdebug` |
+| `libevent` | `sockets` | |
+| `mailparse` | `mbstring` | |
+| `memcached` | `igbinare` | |
+| `oauth` | `curl` | |
+| `opcache` | | `blackfire` <br> Enabling `xdebug` or `pcov` disables JIT compilation. |
+| `opencensus` | | `blackfire`, `ioncube`, `pcov`, `xdebug`, `xhprof` |
+| `pcov` | | `blackfire`, `ioncube`, `opencensus`, `xdebug`, `xhprof` |
+| `phalcon` | `curl`, `fileinfo`, `gd2`, `gettext`, <br>`imagick`, `mbstring`, `openssl`, `pdo` | |
+| `rdkafka` | | `simple_kafka_client` |
+| `redis` | `igbinary` | |
+| `simple_kafka_client` | | `rdkafka` |
+| `solr` | `curl` | |
+| `ssh2` | `openssl` | |
+| `stomp` | `openssl` | |
+| `xdebug` | | `blackfire`, `ioncube`, `opencensus`, `pcov`, `xhprof` |
+| `xhprof` | | `blackfire`, `ioncube`, `opencensus`, `pcov`, `xdebug` |
+| `yac` | | Simultaneous activation in multiple PHP modules is **not allowed**! |
+| `yar` | `curl` | |
 
-Apache modules
-------------
+## Apache Modules
 
-| Extension | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.2.34)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.3.33)</sub> | Apache<br><sub>2.4.54/VC15<br>(PHP&nbsp;7.4.33)</sub> | Apache<br><sub>2.4.59/VS17<br>(PHP&nbsp;8.0.30)</sub> | Apache<br><sub>2.4.59/VS17<br>(PHP&nbsp;8.1.28)</sub> | Apache<br><sub>2.4.59/VS17<br>(PHP&nbsp;8.2.18)</sub> | Apache<br><sub>2.4.59/VS17<br>(PHP&nbsp;8.3.6)</sub>
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| [mod_antiloris](https://www.monshouwer.eu/download/mod_antiloris/) | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 | 0.6.0 |
-| [mod_apreq2](https://httpd.apache.org/apreq/docs/libapreq2/group__mod__apreq2.html) | 2.16 | 2.16 | 2.16 | 2.16 | 2.16 | 2.16 | 2.16 |
-| [mod_authn_ntlm](https://github.com/YvesR/mod_authn_ntlm) | 1.0.8 | 1.0.8 | 1.0.8 | 1.0.8 | 1.0.8 | 1.0.8 | 1.0.8 |
-| [mod_fcgid](https://httpd.apache.org/mod_fcgid/mod/mod_fcgid.html) | 2.3.10 | 2.3.10 | 2.3.10 | 2.3.10 | 2.3.10 | 2.3.10 | 2.3.10 |
-| [mod_jk](https://tomcat.apache.org/connectors-doc/reference/apache.html) | 1.2.46 | 1.2.46 | 1.2.46 | 1.2.48 | 1.2.48 | 1.2.48 | 1.2.48 |
-| [mod_limitipconn](https://dominia.org/djao/limitipconn2.html) | 0.24 | 0.24 | 0.24 | 0.24 | 0.24 | 0.24 | 0.24 |
-| [mod_log_dbd](https://sourceforge.net/p/dbd-modules/wiki/mod_log_dbd/) | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 |
-| [mod_log_rotate](https://github.com/JBlond/mod_log_rotate) | 1.00a | 1.00a | 1.00a | 1.0.2 | 1.0.2 | 1.0.2 | 1.0.2 |
-| [mod_maxminddb](https://github.com/maxmind/mod_maxminddb) | | 1.1.0 | 1.1.0 | 1.2.0 | 1.2.0 | 1.2.0 | 1.2.0 |
-| [mod_perl](https://perl.apache.org) | 2.0.12 | 2.0.12 | 2.0.12 | 2.0.12 | 2.0.12 | 2.0.12 | 2.0.12 |
-| [mod_vhost_dbd](https://sourceforge.net/p/dbd-modules/wiki/mod_vhost_dbd/) | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 | 1.0.6 |
-| mod_view | 2.2 | 2.2 | 2.2 | 2.2 | 2.2 | 2.2 | 2.2 |
-| [mod_watch](https://github.com/pld-linux/apache-mod_watch) | 4.3P | 4.3P | 4.3P | 4.3P | 4.3P | 4.3P | 4.3P |
-| [mod_xsendfile](https://tn123.org/mod_xsendfile/) | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 | 1.0-P1 |
+Open Server Panel uses Apache version 2.4.54 (VC15) for PHP 7.2-7.4 and Apache version 2.4.59 (VS17) for PHP 8.0-8.3. The distribution includes additional Apache modules listed in the table below.
 
-Nginx modules
-------------
+| Module | Version | Link |
+|---|---|---|
+| `mod_antiloris` | 0.6.0 | [https://www.monshouwer.eu/download/mod_antiloris/](https://www.monshouwer.eu/download/mod_antiloris/) |
+| `mod_apreq2` | 2.16 | [https://httpd.apache.org/apreq/docs/libapreq2/group__mod__apreq2.html](https://httpd.apache.org/apreq/docs/libapreq2/group__mod__apreq2.html) |
+| `mod_authn_ntlm` | 1.0.8 | [https://github.com/YvesR/mod_authn_ntlm](https://github.com/YvesR/mod_authn_ntlm) |
+| `mod_fcgid` | 2.3.10 | [https://httpd.apache.org/mod_fcgid/mod/mod_fcgid.html](https://httpd.apache.org/mod_fcgid/mod/mod_fcgid.html) |
+| `mod_jk` | 1.2.46 (PHP 7.2-7.4)<br> 1.2.48 (PHP 8.0-8.3) | [https://tomcat.apache.org/connectors-doc/reference/apache.html](https://tomcat.apache.org/connectors-doc/reference/apache.html) |
+| `mod_limitipconn` | 0.24 | [https://dominia.org/djao/limitipconn2.html](https://dominia.org/djao/limitipconn2.html) |
+| `mod_log_dbd` | 1.0.6 | [https://sourceforge.net/p/dbd-modules/wiki/mod_log_dbd/](https://sourceforge.net/p/dbd-modules/wiki/mod_log_dbd/) |
+| `mod_log_rotate` | 1.00a (PHP 7.2-7.4)<br> 1.0.2 (PHP 8.0-8.3) | [https://github.com/JBlond/mod_log_rotate](https://github.com/JBlond/mod_log_rotate) |
+| `mod_maxminddb` | 1.1.0 (PHP 7.3-7.4)<br> 1.2.0 (PHP 8.0-8.3) | [https://github.com/maxmind/mod_maxminddb](https://github.com/maxmind/mod_maxminddb) |
+| `mod_perl` | 2.0.12 | [https://perl.apache.org](https://perl.apache.org) |
+| `mod_vhost_dbd` | 1.0.6 | [https://sourceforge.net/p/dbd-modules/wiki/mod_vhost_dbd/](https://sourceforge.net/p/dbd-modules/wiki/mod_vhost_dbd/) |
+| `mod_view` | 2.2 | |
+| `mod_watch` | 4.3P | [https://github.com/pld-linux/apache-mod_watch](https://github.com/pld-linux/apache-mod_watch) |
+| `mod_xsendfile` | 1.0-P1 | [https://tn123.org/mod_xsendfile/](https://tn123.org/mod_xsendfile/) |
 
-The following Nginx modules have been added to the distribution (missing in the original distribution from Nginx developers): brotli_module, fancyindex_module, http_geoip_module, http_geoip2_module, http_image_filter_module, poll_module, stream_geoip_module, stream_realip_module, stream_ssl_preread_module.
+## Nginx Modules
+
+The following Nginx modules have been added to the Open Server Panel distribution, which are not available in the original Nginx distribution:
+
+* `brotli_module`
+* `fancyindex_module`
+* `http_geoip_module`
+* `http_geoip2_module`
+* `http_image_filter_module`
+* `poll_module`
+* `stream_geoip_module`
+* `stream_realip_module`
+* `stream_ssl_preread_module`
+
 
 Program setup
 ------------
