@@ -128,7 +128,7 @@ Open Server Panel can run on older versions of Windows (x64), but with some limi
 1. **Downloading the Distribution:**
     * Download the Open Server Panel distribution from the official website: [https://ospanel.io/download/](https://ospanel.io/download/)
 
-2. **Choosing the Installation Directory:**
+2. **Running the Installer:**
     * It is recommended to install Open Server Panel to the root of a drive (for example, `C:\OSPanel`).
     * **Allowed Characters in the Directory Path:** `A-Za-z0-9-+\_.\:`
     * **Portable Installation:** Choose this option only if you plan to use Open Server Panel on different computers and are installing it on a portable drive. In other cases, standard installation is recommended.
