@@ -729,7 +729,7 @@ To enable an extension:
 | `exif` | `mbstring` | |
 | `http` | `curl`, `intl`, `propro`, `psr`, `raphf`, `sockets` | |
 | `http_message` | `psr` | |
-| `ioncube` | | `blackfire`, `opencensus`, `pcov`, `xhprof`, `xdebug` |
+| `ioncube` | **Caution!** The extension may cause PHP to malfunction. | `blackfire`, `opencensus`, `pcov`, `xhprof`, `xdebug` |
 | `libevent` | `sockets` | |
 | `mailparse` | `mbstring` | |
 | `memcached` | `igbinare` | |
