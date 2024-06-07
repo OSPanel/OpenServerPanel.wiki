@@ -1094,19 +1094,6 @@ The settings for each module are stored in the `.\config\<module_name>\<profile_
 * **Applying changes to templates:** Restart or reinitialize the module.
 * **Do not edit the `.\config\<module_name>\module.ini` file:** This file is managed automatically.
 
-### Creating additional profiles
-
-To create a new settings profile:
-
-1. **Copy an existing profile:** Copy the directory of an existing profile (for example, `.\config\<module_name>\Default`) to a new directory (for example, `.\config\<module_name>\MyProfile`).
-2. **Copy data (if any):** If the module uses data from the `.\data` directory, copy the data directory of the existing profile (for example, `.\data\<module_name>\Default`) to a new directory (for example, `.\data\<module_name>\MyProfile`).
-3. **Using original settings and data:** Instead of copying an existing profile, you can use the original settings and data of the module from the `.\modules\<module_name>\ospanel_data\default` and `.\modules\<module_name>\ospanel_data\default_data` directories, respectively.
-
-* **Allowed characters in the profile name:** `A-Za-z0-9-+_.`
-* **Advantages of additional profiles:**
-    * Testing new configurations
-    * Experimenting with settings
-
 ### Section `[main]`
 
 This section contains the main settings of the module. All parameters are optional.
@@ -1268,6 +1255,19 @@ Dhcp     = on
 EMDMgmt  = off
 SysMain  = on
 ```
+
+### Creating additional profiles
+
+To create a new settings profile:
+
+1. **Copy an existing profile:** Copy the directory of an existing profile (for example, `.\config\<module_name>\Default`) to a new directory (for example, `.\config\<module_name>\MyProfile`).
+2. **Copy data (if any):** If the module uses data from the `.\data` directory, copy the data directory of the existing profile (for example, `.\data\<module_name>\Default`) to a new directory (for example, `.\data\<module_name>\MyProfile`).
+3. **Using original settings and data:** Instead of copying an existing profile, you can use the original settings and data of the module from the `.\modules\<module_name>\ospanel_data\default` and `.\modules\<module_name>\ospanel_data\default_data` directories, respectively.
+
+* **Allowed characters in the profile name:** `A-Za-z0-9-+_.`
+* **Advantages of additional profiles:**
+    * Testing new configurations
+    * Experimenting with settings
 
 ## Creating modules
 
