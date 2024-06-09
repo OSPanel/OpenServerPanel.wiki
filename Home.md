@@ -1093,7 +1093,7 @@ The settings for each module are stored in the `.\config\<module_name>\<profile_
 * **Applying settings changes:** Restart Open Server Panel.
 * **Applying changes to templates:** Restart or reinitialize the module.
 * **Do not edit the `.\config\<module_name>\module.ini` file:** This file is managed automatically.
-* **Service Directory:** Do not use or modify the contents of the `.\modules\<module_name>\ospanel_data` directory. This directory stores the original profile of the module and its data, which will be used in the future to restore the original settings.
+* **Service Directory:** Do not use or modify the contents of the `.\modules\<module_name>\ospanel_data` directory. This directory stores the original profile of the module and its data, which will be used in the future to restore the module's original settings.
 
 ### Section `[main]`
 
