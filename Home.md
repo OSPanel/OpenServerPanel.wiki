@@ -1465,4 +1465,14 @@ You can install any suitable tool, for example:
     - **Features:** Query editor and execution for MongoDB, auto-completion, data visualization, JavaScript support.
     - [Download from the official site](https://nosqlbooster.com/)
 
+13. **Antares SQL**
+    - **Supported databases:** MySQL, PostgreSQL, SQLite, and others.
+    - **Features:** Modern interface, tab support, SQL autocomplete, integration with other tools.
+    - [Download from the official site](https://antares-sql.github.io/)
+
+14. **DbGate**
+    - **Supported databases:** MySQL, PostgreSQL, SQL Server, MongoDB, and others.
+    - **Features:** Web-oriented interface, tab support, SQL editor, MongoDB support.
+    - [Download from the official site](https://dbgate.org/)
+
 These programs offer a wide range of capabilities for database management and are suitable for various tasks—from simple data editing to complex analysis and visualization. We recommend choosing a tool that best meets your requirements and preferences. Installation and setup instructions can be found on the official websites of these tools.
