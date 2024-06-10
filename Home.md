@@ -14,11 +14,7 @@ You can manage Open Server Panel in three ways:
 * Command-line interface (CLI).
 * System tray menu.
 
-## Key Changes
-
-Open Server Panel 6 is a completely redesigned product written from scratch.
-
-### Advantages of OSPanel 6
+## Key Features
 
 * **Full Customization:** Users have full access to the settings of all modules.
 * **Flexible Management:** Management is carried out through the console, tray menu, or web interface (in development).
@@ -34,22 +30,6 @@ Open Server Panel 6 is a completely redesigned product written from scratch.
 * **Composer and Node.js:** Managing Node.js versions with NVM. Composer is available in all PHP modules.
 * **Improved Stability:** No bugs, freezes, or encoding issues.
 * **Accessibility:** All settings, templates, language files, and documentation are available on GitHub.
-
-### Disadvantages of OSPanel 5
-
-* **Limited PHP Compatibility:** It is not possible to connect different PHP versions for different projects.
-* **Lack of Environment Configuration:** Inability to configure the environment of modules, which makes it difficult to work with them in the console.
-* **Difficulties Adding Modules:** Adding non-standard modules is impossible due to hardcoded launch commands in the program code.
-* **Encoding Issues:** Modules may not start due to incorrect encoding of configuration files in some Windows configurations.
-* **Risk of Data Corruption:** There is a possibility of database corruption when Windows shuts down.
-* **Unstable Module Operation:** The outdated method of launching modules negatively affects their stability.
-* **Limited Set of PHP Extensions:** Small selection of PHP extensions and limited Apache and PHP configuration options.
-* **Lack of Checks:** Insufficient checks of the file system and system settings.
-* **Task Scheduler Failures:** Failures are possible during prolonged operation of the task scheduler.
-* **Compatibility Issues:** Compatibility issues with new versions of Windows.
-* **Outdated Code:** Many other issues typical of outdated software.
-
-Open Server Panel 6 is a significant step forward in the development of the platform, offering improved functionality, stability, and security. Upgrading to the new version is recommended for increased development efficiency.
 
 ## System Requirements
 
