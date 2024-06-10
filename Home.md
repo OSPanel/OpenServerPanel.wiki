@@ -1060,6 +1060,7 @@ icon     = bookmark
 ## Module configuration
 
 The settings for each module are stored in the `.\config\<module_name>\<profile_name>\settings.ini` file.
+
 Configuration templates for each module are stored in the `.\config\<module_name>\<profile_name>\templates` directory.
 
 * **Default profile:** `default`.
