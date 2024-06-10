@@ -1060,20 +1060,20 @@ icon     = bookmark
 ## Module configuration
 
 The settings for each module are stored in the `.\config\<module_name>\<profile_name>\settings.ini` file.
+Configuration templates for each module are stored in the `.\config\<module_name>\<profile_name>\templates` directory.
 
 * **Default profile:** `default`.
 * **Changing profile:** The active profile can be changed through the Open Server Panel menu.
 * **Backups:**
     * Original settings and configuration files: `.\modules\<module_name>\ospanel_data\default`.
     * Original data files (if any): `.\modules\<module_name>\ospanel_data\default_data`.
-    * **Future functionality:** This data will be used to restore the original module configuration in the control panel.
+    * **Future functionality:** These data will be used to restore the original module configuration in the control panel, so never use or modify the contents of the `.\modules\<module_name>\ospanel_data` directory.
 
 **Important:**
 
 * **Applying settings changes:** Restart Open Server Panel.
 * **Applying changes to templates:** Restart or reinitialize the module.
 * **Do not edit the `.\config\<module_name>\module.ini` file:** This file is managed automatically.
-* **Service Directory:** Do not use or modify the contents of the `.\modules\<module_name>\ospanel_data` directory. This directory stores the original profile of the module and its data, which will be used in the future to restore the module's original settings.
 
 ### Section `[main]`
 
