@@ -198,7 +198,7 @@ After restarting Open Server Panel, you can select the desired PHP and Nginx ver
 
 * To access the domain in a browser, you need to enable the corresponding PHP engine and/or Nginx engine.
 * Enable other modules required for your project to work.
-* PHP modules without the `FCGI` prefix are composite modules `Apache-2.4.x + PHP-x.x.x` and are named as such for ease of selection in the console.
+* PHP modules without the `FCGI` prefix are composite modules `Apache + PHP` and are named as such for ease of selection in the console.
 
 ### Importing the Root SSL Certificate
 
