@@ -1479,3 +1479,30 @@ You can install any suitable tool, for example:
     - [Download from the official site](https://dbgate.org/)
 
 These programs offer a wide range of capabilities for database management and are suitable for various tasks—from simple data editing to complex analysis and visualization. We recommend choosing a tool that best meets your requirements and preferences. Installation and setup instructions can be found on the official websites of these tools.
+
+### Why does Apache use so much memory?
+
+The amount of memory used by Apache is directly dependent on two parameters: `ThreadStackSize` and `ThreadsPerChild`.
+
+#### ThreadStackSize
+
+`ThreadStackSize` is a configuration directive in the Apache web server that defines the stack size allocated for each thread in a multithreaded mode.
+
+#### ThreadsPerChild
+
+`ThreadsPerChild` is a configuration directive in the Apache web server that manages the number of threads each child process can create and handle simultaneously.
+
+#### Default Values in Open Server Panel
+
+In Open Server Panel, the default values are:
+- `ThreadStackSize` — 8 MB
+- `ThreadsPerChild` — 32
+
+Thus, the minimum amount of memory used by Apache is 8 MB * 32 = 256 MB, not including the memory used by enabled PHP extensions. The more extensions are activated, the greater the memory usage per Apache thread.
+
+#### Configuration Recommendations
+
+1. **ThreadStackSize**: We do not recommend significantly reducing the `ThreadStackSize` value, as this may cause issues with PHP performance.
+2. **ThreadsPerChild**: This parameter can be adjusted according to your needs, but we do not recommend setting the number of threads below 32.
+
+Properly configuring these parameters will help optimize the memory usage of the Apache server, ensuring stable and efficient operation of your applications.
