@@ -1511,19 +1511,19 @@ Properly configuring these parameters will help optimize the memory usage of the
 
 Let's consider an example of editing the `httpd.conf` template for the PHP 8.1 module:
 
-#### Step 1: Locate the Configuration Template File
+#### Step 1: Locate the configuration template file
 
 1. Navigate to the Open Server installation directory (e.g., `C:\OSPanel`).
 2. Go to `config\PHP-8.1\default\templates`.
 3. Find the file `httpd.conf`.
 
-#### Step 2: Edit the Configuration File
+#### Step 2: Edit the configuration file
 
 1. Open `httpd.conf` in a text editor (e.g., Notepad++).
 2. Make the necessary changes.
 3. Save the file.
 
-#### Step 3: Restart the Module
+#### Step 3: Restart the module
 
 1. Restart the module using the program menu or the console command `osp restart PHP-8.1`.
 2. Ensure the module starts without errors.
