@@ -1513,7 +1513,7 @@ Let's consider an example of editing the `httpd.conf` template for the PHP 8.1 m
 
 #### Step 1: Locate the configuration template file
 
-1. Navigate to the Open Server installation directory (e.g., `C:\OSPanel`).
+1. Navigate to the Open Server Panel installation directory (e.g., `C:\OSPanel`).
 2. Go to `config\PHP-8.1\default\templates`.
 3. Find the file `httpd.conf`.
 
