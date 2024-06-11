@@ -1507,7 +1507,7 @@ Thus, the minimum amount of memory used by Apache is 8 MB * 32 = 256 MB, not inc
 
 Properly configuring these parameters will help optimize the memory usage of the Apache server, ensuring stable and efficient operation of your applications.
 
-### How to Edit the Configuration Template of a Module
+### How to edit the configuration template of a module
 
 Let's consider an example of editing the `httpd.conf` template for the PHP 8.1 module:
 
