@@ -1506,3 +1506,26 @@ Thus, the minimum amount of memory used by Apache is 8 MB * 32 = 256 MB, not inc
 2. **ThreadsPerChild**: This parameter can be adjusted according to your needs, but we do not recommend setting the number of threads below 32. An excessively large value for this parameter may lead to the exhaustion of your computer's memory and associated issues.
 
 Properly configuring these parameters will help optimize the memory usage of the Apache server, ensuring stable and efficient operation of your applications.
+
+### How to Edit the Configuration Template of a Module
+
+Let's consider an example of editing the `httpd.conf` template for the PHP 8.1 module:
+
+#### Step 1: Locate the Configuration Template File
+
+1. Navigate to the Open Server installation directory (e.g., `C:\OSPanel`).
+2. Go to `config\PHP-8.1\default\templates`.
+3. Find the file `httpd.conf`.
+
+#### Step 2: Edit the Configuration File
+
+1. Open `httpd.conf` in a text editor (e.g., Notepad++).
+2. Make the necessary changes.
+3. Save the file.
+
+#### Step 3: Restart the Module
+
+1. Restart the module using the program menu or the console command `osp restart PHP-8.1`.
+2. Ensure the module starts without errors.
+
+Now you have successfully edited the Apache configuration in Open Server Panel 6.
