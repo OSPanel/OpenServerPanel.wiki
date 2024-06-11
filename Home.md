@@ -202,6 +202,7 @@ If your browser does not use the Windows certificate store (for example, Firefox
 
 1. **Firefox:** **Settings** -> **Privacy & Security** -> **Certificates** -> **View Certificates...** -> **Authorities** tab -> **Import...**
 2. **Path to the Certificate:** `data\ssl\root\cert.crt`
+3. Restart the browser.
 
 **Important:** Repeat the certificate import after each regeneration of the root certificate using the command `osp cacert init`.
 
@@ -1090,7 +1091,7 @@ This section contains the main settings of the module. All parameters are option
 | `query_log_values` | Available query logging levels (not supported by all modules). |
 | `query_log_level` | Query logging level (value from `query_log_values`). |
 | `shell_command` | Command to launch the module's shell/cli shell. Template variables can be used. |
-| `ssl_auto_cert` | Automatic generation and use of SSL certificate (`on`/`off`).<br> **Disabling:**<br> - This parameter is always set to `off` if the module's IP address is not specified.<br> - When disabling this parameter, you must manually configure the module's SSL settings (disable SSL or specify your own keys and certificates).<br> - **Browsers without Windows Certificate Store (e.g., Firefox):** Import the Open Server Panel root certificate (`data\ssl\root\cert.crt`) into the browser. Repeat the import after each regeneration of the root certificate with the command `osp cacert init`. |
+| `ssl_auto_cert` | Automatic generation and use of SSL certificate (`on`/`off`).<br> **Disabling:**<br> - This parameter is always set to `off` if the module's IP address is not specified.<br> - When disabling this parameter, you must manually configure the module's SSL settings (disable SSL or specify your own keys and certificates).<br> - **Browsers without Windows Certificate Store (e.g., Firefox):** [Import](https://github.com/OSPanel/OpenServerPanel/wiki#importing-the-root-ssl-certificate) the Open Server Panel root certificate (`data\ssl\root\cert.crt`) into the browser. Repeat the import after each regeneration of the root certificate with the command `osp cacert init`. |
 | `start_command` | Command to start the module. Template variables can be used. |
 | `start_directory` | Module start directory (must exist). Template variables can be used. |
 | `work_directories` | Directories required for the module to work (space-separated). Created automatically if they don't exist. Template variables can be used. |
