@@ -1502,7 +1502,7 @@ Thus, the minimum amount of memory used by Apache is 8 MB * 32 = 256 MB, not inc
 
 #### Configuration Recommendations
 
-1. **ThreadStackSize**: We do not recommend significantly reducing the `ThreadStackSize` value, as this may cause issues with PHP performance.
+1. **ThreadStackSize**: We do not recommend significantly reducing the `ThreadStackSize` value, as this may cause issues with PHP performance. Setting the value of this parameter above 8 MB generally does not have practical significance.
 2. **ThreadsPerChild**: This parameter can be adjusted according to your needs, but we do not recommend setting the number of threads below 32. An excessively large value for this parameter may lead to the exhaustion of your computer's memory and associated issues.
 
 Properly configuring these parameters will help optimize the memory usage of the Apache server, ensuring stable and efficient operation of your applications.
