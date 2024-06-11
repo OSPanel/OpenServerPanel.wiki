@@ -283,6 +283,7 @@ Other Commands:
 addons                      Show information about addons
 cacert  <init|show|deinit>  Generate and install|show|remove the root certificate (CA)
                             When installing a new one, old root certificates (CA) will be deleted
+                            Restart the browser to apply the new root certificate.
 convert <DOMAIN>            Convert domain name from/to Punycode
 exit                        Terminate the program (the current environment will be reset)
 log     <PATTERN> [N]       Show logs by file path filter (last N lines)
