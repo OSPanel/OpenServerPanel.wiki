@@ -1217,6 +1217,7 @@ The following template variables can be used in template files:
 | `{nginx_hosts}` | Nginx hosts configuration block |
 | `{osp_version}` | Open Server Panel version |
 | `{osp_version_datetime}` | Version release date (compilation date) |
+| `{parent_module}` | Parent module (specified in the descriptor file) |
 | `{web_api_url}` | API URL for the web interface |
 | `{web_panel_url}` | Web interface URL |
 | `{windows_environment}` | Windows environment (original, formed when Open Server Panel starts) |
