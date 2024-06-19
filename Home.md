@@ -553,15 +553,15 @@ To execute a command in a project environment:
 ```ini
 [example.local]
 
-Launch Node App         = * * * * * 1 *      "%COMSPEC%" /c "osp project {host} start"
-Backup                  = */5 * * * * * *    "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
-Laravel Schedule        = * * * * * * *      "%COMSPEC%" /c "osp project {host} & php artisan schedule:run"
+Launch Node App         = * * * * * 1 * "%COMSPEC%" /c "osp project {host} start"
+Backup                  = */5 * * * * * * "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
+Laravel Schedule        = * * * * * * * "%COMSPEC%" /c "osp project {host} & php artisan schedule:run"
 
 [forum.example.local]
 
-Call cron.php via HTTPS = */30 * * * * * 0   wget --secure-protocol=TLSv1_2 -q --no-cache https://{host}/cron.php -O nul
+Call cron.php via HTTPS = */30 * * * * * 0 wget --secure-protocol=TLSv1_2 -q --no-cache https://{host}/cron.php -O nul
 Call cron.php from PHP  = 0-59/2 * * * * * * "%COMSPEC%" /c "osp project {host} & php -f cron.php"
-Backup                  = */5 * * * * 1 *    "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
+Backup                  = */5 * * * * 1 * "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
 ```
 
 **Example of a task with saving output to a file:**
