@@ -657,13 +657,13 @@ To connect to modules from PHP scripts and third-party applications, use the fol
 
 | Module | Host | Port | User | Password |
 |---|---|---|---|---|
-| MySQL-5.7 | `MySQL-5.7`, `mysql-5.7`, `mysql-5.7.local` | 3306 | `root` | - |
-| Memcached-1.6 | `Memcached-1.6` | 11211 | - | - |
-| MongoDB-4.4 | `MongoDB-4.4` | 27017 | - | - |
-| PostgreSQL-12 | `PostgreSQL-12` | 5432 | `postgres` | - |
-| RabbitMQ-3.13 | `RabbitMQ-3.13` | 5672 | - | - |
-| Redis-5.0 | `Redis-5.0` | 6379 | - | - |
-| SMTP | `ospanel` (see `api_domain` option) | 25 | - | - |
+| MySQL-5.7 | `MySQL-5.7`, `mysql-5.7`, `mysql-5.7.local` | `3306` | `root` | - |
+| Memcached-1.6 | `Memcached-1.6` | `11211` | - | - |
+| MongoDB-4.4 | `MongoDB-4.4` | `27017` | - | - |
+| PostgreSQL-12 | `PostgreSQL-12` | `5432` | `postgres` | - |
+| RabbitMQ-3.13 | `RabbitMQ-3.13` | `5672` | - | - |
+| Redis-5.0 | `Redis-5.0` | `6379` | - | - |
+| SMTP | `ospanel` (see `api_domain` option) | `25` | - | - |
 
 **SMTP Server:**
 
