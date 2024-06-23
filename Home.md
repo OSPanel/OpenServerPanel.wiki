@@ -1412,67 +1412,72 @@ You can install any suitable tool, for example:
     - **Features:** Lightweight and fast web interface, multi-database support, extensibility through plugins.
     - [Download from the official site](https://www.adminer.org/)
 
-2. **Antares SQL**
+2. **Another Redis Desktop Manager**
+    - **Supported databases:** Redis.
+    - **Features:** Fast and stable desktop client for Redis, cross-platform (Linux, Windows, Mac).
+    - [Download from the official website](https://github.com/qishibo/AnotherRedisDesktopManager/)
+
+3. **Antares SQL**
     - **Supported databases:** MySQL, PostgreSQL, SQLite, and others.
     - **Features:** Modern interface, tab support, SQL autocomplete, integration with other tools.
     - [Download from the official site](https://antares-sql.github.io/)
 
-3. **DB Browser for SQLite**
+4. **DB Browser for SQLite**
     - **Supported Databases:** SQLite.
     - **Features:** Lightweight interface for working with SQLite databases, creating and editing tables, executing SQL queries.
     - [Download from the official site](https://sqlitebrowser.org/)
 
-4. **DbGate**
+5. **DbGate**
     - **Supported databases:** MySQL, PostgreSQL, SQL Server, MongoDB, and others.
     - **Features:** Web-oriented interface, tab support, SQL editor, MongoDB support.
     - [Download from the official site](https://dbgate.org/)
 
-5. **DbVisualizer**
+6. **DbVisualizer**
     - **Supported Databases:** MySQL, PostgreSQL, Oracle, SQL Server, SQLite, and others via JDBC.
     - **Features:** Cross-platform, user-friendly graphical interface, support for multiple databases via JDBC, data analysis tools.
     - [Download from the official site](https://www.dbvis.com/)
 
-6. **DBeaver**
+7. **DBeaver**
     - **Supported Databases:** MySQL, MariaDB, PostgreSQL, SQLite, Oracle, SQL Server, DB2, Apache Family (Cassandra, Hive, etc.), MongoDB, Redis, and more.
     - **Features:** Cross-platform, ER diagrams support, data and SQL editor, data export/import.
     - [Download from the official site](https://dbeaver.io/)
 
-7. **HeidiSQL**
+8. **HeidiSQL**
     - **Supported Databases:** MariaDB, MySQL, MSSQL, PostgreSQL, SQLite, Interbase/Firebird.
     - **Features:** Lightweight and fast interface, SSH tunnel support, data export/import.
     - [Download from the official site](https://www.heidisql.com/)
 
-8. **MySQL Workbench**
+9. **MySQL Workbench**
     - **Supported Databases:** MySQL, MariaDB.
     - **Features:** Database schema design tools (ER diagrams), SQL query editor, visual data modeling, MySQL server administration, user management, data export/import.
     - [Download from the official site](https://dev.mysql.com/downloads/workbench/)
 
-9. **NoSQLBooster for MongoDB (free version)**
+10. **NoSQLBooster for MongoDB (free version)**
     - **Supported Databases:** MongoDB.
     - **Features:** Query editor and execution for MongoDB, auto-completion, data visualization, JavaScript support.
     - [Download from the official site](https://nosqlbooster.com/)
 
-10. **pgAdmin**
+11. **pgAdmin**
     - **Supported Databases:** PostgreSQL.
     - **Features:** Comprehensive PostgreSQL management, SQL editing support, user and privilege management, data visualization.
     - [Download from the official site](https://www.pgadmin.org/)
 
-11. **phpMyAdmin**
+12. **phpMyAdmin**
     - **Supported Databases:** MySQL, MariaDB.
     - **Features:** Web interface, convenient database management through a browser, multi-language support.
     - [Download from the official site](https://www.phpmyadmin.net/)
 
-12. **SQL Workbench/J**
+13. **SQL Workbench/J**
     - **Supported Databases:** MySQL, PostgreSQL, SQL Server, Oracle, and others via JDBC.
     - **Features:** Cross-platform, support for SQL scripts, data export/import, query editor.
     - [Download from the official site](http://www.sql-workbench.eu/)
 
-13. **SQuirreL SQL**
+14. **SQuirreL SQL**
     - **Supported Databases:** MySQL, PostgreSQL, Oracle, SQL Server, DB2, SQLite, and others via JDBC.
     - **Features:** Cross-platform, graphical interface, support for multiple databases via JDBC, extensibility through plugins.
     - [Download from the official site](http://squirrel-sql.sourceforge.net/)
 
-14. **SQLyog Community Edition**
+15. **SQLyog Community Edition**
     - **Supported Databases:** MySQL, MariaDB.
     - **Features:** Intuitive graphical interface, tools for managing database data and structure, data export/import.
     - [Download from the official site](https://github.com/webyog/sqlyog-community/wiki/Downloads)
