@@ -1420,7 +1420,7 @@ You can install any suitable tool, for example:
 3. **Antares SQL**
     - **Supported databases:** MySQL, PostgreSQL, SQLite, and others.
     - **Features:** Modern interface, tab support, SQL autocomplete, integration with other tools.
-    - [Download from the official site](https://antares-sql.github.io/)
+    - [Download from the official site](https://github.com/antares-sql/antares)
 
 4. **DB Browser for SQLite**
     - **Supported Databases:** SQLite.
