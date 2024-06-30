@@ -712,7 +712,7 @@ To enable an extension:
 | `mailparse` | `mbstring` | |
 | `memcached` | `igbinare` | |
 | `oauth` | `curl` | |
-| `opcache` | | `blackfire` <br> Enabling `xdebug` or `pcov` disables JIT compilation. |
+| `opcache` | | `blackfire` <br>Enabling `xdebug` or `pcov` disables JIT compilation. |
 | `opencensus` | | `blackfire`, `ioncube`, `pcov`, `xdebug`, `xhprof` |
 | `pcov` | | `blackfire`, `ioncube`, `opencensus`, `xdebug`, `xhprof` |
 | `phalcon` | `curl`, `fileinfo`, `gd2`, `gettext`, <br>`imagick`, `mbstring`, `openssl`, `pdo` | |
@@ -737,11 +737,11 @@ Open Server Panel uses Apache version 2.4.54 (VC15) for PHP 7.2-7.4 and Apache v
 | `mod_apreq2` | 2.16 | [https://httpd.apache.org/apreq/docs/libapreq2/group__mod__apreq2.html](https://httpd.apache.org/apreq/docs/libapreq2/group__mod__apreq2.html) |
 | `mod_authn_ntlm` | 1.0.8 | [https://github.com/YvesR/mod_authn_ntlm](https://github.com/YvesR/mod_authn_ntlm) |
 | `mod_fcgid` | 2.3.10 | [https://httpd.apache.org/mod_fcgid/mod/mod_fcgid.html](https://httpd.apache.org/mod_fcgid/mod/mod_fcgid.html) |
-| `mod_jk` | 1.2.46 (PHP 7.2-7.4)<br> 1.2.48 (PHP 8.0-8.3) | [https://tomcat.apache.org/connectors-doc/reference/apache.html](https://tomcat.apache.org/connectors-doc/reference/apache.html) |
+| `mod_jk` | 1.2.46 (PHP 7.2-7.4)<br>1.2.48 (PHP 8.0-8.3) | [https://tomcat.apache.org/connectors-doc/reference/apache.html](https://tomcat.apache.org/connectors-doc/reference/apache.html) |
 | `mod_limitipconn` | 0.24 | [https://dominia.org/djao/limitipconn2.html](https://dominia.org/djao/limitipconn2.html) |
 | `mod_log_dbd` | 1.0.6 | [https://sourceforge.net/p/dbd-modules/wiki/mod_log_dbd/](https://sourceforge.net/p/dbd-modules/wiki/mod_log_dbd/) |
-| `mod_log_rotate` | 1.00a (PHP 7.2-7.4)<br> 1.0.2 (PHP 8.0-8.3) | [https://github.com/JBlond/mod_log_rotate](https://github.com/JBlond/mod_log_rotate) |
-| `mod_maxminddb` | 1.1.0 (PHP 7.3-7.4)<br> 1.2.0 (PHP 8.0-8.3) | [https://github.com/maxmind/mod_maxminddb](https://github.com/maxmind/mod_maxminddb) |
+| `mod_log_rotate` | 1.00a (PHP 7.2-7.4)<br>1.0.2 (PHP 8.0-8.3) | [https://github.com/JBlond/mod_log_rotate](https://github.com/JBlond/mod_log_rotate) |
+| `mod_maxminddb` | 1.1.0 (PHP 7.3-7.4)<br>1.2.0 (PHP 8.0-8.3) | [https://github.com/maxmind/mod_maxminddb](https://github.com/maxmind/mod_maxminddb) |
 | `mod_perl` | 2.0.12 | [https://perl.apache.org](https://perl.apache.org) |
 | `mod_vhost_dbd` | 1.0.6 | [https://sourceforge.net/p/dbd-modules/wiki/mod_vhost_dbd/](https://sourceforge.net/p/dbd-modules/wiki/mod_vhost_dbd/) |
 | `mod_view` | 2.2 | |
@@ -774,20 +774,20 @@ This section contains the main settings of Open Server Panel:
 
 | Parameter | Description |
 |---|---|
-| `api_domain` |  Local domain for API and web interface.<br> **VPN/proxy:** Add this domain to VPN/proxy exceptions, if used.<br> **Default value:** `ospanel` |
-| `api_ip` |  IPv4 address for API and web interface.<br> **VPN/proxy:** Add this IP address to VPN/proxy exceptions, if used.<br> **Default value:** `127.127.127.127` |
-| `api_port` | Port for API and web interface. Open Server Panel will not start if this port is already in use.<br> **Default value:** `80` |
-| `clear_dns_cache` | Clear the system DNS cache when the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file changes (`on`/`off`).<br> **Disabling:** Only disable this option in the following cases:<br> - You manually edited the HOSTS file, cleared the DNS cache, and are not planning to make any further changes to Open Server Panel or its modules.<br> - You are only using the `localhost` domain.<br> **Default value:** `on` |
-| `lang` | Language of the Open Server Panel interface. Use the name of any language file from the `.\system\lang` directory.<br> **`auto` value (default):** The system language will be used if the corresponding language file is available. |
-| `log_max_filesize` | Maximum log file size (0 — no limit).<br> **Log files:** program, API, mail server.<br> **File recreation:** If the log file size exceeds the specified value, the file will be recreated.<br> **Units:** `B` (bytes), `K` (kilobytes), `M` (megabytes), `G` (gigabytes), `T` (terabytes).<br> **Log cleaning on startup:** Set the value to 1 (byte) to clear logs on every startup. |
-| `projects_search_depth` | Maximum depth for project search.<br> **Performance:** Increasing this value may slow down Open Server Panel startup if the directories specified in `projects_search_path` contain many subdirectories.<br> **Default value:** `3` |
-| `projects_search_path` | Directories to search for projects. Use a semicolon (`;`) to separate multiple directories.<br>**Exclusions:** `node_modules` and `vendor` subdirectories are ignored.<br> **Default value:** `{root_dir}\home` |
-| `short_project_title` | Enable or disable the short console window title for projects (`on`/`off`). If this option is enabled, only the project name will be displayed instead of the detailed window title (tab name) when the project is activated.<br> **Default value:** `off` |
-| `task_scheduler` | Enable/disable the built-in task scheduler (`on`/`off`).<br> **Default value:** `on` |
-| `terminal_ansi_fix` | Enable ANSI color code support in the console (`on`/`off`/`auto`).<br> **`auto` value (default):**<br> - Fix is applied only for Windows 7, Windows 8, Windows 10 up to version 1903 (inclusive). Newer versions of Windows already support ANSI codes.<br> - Fix is not applied for some advanced terminal emulators (e.g., Windows Terminal). |
-| `update_check` | Enable Open Server Panel update check (requires internet connection) (`on`/`off`).<br> **Default value:** `on` |
-| `use_hosts_file` | Use the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file (`on`/`off`).<br> **Organizations with restricted access to HOSTS:**<br> 1. Configure all necessary modules and projects.<br> 2. Ask the administrator to unlock the HOSTS file and fix its state after starting Open Server Panel.<br> 3. After the administrator fixes the changes, you can disable this option.<br> **Important:** Do not disable `use_hosts_file` unless you are sure of your actions.<br> **Default value:** `on` |
-| `use_win_terminal` | Use Windows Terminal (`on`/`off`). Windows Terminal must be installed on the system and available through the `PATH` system variable.<br> **Windows Terminal as `cmd.exe`:** In newer versions of Windows, Windows Terminal can replace `cmd.exe` and be written to the `%COMSPEC%` system variable. In this case, leave this option enabled, even if Windows Terminal always launches instead of `cmd.exe`.<br> **New Windows Terminal instances:** If Windows Terminal opens new windows instead of tabs, change the settings: **Settings** -> **Startup** -> **New instance behavior** -> **Attach to the most recently used window**.<br> **Default value:** `off` |
+| `api_domain` |  Local domain for API and web interface.<br>**VPN/proxy:** Add this domain to VPN/proxy exceptions, if used.<br>**Default value:** `ospanel` |
+| `api_ip` |  IPv4 address for API and web interface.<br>**VPN/proxy:** Add this IP address to VPN/proxy exceptions, if used.<br>**Default value:** `127.127.127.127` |
+| `api_port` | Port for API and web interface. Open Server Panel will not start if this port is already in use.<br>**Default value:** `80` |
+| `clear_dns_cache` | Clear the system DNS cache when the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file changes (`on`/`off`).<br>**Disabling:** Only disable this option in the following cases:<br>- You manually edited the HOSTS file, cleared the DNS cache, and are not planning to make any further changes to Open Server Panel or its modules.<br>- You are only using the `localhost` domain.<br>**Default value:** `on` |
+| `lang` | Language of the Open Server Panel interface. Use the name of any language file from the `.\system\lang` directory.<br>**`auto` value (default):** The system language will be used if the corresponding language file is available. |
+| `log_max_filesize` | Maximum log file size (0 — no limit).<br>**Log files:** program, API, mail server.<br>**File recreation:** If the log file size exceeds the specified value, the file will be recreated.<br>**Units:** `B` (bytes), `K` (kilobytes), `M` (megabytes), `G` (gigabytes), `T` (terabytes).<br>**Log cleaning on startup:** Set the value to 1 (byte) to clear logs on every startup. |
+| `projects_search_depth` | Maximum depth for project search.<br>**Performance:** Increasing this value may slow down Open Server Panel startup if the directories specified in `projects_search_path` contain many subdirectories.<br>**Default value:** `3` |
+| `projects_search_path` | Directories to search for projects. Use a semicolon (`;`) to separate multiple directories.<br>**Exclusions:** `node_modules` and `vendor` subdirectories are ignored.<br>**Default value:** `{root_dir}\home` |
+| `short_project_title` | Enable or disable the short console window title for projects (`on`/`off`). If this option is enabled, only the project name will be displayed instead of the detailed window title (tab name) when the project is activated.<br>**Default value:** `off` |
+| `task_scheduler` | Enable/disable the built-in task scheduler (`on`/`off`).<br>**Default value:** `on` |
+| `terminal_ansi_fix` | Enable ANSI color code support in the console (`on`/`off`/`auto`).<br>**`auto` value (default):**<br>- Fix is applied only for Windows 7, Windows 8, Windows 10 up to version 1903 (inclusive). Newer versions of Windows already support ANSI codes.<br>- Fix is not applied for some advanced terminal emulators (e.g., Windows Terminal). |
+| `update_check` | Enable Open Server Panel update check (requires internet connection) (`on`/`off`).<br>**Default value:** `on` |
+| `use_hosts_file` | Use the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file (`on`/`off`).<br>**Organizations with restricted access to HOSTS:**<br>1. Configure all necessary modules and projects.<br>2. Ask the administrator to unlock the HOSTS file and fix its state after starting Open Server Panel.<br>3. After the administrator fixes the changes, you can disable this option.<br>**Important:** Do not disable `use_hosts_file` unless you are sure of your actions.<br>**Default value:** `on` |
+| `use_win_terminal` | Use Windows Terminal (`on`/`off`). Windows Terminal must be installed on the system and available through the `PATH` system variable.<br>**Windows Terminal as `cmd.exe`:** In newer versions of Windows, Windows Terminal can replace `cmd.exe` and be written to the `%COMSPEC%` system variable. In this case, leave this option enabled, even if Windows Terminal always launches instead of `cmd.exe`.<br>**New Windows Terminal instances:** If Windows Terminal opens new windows instead of tabs, change the settings: **Settings** -> **Startup** -> **New instance behavior** -> **Attach to the most recently used window**.<br>**Default value:** `off` |
 
 ### Section `[menu]`
 
@@ -797,21 +797,21 @@ This section contains the settings for the Open Server Panel menu.
 
 | Parameter | Description |
 |---|---|
-| `do_not_group_single_item` | Do not group lists containing only one item (see `show_addons_in_groups`, `show_modules_in_groups` and `show_projects_in_groups`).<br> **Default value:** `on` |
-| `show_icons` | Show icons in the Open Server Panel menu (`on`/`off`).<br> **Default value:** `on` |
-| `show_addons` | Show the Add-ons menu (`on`/`off`).<br> **Default value:** `on` |
-| `show_addons_in_groups` | Group add-ons in the menu (`on`/`off`).<br> **Default value:** `on` |
-| `show_addons_in_submenu` | Show the Add-ons menu in a separate submenu (`on`/`off`).<br> **Default value:** `on` |
-| `show_modules` | Show the Modules management menu (`on`/`off`).<br> **Default value:** `on` |
-| `show_modules_in_groups` | Group modules in the menu (`on`/`off`).<br> **Default value:** `on` |
-| `show_modules_in_submenu` | Show the Modules menu in a separate submenu (`on`/`off`).<br> **Default value:** `on` |
-| `show_projects` | Show the Projects management menu (`on`/`off`).<br> **Default value:** `on` |
-| `show_projects_in_groups` | Group projects by domain zone in the menu (`on`/`off`).<br> **Default value:** `off` |
-| `show_projects_in_submenu` | Show the Projects menu in a separate submenu (`on`/`off`).<br> **Default value:** `off` |
-| `show_tray_icon` | Show the Open Server Panel icon in the [notification area](https://en.wikipedia.org/wiki/Notification_area) (`on`/`off`).<br> **Disabling:** Disable this option if you are running Open Server Panel in [Windows Server Core](https://en.wikipedia.org/wiki/Server_Core) environment or using an autostart type that does not require a Windows user login (Windows Task Scheduler -> Start up at computer startup).<br> **Default value:** `on` |
-| `show_hr_after_addons` | Show a separator after the Add-ons menu (`on`/`off`).<br> **Default value:** `on` |
-| `show_hr_after_modules` | Show a separator after the Modules menu (`on`/`off`).<br> **Default value:** `on` |
-| `show_hr_after_projects` | Show a separator after the Projects menu (`on`/`off`).<br> **Default value:** `on` |
+| `do_not_group_single_item` | Do not group lists containing only one item (see `show_addons_in_groups`, `show_modules_in_groups` and `show_projects_in_groups`).<br>**Default value:** `on` |
+| `show_icons` | Show icons in the Open Server Panel menu (`on`/`off`).<br>**Default value:** `on` |
+| `show_addons` | Show the Add-ons menu (`on`/`off`).<br>**Default value:** `on` |
+| `show_addons_in_groups` | Group add-ons in the menu (`on`/`off`).<br>**Default value:** `on` |
+| `show_addons_in_submenu` | Show the Add-ons menu in a separate submenu (`on`/`off`).<br>**Default value:** `on` |
+| `show_modules` | Show the Modules management menu (`on`/`off`).<br>**Default value:** `on` |
+| `show_modules_in_groups` | Group modules in the menu (`on`/`off`).<br>**Default value:** `on` |
+| `show_modules_in_submenu` | Show the Modules menu in a separate submenu (`on`/`off`).<br>**Default value:** `on` |
+| `show_projects` | Show the Projects management menu (`on`/`off`).<br>**Default value:** `on` |
+| `show_projects_in_groups` | Group projects by domain zone in the menu (`on`/`off`).<br>**Default value:** `off` |
+| `show_projects_in_submenu` | Show the Projects menu in a separate submenu (`on`/`off`).<br>**Default value:** `off` |
+| `show_tray_icon` | Show the Open Server Panel icon in the [notification area](https://en.wikipedia.org/wiki/Notification_area) (`on`/`off`).<br>**Disabling:** Disable this option if you are running Open Server Panel in [Windows Server Core](https://en.wikipedia.org/wiki/Server_Core) environment or using an autostart type that does not require a Windows user login (Windows Task Scheduler -> Start up at computer startup).<br>**Default value:** `on` |
+| `show_hr_after_addons` | Show a separator after the Add-ons menu (`on`/`off`).<br>**Default value:** `on` |
+| `show_hr_after_modules` | Show a separator after the Modules menu (`on`/`off`).<br>**Default value:** `on` |
+| `show_hr_after_projects` | Show a separator after the Projects menu (`on`/`off`).<br>**Default value:** `on` |
 
 ### Section `[projects]`
 
@@ -831,10 +831,10 @@ This section contains settings for the built-in SMTP server.
 
 | Parameter | Description |
 |---|---|
-| `open_email_after_saving` | Open emails after saving (`on`/`off`).<br> **Important:** Use this option with caution when locally testing email sending.<br> **Default value:** `off` |
-| `saved_email_extension` | Extension of saved email files.<br> **Default value:** `.eml` |
-| `smtp_port` | Port of the built-in SMTP server.<br> **Default value:** `25` |
-| `smtp_server` | Enable/disable the built-in SMTP server (`on`/`off`).<br> **Default value:** `on` |
+| `open_email_after_saving` | Open emails after saving (`on`/`off`).<br>**Important:** Use this option with caution when locally testing email sending.<br>**Default value:** `off` |
+| `saved_email_extension` | Extension of saved email files.<br>**Default value:** `.eml` |
+| `smtp_port` | Port of the built-in SMTP server.<br>**Default value:** `25` |
+| `smtp_server` | Enable/disable the built-in SMTP server (`on`/`off`).<br>**Default value:** `on` |
 
 ### Section `[environment]`
 
@@ -881,23 +881,23 @@ This section contains the main project settings. All parameters are optional.
 
 | Parameter | Description |
 |---|---|
-| `aliases` | Domain aliases (space-separated).<br> **Subdomains:** Aliases without a dot (`.`) are considered subdomains and are appended with the domain name (for example, `www` -> `www.test.local`).<br> **Other domains:** You can use other domains as aliases (for example, when moving a site to a new domain).<br> **Important:** Do not use `*` as a wildcard character. Aliases like `*.example.local` are not supported in Windows.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** `www` |
-| `enabled` | Enable/disable the project (`on`/`off`).<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** `on` |
-| `environment` | A list of add-ons and modules (space-separated), whose environments are appended to the project environment when it is activated with the `osp project <DOMAIN>` command.<br> **`System` (default):** Allows you to use programs installed on the system (for example, `git.exe` or `ssh.exe`). Only disable `System` if there are conflicts with system software.<br> **PHP/Nginx/Node.js modules:** The environments of these modules are always connected (if set for the domain) and do not need to be specified in this parameter.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** `System` |
-| `http_port` | Port for HTTP protocol.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** `80` |
-| `https_port` | Port for HTTPS protocol.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** `443`  |
-| `ip` | IP address of the domain.<br> **Multiple IP addresses:** You can specify multiple IP addresses (space-separated) and use IPv6. When updating the HOSTS file, the first specified IP will be assigned to the domain.<br> **Important:** Do not assign the same IP address to domains with different values for `php_engine` or `nginx_engine`.<br> **Automatic assignment:** Leave the value blank for automatic IP address assignment.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** (empty) |
-| `nginx_engine` | The Nginx engine used as a web server for this domain.<br> **FCGI:** When using `nginx_engine`, select the FCGI PHP module.<br> **Proxy server:** Select a regular PHP module (not FCGI) if Nginx is used as a proxy server for Apache.<br> **Non-existent module:** If the specified Nginx module is not installed, the domain will be ignored.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** (empty) |
-| `node_engine` | The Node.js engine used to run Node.js applications for this domain.<br> **Node.js installation:** First install the required version of Node.js using the NVM add-on.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** (empty) |
-| `php_engine` | The PHP engine used to process PHP files for this domain.<br> **Non-existent module:** If the specified PHP module is not installed, the domain will be ignored.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** (empty) |
-| `project_dir` | The project's root directory, used by the `osp project <DOMAIN>` command.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** `{base_dir}` |
-| `project_url` | The URL opened when selecting the **Open project in browser** item in the Open Server Panel menu.<br> **Admin panel:** Use this parameter to specify the URL of the CMS admin panel.<br> **Default value:** `https://{host_decoded}` |
-| `public_dir` | The project's public directory. Template variables can be used.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** `{base_dir}` |
-| `ssl` | Enable/disable SSL (`on`/`off`). If SSL is disabled, working with the domain over HTTPS will not be possible.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** `on` |
-| `ssl_cert_file` | Certificate file. Template variables can be used.<br> **Default value:** automatically generated certificate |
-| `ssl_key_file` | Key file. Template variables can be used.<br> **Default value:** automatically generated key |
-| `start_command` | Project start command (for example, `nodemon app.js`).<br> **Encoding:** By default, encoding 65001 (UTF-8) is used. You can change the encoding with the command `chcp <CODEPAGE>`.<br> **Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br> **Default value:** (empty) |
-| `terminal_codepage` | Console codepage when working with the project environment (for example, `65001` or `1251`). If the parameter is not set locally and globally, the codepage set for the PHP module environment will be used.<br> **Inheritance:** If the parameter is not set locally, the global value from the main Open Server Panel settings is used.<br> **Default value:** (empty) |
+| `aliases` | Domain aliases (space-separated).<br>**Subdomains:** Aliases without a dot (`.`) are considered subdomains and are appended with the domain name (for example, `www` -> `www.test.local`).<br>**Other domains:** You can use other domains as aliases (for example, when moving a site to a new domain).<br>**Important:** Aliases of the form `*.example.local` are not supported by the HOSTS file in Windows. Do not use `*` as a wildcard without activating a DNS module (Bind or Unbound) and properly configuring the domain zone.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `www` |
+| `enabled` | Enable/disable the project (`on`/`off`).<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `on` |
+| `environment` | A list of add-ons and modules (space-separated), whose environments are appended to the project environment when it is activated with the `osp project <DOMAIN>` command.<br>**`System` (default):** Allows you to use programs installed on the system (for example, `git.exe` or `ssh.exe`). Only disable `System` if there are conflicts with system software.<br>**PHP/Nginx/Node.js modules:** The environments of these modules are always connected (if set for the domain) and do not need to be specified in this parameter.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `System` |
+| `http_port` | Port for HTTP protocol.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `80` |
+| `https_port` | Port for HTTPS protocol.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `443`  |
+| `ip` | IP address of the domain.<br>**Multiple IP addresses:** You can specify multiple IP addresses (space-separated) and use IPv6. When updating the HOSTS file, the first specified IP will be assigned to the domain.<br>**Important:** Do not assign the same IP address to domains with different values for `php_engine` or `nginx_engine`.<br>**Automatic assignment:** Leave the value blank for automatic IP address assignment.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** (empty) |
+| `nginx_engine` | The Nginx engine used as a web server for this domain.<br>**FCGI:** When using `nginx_engine`, select the FCGI PHP module.<br>**Proxy server:** Select a regular PHP module (not FCGI) if Nginx is used as a proxy server for Apache.<br>**Non-existent module:** If the specified Nginx module is not installed, the domain will be ignored.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** (empty) |
+| `node_engine` | The Node.js engine used to run Node.js applications for this domain.<br>**Node.js installation:** First install the required version of Node.js using the NVM add-on.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** (empty) |
+| `php_engine` | The PHP engine used to process PHP files for this domain.<br>**Non-existent module:** If the specified PHP module is not installed, the domain will be ignored.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** (empty) |
+| `project_dir` | The project's root directory, used by the `osp project <DOMAIN>` command.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `{base_dir}` |
+| `project_url` | The URL opened when selecting the **Open project in browser** item in the Open Server Panel menu.<br>**Admin panel:** Use this parameter to specify the URL of the CMS admin panel.<br>**Default value:** `https://{host_decoded}` |
+| `public_dir` | The project's public directory. Template variables can be used.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `{base_dir}` |
+| `ssl` | Enable/disable SSL (`on`/`off`). If SSL is disabled, working with the domain over HTTPS will not be possible.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `on` |
+| `ssl_cert_file` | Certificate file. Template variables can be used.<br>**Default value:** automatically generated certificate |
+| `ssl_key_file` | Key file. Template variables can be used.<br>**Default value:** automatically generated key |
+| `start_command` | Project start command (for example, `nodemon app.js`).<br>**Encoding:** By default, encoding 65001 (UTF-8) is used. You can change the encoding with the command `chcp <CODEPAGE>`.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** (empty) |
+| `terminal_codepage` | Console codepage when working with the project environment (for example, `65001` or `1251`). If the parameter is not set locally and globally, the codepage set for the PHP module environment will be used.<br>**Inheritance:** If the parameter is not set locally, the global value from the main Open Server Panel settings is used.<br>**Default value:** (empty) |
 
 #### Template variables
 
@@ -982,20 +982,20 @@ This section contains the settings for the menu item. All parameters are optiona
 
 | Parameter | Description |
 |---|---|
-| `caption` | The text of the menu item. You can use language constants (for example, `{lang_xxx}`).<br> **Default value:** (empty) |
-| `category` | Category of the menu item. You can use language constants (for example, `{lang_xxx}`).<br> **Subcategories:** One level of nesting is allowed (for example, `My Bookmarks\Work`).<br> **Menu root:** If no category is specified, the item will be created in the menu root.<br> **Special values:**<br> - `projects`, `modules`, `addons`: The item will be added to the action menu for projects, modules, or add-ons.<br> - `projects\<domain_name>`, `modules\<module_name>`, `addons\<addon_name>`: The item will be added to the action menu for a specific project, module, or add-on.<br> **Default value:** (empty) |
-| `command` | The command to execute when selecting this menu item. If no command is specified, the menu item will be ignored.<br> **Default value:** (empty) |
-| `enabled` | Show the menu item (`on`/`off`).<br> **Default value:** `on` |
-| `hide` | Hide the window of the called application (`on`/`off`).<br> **Note:** This option only affects the called subroutine and does not affect new processes created by this subroutine.<br> **Default value:** `off` |
-| `hr_after` | Display a separator below the menu item (`on`/`off`).<br> **Default value:** `off` |
-| `hr_before` | Display a separator above the menu item (`on`/`off`).<br> **Default value:** `off` |
-| `icon` | Icon name from the Font Awesome Free (Solid/Regular/Brands) set.<br> **Default value:** (empty) |
-| `need_category` | Show the menu item only for modules or add-ons belonging to the specified category (MySQL, PHP, etc.). Not to be confused with the menu item category.<br> **Supported categories:** `modules`, `addons`, `modules\<module_name>`, `addons\<addon_name>`.<br> **Default value:** (empty) |
-| `need_module_shell` | Show the menu item only if the module specified in the parent menu item has/doesn't have a shell/cli shell.<br> **Supported categories:** `modules`, `modules\<module_name>`.<br> **Default value:** (empty)<br> **Allowed values:** `on`, `off` |
-| `need_state` | Show the menu item only when the module specified in the parent menu item is in the desired state (enabled/disabled).<br> **Supported categories:** `modules`, `modules\<module_name>`.<br> **Default value:** (empty)<br> **Allowed values:** `on`, `off` |
-| `need_start_command` | Show the menu item only if a start command is specified in the project settings (see `start_command`).<br> **Supported categories:** `projects`, `projects\<domain_name>`.<br> **Default value:** (empty)<br> **Allowed values:** `on`, `off` |
-| `need_use_win_terminal` | Show the menu item only when the `use_win_terminal` option is enabled/disabled in the Open Server Panel settings.<br> **Default value:** (empty)<br> **Allowed values:** `on`, `off` |
-| `work_directory` | Working directory to execute the command (see `command`).<br> **Important:** The current directory may change during the execution of some commands (for example, `osp project ...`) and may not match the initial working directory.<br> **Default value:** `{root_dir}` |
+| `caption` | The text of the menu item. You can use language constants (for example, `{lang_xxx}`).<br>**Default value:** (empty) |
+| `category` | Category of the menu item. You can use language constants (for example, `{lang_xxx}`).<br>**Subcategories:** One level of nesting is allowed (for example, `My Bookmarks\Work`).<br>**Menu root:** If no category is specified, the item will be created in the menu root.<br>**Special values:**<br>- `projects`, `modules`, `addons`: The item will be added to the action menu for projects, modules, or add-ons.<br>- `projects\<domain_name>`, `modules\<module_name>`, `addons\<addon_name>`: The item will be added to the action menu for a specific project, module, or add-on.<br>**Default value:** (empty) |
+| `command` | The command to execute when selecting this menu item. If no command is specified, the menu item will be ignored.<br>**Default value:** (empty) |
+| `enabled` | Show the menu item (`on`/`off`).<br>**Default value:** `on` |
+| `hide` | Hide the window of the called application (`on`/`off`).<br>**Note:** This option only affects the called subroutine and does not affect new processes created by this subroutine.<br>**Default value:** `off` |
+| `hr_after` | Display a separator below the menu item (`on`/`off`).<br>**Default value:** `off` |
+| `hr_before` | Display a separator above the menu item (`on`/`off`).<br>**Default value:** `off` |
+| `icon` | Icon name from the Font Awesome Free (Solid/Regular/Brands) set.<br>**Default value:** (empty) |
+| `need_category` | Show the menu item only for modules or add-ons belonging to the specified category (MySQL, PHP, etc.). Not to be confused with the menu item category.<br>**Supported categories:** `modules`, `addons`, `modules\<module_name>`, `addons\<addon_name>`.<br>**Default value:** (empty) |
+| `need_module_shell` | Show the menu item only if the module specified in the parent menu item has/doesn't have a shell/cli shell.<br>**Supported categories:** `modules`, `modules\<module_name>`.<br>**Default value:** (empty)<br>**Allowed values:** `on`, `off` |
+| `need_state` | Show the menu item only when the module specified in the parent menu item is in the desired state (enabled/disabled).<br>**Supported categories:** `modules`, `modules\<module_name>`.<br>**Default value:** (empty)<br>**Allowed values:** `on`, `off` |
+| `need_start_command` | Show the menu item only if a start command is specified in the project settings (see `start_command`).<br>**Supported categories:** `projects`, `projects\<domain_name>`.<br>**Default value:** (empty)<br>**Allowed values:** `on`, `off` |
+| `need_use_win_terminal` | Show the menu item only when the `use_win_terminal` option is enabled/disabled in the Open Server Panel settings.<br>**Default value:** (empty)<br>**Allowed values:** `on`, `off` |
+| `work_directory` | Working directory to execute the command (see `command`).<br>**Important:** The current directory may change during the execution of some commands (for example, `osp project ...`) and may not match the initial working directory.<br>**Default value:** `{root_dir}` |
 
 #### Template variables
 
@@ -1083,8 +1083,8 @@ This section contains the main settings of the module. All parameters are option
 
 | Parameter | Description |
 |---|---|
-| `ip` | IP address of the module.<br> **Multiple IP addresses:** You can specify multiple IP addresses (space-separated) and use IPv6 if the module supports it. When updating the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file, the first IP address specified will be used.<br> **DNS:** This parameter is ignored for DNS modules. |
-| `port` | Port of the module.<br> **PHP/Nginx/DNS:** This parameter is ignored for PHP, Nginx, and DNS modules. |
+| `ip` | IP address of the module.<br>**Multiple IP addresses:** You can specify multiple IP addresses (space-separated) and use IPv6 if the module supports it. When updating the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file, the first IP address specified will be used.<br>**DNS:** This parameter is ignored for DNS modules. |
+| `port` | Port of the module.<br>**PHP/Nginx/DNS:** This parameter is ignored for PHP, Nginx, and DNS modules. |
 | `clean_directories` | Directories to be cleared before starting the module (space-separated). For example: cache, temporary files, etc. Template variables can be used. |
 | `log_directory` | Directory for storing module logs. Created automatically if it doesn't exist. Template variables can be used. |
 | `log_level_values` | Available logging levels (not supported by all modules). |
@@ -1092,20 +1092,20 @@ This section contains the main settings of the module. All parameters are option
 | `query_log_values` | Available query logging levels (not supported by all modules). |
 | `query_log_level` | Query logging level (value from `query_log_values`). |
 | `shell_command` | Command to launch the module's shell/cli shell. Template variables can be used. |
-| `ssl_auto_cert` | Automatic generation and use of SSL certificate (`on`/`off`).<br> **Disabling:**<br> - This parameter is always set to `off` if the module's IP address is not specified.<br> - When disabling this parameter, you must manually configure the module's SSL settings (disable SSL or specify your own keys and certificates).<br> - **Browsers without Windows Certificate Store (e.g., Firefox):** [Import](https://github.com/OSPanel/OpenServerPanel/wiki#importing-the-root-ssl-certificate) the Open Server Panel root certificate (`data\ssl\root\cert.crt`) into the browser. Repeat the import after each regeneration of the root certificate with the command `osp cacert init`. |
+| `ssl_auto_cert` | Automatic generation and use of SSL certificate (`on`/`off`).<br>**Disabling:**<br>- This parameter is always set to `off` if the module's IP address is not specified.<br>- When disabling this parameter, you must manually configure the module's SSL settings (disable SSL or specify your own keys and certificates).<br>- **Browsers without Windows Certificate Store (e.g., Firefox):** [Import](https://github.com/OSPanel/OpenServerPanel/wiki#importing-the-root-ssl-certificate) the Open Server Panel root certificate (`data\ssl\root\cert.crt`) into the browser. Repeat the import after each regeneration of the root certificate with the command `osp cacert init`. |
 | `start_command` | Command to start the module. Template variables can be used. |
 | `start_directory` | Module start directory (must exist). Template variables can be used. |
 | `work_directories` | Directories required for the module to work (space-separated). Created automatically if they don't exist. Template variables can be used. |
-| `used_addons_environment` | List of add-ons (space-separated) whose environments (if any) are appended to the module's environment. Information indicators in the console do not display these additional environments.<br> **Important:** Use this option only if you fully understand its purpose. |
-| `allowed_system_env_vars` | List of Windows environment variables (space-separated) passed to the module's environment.<br> **Purpose:** Filtering the module's working environment from the environment of similar software installed on the system.<br> **Important:** Only modify this list if you fully understand the consequences.<br> **`auto` value (default):** The global value from the main Open Server Panel settings is used. |
-| `log_max_filesize` | Maximum log file size (0 — no limit).<br> **File recreation:** When the specified size is exceeded, the log file will be recreated on the next module startup.<br> **`auto` value (default):** The global value from the main Open Server Panel settings is used.<br> **Units:** `B` (bytes), `K` (kilobytes), `M` (megabytes), `G` (gigabytes), `T` (terabytes).<br> **Log cleaning on startup:** Set the value to 1 (byte) to clear logs on every module startup. |
-| `log_write_title` | Add a header to the log file each time the module is started (`on`/`off`). Useful for separating work sessions if automatic log cleaning is disabled.<br> **`auto` value (default):** The global value from the main Open Server Panel settings is used. |
-| `max_probation_fails` | Maximum number of consecutive (in a row) unsuccessful module starts (see `probation`), after which the module will go into the "Error" state.<br> **`auto` value (default):** The global value from the main Open Server Panel settings is used. |
-| `max_shutdown_time` | Maximum module shutdown time (0 — no limit).<br> **Forced shutdown:** If the module does not shut down within the specified time, it will be forcibly terminated.<br> **Minimum value:** 30 seconds.<br> **Important:** Do not set this limit without fully understanding the consequences. Premature termination of the module can lead to problems (data corruption, incomplete log writing, etc.).<br> **`auto` value (default):** The global value from the main Open Server Panel settings is used.<br> **Units:** `s` (seconds), `m` (minutes), `h` (hours), `d` (days). |
-| `probation` | Module health check time (probation period).<br> **Countdown start:** From the moment the module starts successfully.<br> **"Error" state:** If the module terminates unexpectedly during the probation period, it will not be restarted and will go into the "Error" state. This state is also set if the module cannot start at the system level.<br> **Disabling:** A value of 0 disables the probation period. The module will always be restarted on failure.<br> **Recommendations:** It is not recommended to set a value of 0 or a very short check period (less than 30 seconds).<br> **`auto` value (default):** The global value from the main Open Server Panel settings is used.<br> **Units:** `s` (seconds), `m` (minutes), `h` (hours), `d` (days). |
-| `silent_mode` | Silent mode (`on`/`off`). This mode disables pop-up error messages from the Windows Error Reporting service and the module itself.<br> **Disabling:** Only disable this mode to diagnose problems with the module.<br> **`auto` value (default):** The global value from the main Open Server Panel settings is used. |
-| `terminal_codepage` | Console codepage when working with the module's environment.<br> **Special values:**<br> - `system`: System codepage.<br> - `auto`: Global value from the main Open Server Panel settings.<br> **Empty value:** The console codepage will not change when activating the module's environment or its shell/cli shell. |
-| `time_zone` | Time zone in `Etc/GMT` format (for example, `Etc/GMT-3`).<br> **Special values:**<br> - `system`: System time zone.<br> - `auto`: Global value from the main Open Server Panel settings.<br> **Important:** The `Etc/GMT` format differs from UTC in reverse order (for example, `Etc/GMT-3` = `UTC/GMT+3` = `UTC+03:00` = `Europe/Moscow`). |
+| `used_addons_environment` | List of add-ons (space-separated) whose environments (if any) are appended to the module's environment. Information indicators in the console do not display these additional environments.<br>**Important:** Use this option only if you fully understand its purpose. |
+| `allowed_system_env_vars` | List of Windows environment variables (space-separated) passed to the module's environment.<br>**Purpose:** Filtering the module's working environment from the environment of similar software installed on the system.<br>**Important:** Only modify this list if you fully understand the consequences.<br>**`auto` value (default):** The global value from the main Open Server Panel settings is used. |
+| `log_max_filesize` | Maximum log file size (0 — no limit).<br>**File recreation:** When the specified size is exceeded, the log file will be recreated on the next module startup.<br>**`auto` value (default):** The global value from the main Open Server Panel settings is used.<br>**Units:** `B` (bytes), `K` (kilobytes), `M` (megabytes), `G` (gigabytes), `T` (terabytes).<br>**Log cleaning on startup:** Set the value to 1 (byte) to clear logs on every module startup. |
+| `log_write_title` | Add a header to the log file each time the module is started (`on`/`off`). Useful for separating work sessions if automatic log cleaning is disabled.<br>**`auto` value (default):** The global value from the main Open Server Panel settings is used. |
+| `max_probation_fails` | Maximum number of consecutive (in a row) unsuccessful module starts (see `probation`), after which the module will go into the "Error" state.<br>**`auto` value (default):** The global value from the main Open Server Panel settings is used. |
+| `max_shutdown_time` | Maximum module shutdown time (0 — no limit).<br>**Forced shutdown:** If the module does not shut down within the specified time, it will be forcibly terminated.<br>**Minimum value:** 30 seconds.<br>**Important:** Do not set this limit without fully understanding the consequences. Premature termination of the module can lead to problems (data corruption, incomplete log writing, etc.).<br>**`auto` value (default):** The global value from the main Open Server Panel settings is used.<br>**Units:** `s` (seconds), `m` (minutes), `h` (hours), `d` (days). |
+| `probation` | Module health check time (probation period).<br>**Countdown start:** From the moment the module starts successfully.<br>**"Error" state:** If the module terminates unexpectedly during the probation period, it will not be restarted and will go into the "Error" state. This state is also set if the module cannot start at the system level.<br>**Disabling:** A value of 0 disables the probation period. The module will always be restarted on failure.<br>**Recommendations:** It is not recommended to set a value of 0 or a very short check period (less than 30 seconds).<br>**`auto` value (default):** The global value from the main Open Server Panel settings is used.<br>**Units:** `s` (seconds), `m` (minutes), `h` (hours), `d` (days). |
+| `silent_mode` | Silent mode (`on`/`off`). This mode disables pop-up error messages from the Windows Error Reporting service and the module itself.<br>**Disabling:** Only disable this mode to diagnose problems with the module.<br>**`auto` value (default):** The global value from the main Open Server Panel settings is used. |
+| `terminal_codepage` | Console codepage when working with the module's environment.<br>**Special values:**<br>- `system`: System codepage.<br>- `auto`: Global value from the main Open Server Panel settings.<br>**Empty value:** The console codepage will not change when activating the module's environment or its shell/cli shell. |
+| `time_zone` | Time zone in `Etc/GMT` format (for example, `Etc/GMT-3`).<br>**Special values:**<br>- `system`: System time zone.<br>- `auto`: Global value from the main Open Server Panel settings.<br>**Important:** The `Etc/GMT` format differs from UTC in reverse order (for example, `Etc/GMT-3` = `UTC/GMT+3` = `UTC+03:00` = `Europe/Moscow`). |
 
 #### Template variables
 
@@ -1172,10 +1172,10 @@ Sections with this name describe working with configuration file templates and o
 |---|---|---|
 | `comment` | Yes | The comment character used in the configuration file. |
 | `destination` | Yes | Path to the temporary file. This file is recreated every time the module is initialized and cannot be edited. |
-| `enabled` | No | Enable/disable the use of this configuration file (`on`/`off`).<br> **`off` value:** The file is temporarily not used.<br> **Default value:** `on` |
-| `encoding` | No | Configuration file encoding.<br> **Allowed values:** `UTF8`, `ANSI`, `ASCII`.<br> **Default value:** `UTF8` |
+| `enabled` | No | Enable/disable the use of this configuration file (`on`/`off`).<br>**`off` value:** The file is temporarily not used.<br>**Default value:** `on` |
+| `encoding` | No | Configuration file encoding.<br>**Allowed values:** `UTF8`, `ANSI`, `ASCII`.<br>**Default value:** `UTF8` |
 | `directory_separator` | Yes | The directory separator used in resource paths. |
-| `source_dir` | No | Directory to search for the source template file.<br> **Default value:** `.\config\<module_name>\<profile_name>\templates` |
+| `source_dir` | No | Directory to search for the source template file.<br>**Default value:** `.\config\<module_name>\<profile_name>\templates` |
 
 #### Template variables
 
