@@ -149,7 +149,7 @@ Open Server Panel can run on older versions of Windows (x64), but with some limi
 
 ### Installing Additional Modules
 
-To install additional modules, run the Open Server Panel installer again.
+To install additional modules, run the Open Server Panel installer again, deselect all components, and select only the necessary modules.
 
 ### Using the Portable Version on Another Computer
 
