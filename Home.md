@@ -163,7 +163,7 @@ When using the portable version of Open Server Panel on another computer, you ne
 
 2. **Specify Paths to Projects:**
     * In the `projects_search_path` parameter, list the drives or directories where your projects are located, separated by semicolons (`;`).
-    * **Allowed Characters:** `A-Za-z0-9-+_.\:`
+    * **Allowed characters for paths:** `A-Za-z0-9-+_.\:`
     * **Example:** `projects_search_path = C:\OSPanel\home;D:\projects`
 
 3. **Save the changes** and **restart** Open Server Panel.
