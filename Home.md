@@ -116,8 +116,25 @@ Open Server Panel can run on older versions of Windows (x64), but with some limi
 4. **Configuring the Firewall/Antivirus:**
     * **Exceptions:** Add the Open Server Panel directory to your firewall/antivirus exceptions.
     * **Protecting the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) File:** If your firewall/antivirus is protecting the HOSTS file and ignoring added exceptions, disable this feature.
+    * **Traffic Monitoring:** Disable the traffic monitoring or interception feature in your firewall/antivirus. Such actions by security software can slow down work with local projects, cause issues with SSL certificates, and lead to other unexpected errors.
 
-**Important:** Incorrect firewall/antivirus configuration can significantly reduce the performance of Open Server Panel. Constantly scanning files used by modules creates an additional load on the system. On older computers with HDD drives, this can lead to a serious drop in performance, making it practically impossible to work with Open Server Panel.
+### Impact of Antivirus on Program Performance
+
+If the program is not added to the antivirus's trusted applications list, the antivirus may:
+
+1. **Scan the program every time it is launched:**
+   - The antivirus will check the program's executable files (e.g., `.exe`) for malicious code.
+
+2. **Scan files used by the program:**
+   - The antivirus will analyze any files the program opens or creates (e.g., project files, configuration files, temporary files, etc.) to prevent potential threats.
+
+3. **Slow down the program's performance:**
+   - Continuous real-time file scanning can significantly reduce performance, especially if the program frequently interacts with a large number of files or performs intensive read/write operations.
+
+4. **Block certain actions:**
+   - If the program interacts with the network, the antivirus may monitor its network requests. This can sometimes cause conflicts, such as SSL certificate issues or slower connections. For example, there have been cases where Composer stopped working due to an antivirus substituting the certificate.
+
+To avoid performance issues and conflicts, it is recommended to add the program to the antivirus's exceptions (trusted applications) list.
 
 ### First Launch
 
@@ -145,7 +162,16 @@ Open Server Panel can run on older versions of Windows (x64), but with some limi
     * If the **System Preparation Tool** was not run during installation, run it using the command `osp sysprep` in the CLI interface.
     * **Important:** After completing the system preparation, be sure to restart your computer.
 
-**Warning:** Open Server Panel will not work correctly without first preparing the system using the System Preparation Tool. Learn more about the utility's functions [here](https://github.com/OSPanel/SystemPreparationTool?tab=readme-ov-file#system-preparation-tool).
+    **Warning:** Open Server Panel will not work correctly without first preparing the system using the System Preparation Tool. Learn more about the utility's functions [here](https://github.com/OSPanel/SystemPreparationTool?tab=readme-ov-file#system-preparation-tool).
+
+**Done!**
+
+You have successfully launched Open Server Panel for the first time! After installation, several test projects are available for you to use. To get them running, follow these steps:
+
+1. In the program menu, select the PHP version for each project.
+2. Activate the required modules.
+
+**Important:** Note that all modules are disabled by default.
 
 ### Installing Additional Modules
 
