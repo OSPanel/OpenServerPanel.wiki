@@ -118,7 +118,7 @@ Open Server Panel can run on older versions of Windows (x64), but with some limi
     * **Protecting the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) File:** If your firewall/antivirus is protecting the HOSTS file and ignoring added exceptions, disable this feature.
     * **Traffic Monitoring:** Disable the traffic monitoring or interception feature in your firewall/antivirus. Such actions by security software can slow down work with local projects, cause issues with SSL certificates, and lead to other unexpected errors.
 
-### Impact of Antivirus on Program Performance
+### Impact of antivirus on program performance
 
 If the program is not added to the antivirus's trusted applications list, the antivirus may:
 
@@ -164,6 +164,8 @@ To avoid performance issues and conflicts, it is recommended to add the program 
 
     **Warning:** Open Server Panel will not work correctly without first preparing the system using the System Preparation Tool. Learn more about the utility's functions [here](https://github.com/OSPanel/SystemPreparationTool?tab=readme-ov-file#system-preparation-tool).
 
+6. **Selecting Configuration and Starting Modules:** In the program menu, select the PHP modules for the default projects and make sure to enable them.
+
 **Done!**
 
 You have successfully launched Open Server Panel for the first time! After installation, several test projects are available for you to use. To get them running, follow these steps:
@@ -194,16 +196,23 @@ When using the portable version of Open Server Panel on another computer, you ne
 
 3. **Save the changes** and **restart** Open Server Panel.
 
-### Creating a Project Configuration File
+### Creating your first project
 
-1. **Create a Directory:** In the root directory of each project, create a subdirectory named `.osp`.
+1. **Create the project root directory:**
+   In the `home` folder, create the project's root directory, for example, `home\example.local`.
+   Inside it, create a `.osp` subdirectory for project settings and, if needed, a `public` subdirectory for storing your project files.
 
-2. **Create a Configuration File:** Inside the `.osp` directory, create a file named `project.ini` with the following content:
+2. **Create the configuration file:**
+   In the `home\example.local\.osp` directory, create a `project.ini` file with the following content:
 
-    ```ini
-    [domain_name]
-    ```
-    Replace `[domain_name]` with the desired domain name for your project.
+   ```ini
+   [domain_name]
+
+   public_dir = {base_dir}\public
+   php_engine = PHP-7.2
+   ```
+
+   Replace `domain_name` with your desired project domain name and `PHP-7.2` with the preferred PHP version.
 
 ### Choosing the Server Configuration
 
