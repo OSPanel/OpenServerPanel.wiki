@@ -214,6 +214,8 @@ When using the portable version of Open Server Panel on another computer, you ne
 
    Replace `domain_name` with your desired project domain name and `PHP-7.2` with the preferred PHP version.
 
+   If multiple projects are located in the same root folder, you can add multiple configuration blocks in a single file `project.ini`.
+
 ### Choosing the Server Configuration
 
 After restarting Open Server Panel, you can select the desired PHP and Nginx versions for your projects through the program menu.
