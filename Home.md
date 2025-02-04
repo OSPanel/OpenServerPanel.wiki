@@ -196,7 +196,7 @@ When using the portable version of Open Server Panel on another computer, you ne
 
 3. **Save the changes** and **restart** Open Server Panel.
 
-### Creating your first project
+### Example of creating a project
 
 1. **Create the project root directory:**
    In the `home` folder, create the project's root directory, for example, `home\example.local`.
