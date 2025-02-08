@@ -115,7 +115,7 @@ Open Server Panel can run on older versions of Windows (x64), but with some limi
 
 4. **Configuring the Firewall/Antivirus:**
     * **Exceptions:** Add the Open Server Panel directory to your firewall/antivirus exceptions.
-    * **Protecting the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) File:** If your firewall/antivirus is protecting the HOSTS file and ignoring added exceptions, disable this feature.
+    * **Protecting the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) File:** If your firewall/antivirus protects the HOSTS file and ignores programs added to exceptions, disable this feature.
     * **Traffic Monitoring:** Disable the traffic monitoring or interception feature in your firewall/antivirus. Such actions by security software can slow down work with local projects, cause issues with SSL certificates, and lead to other unexpected errors.
 
 ### Impact of antivirus on program performance
