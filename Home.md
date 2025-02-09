@@ -835,7 +835,10 @@ This section contains the settings for the Open Server Panel menu.
 | Parameter | Description |
 |---|---|
 | `do_not_group_single_item` | Do not group lists containing only one item (see `show_addons_in_groups`, `show_modules_in_groups` and `show_projects_in_groups`).<br>**Default value:** `on` |
-| `show_icons` | Show icons in the Open Server Panel menu (`on`/`off`).<br>**Default value:** `on` |
+| `icon_theme` | Theme for menu icons (`default`/`cobalt`/`dualtone`).<br>**Default value:** `dualtone` |
+| `font_size` | Menu font size in pixels.<br>**Default value:** `auto` |
+| `native_rendering` | Enable system menu rendering (`on`/`off`). Enable this option only when compatibility with screen readers is required.<br>**Default value:** `off` |
+| `show_icons` | Show icons in the Open Server Panel menu (`on`/`off`). Icons are not displayed when the native_rendering option is enabled.<br>**Default value:** `on` |
 | `show_addons` | Show the Add-ons menu (`on`/`off`).<br>**Default value:** `on` |
 | `show_addons_in_groups` | Group add-ons in the menu (`on`/`off`).<br>**Default value:** `on` |
 | `show_addons_in_submenu` | Show the Add-ons menu in a separate submenu (`on`/`off`).<br>**Default value:** `on` |
