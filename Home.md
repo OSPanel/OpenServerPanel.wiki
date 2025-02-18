@@ -242,7 +242,8 @@ If your browser does not use the Windows certificate store (for example, Firefox
 2. **Path to the Certificate:** `data\ssl\root\cert.crt`
 3. Restart the browser.
 
-**Important:** Repeat the certificate import after each regeneration of the root certificate using the command `osp cacert init`.
+> [!IMPORTANT]
+> Repeat the certificate import after each regeneration of the root certificate using the command `osp cacert init`.
 
 ### Additional Information
 
