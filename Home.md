@@ -139,7 +139,8 @@ To avoid performance issues and conflicts, it is recommended to add the program 
 
 ### First Launch
 
-**Important:** Running Open Server Panel with administrator rights is **not recommended**. This can pose a potential security risk and is not a requirement for the program to work.
+> [!CAUTION]
+> Running Open Server Panel with administrator rights is **not recommended**. This can pose a potential security risk and is not a requirement for the program to work.
 
 1. **Launching the Program:**
     * Launch Open Server Panel from the Start menu or manually by running the `.\bin\ospanel.exe` file (for portable installation).
