@@ -164,9 +164,8 @@ To avoid performance issues and conflicts, it is recommended to add the program 
     * If the **System Preparation Tool** was not run during installation, run it using the command `osp sysprep` in the CLI interface.
     * **Important:** After completing the system preparation, be sure to restart your computer.
 
-    **Warning:** Open Server Panel will not work correctly without first preparing the system using the System Preparation Tool. Learn more about the utility's functions [here](https://github.com/OSPanel/SystemPreparationTool?tab=readme-ov-file#system-preparation-tool).
-
-6. **Selecting Configuration and Starting Modules:** In the program menu, select the PHP modules for the default projects and make sure to enable them.
+> [!IMPORTANT]
+> Open Server Panel will not work correctly without first preparing the system using the System Preparation Tool. Learn more about the utility's functions [here](https://github.com/OSPanel/SystemPreparationTool?tab=readme-ov-file#system-preparation-tool).
 
 **Done!**
 
