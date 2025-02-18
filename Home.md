@@ -256,7 +256,8 @@ If your browser does not use the Windows certificate store (for example, Firefox
 
 Open Server Panel uses `CMD.exe` (the standard Windows command-line interpreter) by default. To view environment variables and their values, use the `set` command.
 
-**Recommendation:** For a more convenient and modern experience, it is recommended to install and use **[Windows Terminal](https://github.com/microsoft/terminal)**. Windows Terminal is a new application for working with the command line that supports various shells, including Command Prompt, PowerShell, and WSL.
+> [!TIP]
+> For a more convenient and modern experience, it is recommended to install and use **[Windows Terminal](https://github.com/microsoft/terminal)**. Windows Terminal is a new application for working with the command line that supports various shells, including Command Prompt, PowerShell, and WSL.
 
 You can control the console selection using the `use_win_terminal` parameter in the configuration file.
 
