@@ -815,7 +815,8 @@ The following Nginx modules have been added to the Open Server Panel distributio
 
 Open Server Panel and its modules store their settings in the `.\config\program.ini` file.
 
-**Important:** You need to restart Open Server Panel to apply any changes.
+> [!IMPORTANT]
+> You need to restart Open Server Panel to apply any changes.
 
 ### Section `[main]`
 
