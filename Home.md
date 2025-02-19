@@ -1395,7 +1395,8 @@ Each Open Server Panel module has the following minimum file structure:
     * **Data:** Create a directory `.\data\<module_name>\default` and copy the contents of the directory `.\modules\<module_name>\ospanel_data\default_data` into it (if any).
 9.  **Restart Open Server Panel.**
 
-**Important:** Do not use the directories `.\modules\<module_name>\ospanel_data\default` and `.\modules\<module_name>\ospanel_data\default_data` to work with the module. These directories store the original profile and are used to restore the module settings.
+> [!CAUTION]
+> Do not use the directories `.\modules\<module_name>\ospanel_data\default` and `.\modules\<module_name>\ospanel_data\default_data` to work with the module. These directories store the original profile and are used to restore the module settings.
 
 ## FAQ
 
