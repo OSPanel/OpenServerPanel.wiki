@@ -517,7 +517,7 @@ redis-cli -v
 > For convenient application launching, use [nodemon](https://nodemon.io). An example of using `nodemon` can be found [here](https://www.digitalocean.com/community/tutorials/workflow-nodemon).
 
 > [!IMPORTANT]
-> Pay attention only to error messages from NVM.
+> When working with NVM, pay attention only to error messages.
 > Ignore NVM advice on using `nvm ...` commands - they are not available in Open Server Panel.
 > This NVM implementation is due to the fact that the original NVM does not support the simultaneous use of multiple versions of Node.js.
 
