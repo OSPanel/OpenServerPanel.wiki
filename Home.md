@@ -436,7 +436,8 @@ osp on MySQL-5.7
 osp on PHP-7.4
 ```
 
-**Important:** For correct setting of the path to the temporary files directory (variables `TMP` and `TEMP`), connect the most important module last.
+> [!IMPORTANT]
+> For correct setting of the path to the temporary files directory (variables `TMP` and `TEMP`), connect the most important module last.
 
 ### Combining Environments
 
@@ -514,7 +515,8 @@ redis-cli -v
     * Ignore NVM advice on using `nvm ...` commands - they are not available in Open Server Panel.
     * This NVM implementation is due to the fact that the original NVM does not support the simultaneous use of multiple versions of Node.js.
 
-**Recommendation:** For convenient application launching, use [nodemon](https://nodemon.io). An example of using `nodemon` can be found [here](https://www.digitalocean.com/community/tutorials/workflow-nodemon).
+> [!TIP]
+> For convenient application launching, use [nodemon](https://nodemon.io). An example of using `nodemon` can be found [here](https://www.digitalocean.com/community/tutorials/workflow-nodemon).
 
 * **Configuring the Launch Command:** Specify the application launch command in the project settings using the `start_command` parameter.
 * **Example:** `start_command = nodemon app.js`
