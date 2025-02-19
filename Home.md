@@ -386,7 +386,8 @@ For the following CLI commands, you can use the `all` argument instead of the mo
 * `osp restart`
 * `osp status`
 
-**Important:** Only use the `all` argument if you are absolutely sure of your actions.
+> [!IMPORTANT]
+> Only use the `all` argument if you are absolutely sure of your actions.
 
 ### Process Environment
 
@@ -422,7 +423,8 @@ The current environment is always displayed in the console window title (or tab 
 * **Variable Name Conflicts:** If variables with the same name exist in different environments, the final variable value is taken from the environment of the module that was connected last (except for the `PATH` variable, whose values are combined).
 * **Switching Between Projects:** To switch between projects in the console, use the `osp project ...` command, which activates the project environment (PHP/Nginx/Node + modules and add-ons specified by the `environment` option in the `project.ini` file) and navigates to its root directory (see `project_dir`).
 
-**Important:** PHP modules are combined (except for modules with the `FCGI` prefix) and include Apache and PHP.
+> [!IMPORTANT]
+> PHP modules are combined (except for modules with the `FCGI` prefix) and include Apache and PHP.
 
 ### Enabling Multiple Modules
 
