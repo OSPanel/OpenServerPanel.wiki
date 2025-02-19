@@ -525,7 +525,8 @@ redis-cli -v
 
 The built-in task scheduler works similarly to the [Cron](https://en.wikipedia.org/wiki/Cron) daemon in Unix systems. Scheduler tasks are described in the `<project>\.osp\tasks.ini` file.
 
-**Important:** To apply changes to the `tasks.ini` file, you must restart Open Server Panel.
+> [!IMPORTANT]
+> To apply changes to the `tasks.ini` file, you must restart Open Server Panel.
 
 * **Base Directory:** All tasks are run in the base directory of the project (see `base_dir`).
 * **Project Status:** Tasks are not executed if the project is in the "Off" or "Error" state.
@@ -714,13 +715,11 @@ To connect to modules from PHP scripts and third-party applications, use the fol
 * For the SMTP server to successfully process an email, the sent email must contain a `FROM` header.
 * If the `FROM` header is missing, activate and fill in the `sendmail_from` variable in the `php.ini` file template.
 
-**Important:**
+> [!CAUTION]
+> Do not use internal module IP addresses! Internal IP addresses are used only for internal module operation and are subject to change. They are not intended for connecting to modules.
 
-* **Do not use internal module IP addresses:** Internal IP addresses are used only for internal module operation and are subject to change. They are not intended for connecting to modules.
-
-### Recommendation
-
-It is recommended to use **[DBeaver](https://dbeaver.io)** as a universal database manager. DBeaver supports various types of databases (MySQL, MariaDB, PostgreSQL, SQLite), is regularly updated, and works stably.
+> [!TIP]
+> It is recommended to use **[DBeaver](https://dbeaver.io)** as a universal database manager. DBeaver supports various types of databases (MySQL, MariaDB, PostgreSQL, SQLite), is regularly updated, and works stably.
 
 ## PHP Extensions
 
