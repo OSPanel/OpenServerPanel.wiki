@@ -738,10 +738,10 @@ To enable an extension:
 ### Extension Compatibility
 
 > [!CAUTION]
-> Do not change the order of extensions** in the `php.ini` file template. Extensions are connected in a certain order, depending on each other, and may not work if the activation order is changed.
+> Do not change the order of extensions in the `php.ini` file template. Extensions are connected in a certain order, depending on each other, and may not work if the activation order is changed.
 
 > [!TIP]
-> Enable only the extensions you need.** Activate an extension only if it is really required by your projects.
+> Enable only the extensions you need. Activate an extension only if it is really required by your projects.
 
 | Extension | Dependency | Incompatibility |
 |---|---|---|
