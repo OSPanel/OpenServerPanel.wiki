@@ -740,8 +740,12 @@ To enable an extension:
 > [!CAUTION]
 > Do not change the order of extensions in the `php.ini` file template. Extensions are connected in a certain order, depending on each other, and may not work if the activation order is changed.
 
-> [!TIP]
-> Enable only the extensions you need. Activate an extension only if it is really required by your projects.
+Don't enable all PHP extensions at once - only activate those that your websites actually need. This provides two advantages:
+
+1. Less chance of extensions conflicting with each other
+2. The program will run faster and use less computer memory
+
+For example, if your site doesn't work with Redis NoSQL databases, you don't need to enable the redis extension.
 
 | Extension | Dependency | Incompatibility |
 |---|---|---|
