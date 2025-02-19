@@ -1032,7 +1032,8 @@ This section contains the settings for the menu item. All parameters are optiona
 * **ID:** Unique identifier of the section.
 * **Sorting order:** Menu items are sorted in the same order as the corresponding sections are located in the `menu.ini` file.
 
-**Important:** Do not use the same ID for different sections.
+> [!CAUTION]
+> Do not use the same ID for different sections.
 
 | Parameter | Description |
 |---|---|
