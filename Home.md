@@ -982,7 +982,8 @@ To add your own domain configuration inside the automatically configured `<Virtu
 2. **Add configuration:** Add the necessary directives to the created file.
 3. **Restart Open Server Panel.**
 
-**Recommendation:** This method allows you to use your own configuration without having to configure the host parameters in detail. Keep in mind that you are already inside the `<VirtualHost>` (Apache) or `Server{}` (Nginx) block, and the main host parameters are already set.
+> [!TIP]
+> This method allows you to use your own configuration without having to configure the host parameters in detail. Keep in mind that you are already inside the `<VirtualHost>` (Apache) or `Server{}` (Nginx) block, and the main host parameters are already set.
 
 #### Method 2. Configuration replacement
 
@@ -994,7 +995,8 @@ To create your own `<VirtualHost>` (Apache) or `Server{}` (Nginx) block:
 2. **Add the configuration block:** Add the `<VirtualHost>` (Apache) or `Server{}` (Nginx) block with the full domain configuration to the created file.
 3. **Restart Open Server Panel.**
 
-**Important:** This method requires advanced knowledge of Apache/Nginx and Open Server Panel.
+> [!IMPORTANT]
+> This method requires advanced knowledge of Apache/Nginx and Open Server Panel.
 
 ### Other features
 
@@ -1016,9 +1018,8 @@ ANY_VALUE = SOMETHING
 
 The Open Server Panel menu provides access to basic settings (choosing a PHP version, choosing a profile, etc.) and commands (restarting modules, launching a shell, etc.).
 
-**Important:**
-
-* **Automatic initialization/restart:** When changing the PHP version of a project or the profile of a module's settings through the menu, the affected modules will be automatically initialized or restarted. Consider this when performing lengthy operations on the server.
+> [!NOTE]
+> When changing the PHP version of a project or the profile of a module's settings through the menu, the affected modules will be automatically initialized or restarted. Consider this when performing lengthy operations on the server.
 
 The menu configuration is stored in the `.\config\menu.ini` file. You can also create additional menu items in this file. Restart Open Server Panel to apply the changes.
 
