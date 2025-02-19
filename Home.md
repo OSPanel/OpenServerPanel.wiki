@@ -732,14 +732,16 @@ To enable an extension:
 
 **PHPINFO:** [PHP 7.2](https://ospanel.io/phpinfo/php-7.2.html) | [PHP 7.3](https://ospanel.io/phpinfo/php-7.3.html) | [PHP 7.4](https://ospanel.io/phpinfo/php-7.4.html) | [PHP 8.0](https://ospanel.io/phpinfo/php-8.0.html) | [PHP 8.1](https://ospanel.io/phpinfo/php-8.1.html) | [PHP 8.2](https://ospanel.io/phpinfo/php-8.2.html) | [PHP 8.3](https://ospanel.io/phpinfo/php-8.3.html)
 
-**Note:** If an extension is not available for a particular version of PHP, it means that the extension developers do not provide, develop, or compile a Windows version for that version of PHP.
+> [!NOTE]
+> If an extension is not available for a particular version of PHP, it means that the extension developers do not provide, develop, or compile a Windows version for that version of PHP.
 
 ### Extension Compatibility
 
-**Important:**
+> [!CAUTION]
+> Do not change the order of extensions** in the `php.ini` file template. Extensions are connected in a certain order, depending on each other, and may not work if the activation order is changed.
 
-* **Do not change the order of extensions** in the `php.ini` file template. Extensions are connected in a certain order, depending on each other, and may not work if the activation order is changed.
-* **Enable only the extensions you need.** Activate an extension only if it is really required by your projects.
+> [!TIP]
+> Enable only the extensions you need.** Activate an extension only if it is really required by your projects.
 
 | Extension | Dependency | Incompatibility |
 |---|---|---|
