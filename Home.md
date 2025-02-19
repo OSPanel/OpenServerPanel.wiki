@@ -510,16 +510,16 @@ redis-cli -v
 
 * **Built-in Tool:** NVM is included in the Open Server Panel distribution and is installed as an add-on.
 * **Working Through a Layer:** Interaction with NVM is carried out through a special layer using the command `osp node ...`.
-* **Important:**
-    * Pay attention only to error messages from NVM.
-    * Ignore NVM advice on using `nvm ...` commands - they are not available in Open Server Panel.
-    * This NVM implementation is due to the fact that the original NVM does not support the simultaneous use of multiple versions of Node.js.
+* **Configuring the Launch Command:** Specify the application launch command in the project settings using the `start_command` parameter.
+* **Example:** `start_command = nodemon app.js`
 
 > [!TIP]
 > For convenient application launching, use [nodemon](https://nodemon.io). An example of using `nodemon` can be found [here](https://www.digitalocean.com/community/tutorials/workflow-nodemon).
 
-* **Configuring the Launch Command:** Specify the application launch command in the project settings using the `start_command` parameter.
-* **Example:** `start_command = nodemon app.js`
+> [!IMPORTANT]
+> Pay attention only to error messages from NVM.
+> Ignore NVM advice on using `nvm ...` commands - they are not available in Open Server Panel.
+> This NVM implementation is due to the fact that the original NVM does not support the simultaneous use of multiple versions of Node.js.
 
 ## Task Scheduler
 
