@@ -4,12 +4,6 @@ Open Server Panel is a powerful alternative to [WAMP](https://en.wikipedia.org/w
 
 The application can be used in both stationary and portable modes. In portable mode, you can freely move the program folder across the disk or copy it to another computer. However, note that on older versions of Windows, full portability may be limited (due to the 255-character path limit). The package includes the [System Preparation Tool](https://github.com/OSPanel/SysPrepTool), designed to prepare Windows for working with Open Server Panel. It requires administrator rights to run.
 
-You can manage Open Server Panel in three ways:
-
-* Web interface (under development).
-* Command-line interface (CLI).
-* System tray menu.
-
 ## Key Features
 
 * **Full Customization:** Users have full access to the settings of all modules.
@@ -67,7 +61,7 @@ Open Server Panel can run on older versions of Windows (x64), but with some limi
     .
     ├── addons                    # Add-ons
     │   └── <addon_name>          # Main addon directory
-    │       └── ospanel_data      # Service files (source settings and configurations)
+    │       └── ospanel_data      # Service files (settings and configs)
     ├── bin                       # Common executable files
     ├── config                    # Settings
     │   ├── <module_name>         # Module settings
@@ -172,7 +166,7 @@ To avoid performance issues and conflicts, it is recommended to add the program 
 You have successfully launched Open Server Panel for the first time! After installation, several test projects are available for you to use. To get them running, follow these steps:
 
 1. In the program menu, select the PHP version for each project.
-2. Activate the required modules.
+2. Enable the selected modules.
 
 **Important:** Note that all modules are disabled by default.
 
@@ -185,17 +179,6 @@ To install additional modules, run the Open Server Panel installer again, desele
 When using the portable version of Open Server Panel on another computer, you need to install the root SSL certificate and prepare the system on that computer. To do this, launch the CLI interface and run the commands `osp cacert init` and `osp sysprep`.
 
 ## Creating Projects
-
-### Setting Up Project Search Paths
-
-1. **Open the Configuration File:** `.\config\program.ini`
-
-2. **Specify Paths to Projects:**
-    * In the `projects_search_path` parameter, list the drives or directories where your projects are located, separated by semicolons (`;`).
-    * **Allowed characters for paths:** `A-Za-z0-9-+_.\:`
-    * **Example:** `projects_search_path = C:\OSPanel\home;D:\projects`
-
-3. **Save the changes** and **restart** Open Server Panel.
 
 ### Example of creating a project
 
@@ -230,6 +213,7 @@ After restarting Open Server Panel, you can select the desired PHP and Nginx ver
 
 **Important:**
 
+* Your project (domain) cannot be named `auto`. This name is reserved for system commands.
 * To access the domain in a browser, you need to enable the corresponding PHP engine and/or Nginx engine.
 * Enable other modules required for your project to work.
 * PHP modules without the `FCGI` prefix are composite modules `Apache + PHP` and are named as such for ease of selection in the console.
@@ -254,12 +238,10 @@ If your browser does not use the Windows certificate store (for example, Firefox
 
 ### Choosing the Console
 
-Open Server Panel uses `CMD.exe` (the standard Windows command-line interpreter) by default. To view environment variables and their values, use the `set` command.
+Open Server Panel uses `CMD.exe` (the standard Windows command-line interpreter) by default. The console is selected through the program settings.
 
 > [!TIP]
 > For a more convenient and modern experience, it is recommended to install and use **[Windows Terminal](https://github.com/microsoft/terminal)**. Windows Terminal is a new application for working with the command line that supports various shells, including Command Prompt, PowerShell, and WSL.
-
-You can control the console selection using the `use_win_terminal` parameter in the configuration file.
 
 **Important:**
 
@@ -271,100 +253,92 @@ You can control the console selection using the `use_win_terminal` parameter in 
 ```
 Usage: osp <command> [<arguments>]
 
-Environment Management:
+Environment management:
 
 add     <MODULE|ADDON>      Merge the environment of the module/addon with the current environment
-info                        Show information about the current environment
-project <DOMAIN>   [start]  Activate the project environment and navigate to its root directory
+info                        Show information about current environment
+project <DOMAIN>   [start]  Activate project environment and go to its root directory
                             Use [start] to launch the project (if configured)
-reset   [init]              Reset the current environment (original system environment)
+                            Don't specify any arguments to launch the project selector
+                            Use "auto" domain to determine the project by the current directory
+reset   [init]              Reset current console environment (original system environment)
                             Use [init] to initialize the command line interface
 use     <MODULE|ADDON>      Apply the environment of the specified module or addon
-                            If the module is disabled, then working with some of its utilities or
-                            commands, including working with data (databases), may be unavailable!
+                            When the module is disabled, some functions (utilities, commands,
+                            database operations) may be unavailable!
 
-Module Management:
+Module management:
 
-init    <MODULE> [PROFILE]  Reread module settings and recreate temporary files (configurations)
-                            Specify a new active module settings profile if necessary
-                            This command is not available for modules that are currently active!
-                            Reapply the module environment (using the "use" or "add" command) if it
-                            is currently active, and the settings or settings profile have changed!
-off     <MODULE>            Disable the module
-on      <MODULE> [PROFILE]  Enable the module (specify a new active profile if necessary)
-restart <MODULE> [PROFILE]  Restart the module (specify a new active profile if necessary)
-shell   <MODULE>            Launch the module's shell or command line interface (if available)
-status  <MODULE>            Show module status information
+init    <MODULE> [PROFILE]  Reload module settings and recreate temporary files (configs)
+                            If necessary, specify a new active settings profile for the module
+                            This command is not available for modules in active state!
+                            Apply the module environment again (command "use" or "add"), if it
+                            is currently active, and the settings or settings profile has changed!
+off     <MODULE>            Disable module
+on      <MODULE> [PROFILE]  Enable module (if necessary, specify a new active profile)
+restart <MODULE> [PROFILE]  Restart module (if necessary, specify a new active profile)
+shell   <MODULE>            Launch shell or module command line interface (if available)
+status  <MODULE>            Show information about module status
 
-Node.js Management:
+Node.js management:
 
-node    install <N> [ARCH]  Install Node.js version. As version number <N> you can specify
-                            a specific version, "latest" for the latest current version, or "lts"
-                            for the latest LTS version. Set the [ARCH] parameter to 32 or 64 to
-                            install the 32-bit or 64-bit version (default), or specify
-                            "all" to install both versions simultaneously. To work with the
-                            environment of the new Node.js, use the commands "osp use Node-x.x.x"
-                            and "osp add Node-x.x.x", specifying the version number with a prefix.
-node    list   [available]  Show a list of installed Node.js versions
-                            Use the [available] flag to view available Node.js versions
-node    mode    <N> [ARCH]  Show the current bitness of Node.js version <N>
-                            Set [ARCH] to 32 or 64 to change the current bitness
-node    node_mirror  [URL]  Set the node mirror. Default: https://nodejs.org/dist/
-                            Leave [URL] blank to set the default URL
-node    npm_mirror   [URL]  Set the npm mirror. Default: https://github.com/npm/cli/archive/
-                            Leave [URL] blank to set the default URL
-node    proxy        [URL]  Set the proxy server to use when downloading Node.js
-                            Leave [URL] blank to view the current proxy
-                            Set [URL] to "none" to disable the proxy
-node    uninstall <N>       Uninstall a previously installed version of Node.js
+node    install <N>         Install Node.js version. Version number <N> options:
+                            - specific version number
+                            - "latest" for the latest version
+                            - "lts" for the latest LTS version
+                            After installation, use commands "osp use Node-x.x.x" or
+                            "osp add Node-x.x.x" with the full version number
+node    list   [available]  Show list of installed Node.js versions
+                            Use flag [available] to view available Node.js versions
+node    uninstall <N>       Uninstall previously installed Node.js version
 
-Other Commands:
+Other commands:
 
 addons                      Show information about addons
-cacert  <init|show|deinit>  Generate and install|show|remove the root certificate (CA)
-                            When installing a new one, old root certificates (CA) will be deleted
-                            Restart the browser to apply the new root certificate.
+cacert  <init|show|deinit>  Generate and install|show|remove root certificate (CA)
+                            When installing a new one, all old root certificates will be removed
+                            Restart your browser to apply the new root certificate
 convert <DOMAIN>            Convert domain name from/to Punycode
-exit                        Terminate the program (the current environment will be reset)
+exit                        Terminate the program (current environment will be reset)
 log     <PATTERN> [N]       Show logs by file path filter (last N lines)
-                            Use a regular expression to select the logs to display
-                            Show all logs for the PHP-8.0 module: osp log php-8\.0
+                            Use regular expression to select displayed logs
+                            Show all PHP-8.0 module logs: osp log php-8\.0
                             Show all domain access logs: osp log domains\\(.+)_access
-                            Show all program logs: osp log "\\(general|api|scheduler|smtp)"
+                            Show all program logs: osp log "\\(general|api|scheduler)"
                             Show all available logs (last 15 lines): osp log . 15
 modules                     Show information about modules
 projects                    Show information about projects
-status                      Show the status of all systems (tasks, domains, addons and modules)
-sysprep [silent|ssd]        Run the operating system preparation tool
+status                      Show status of all systems (tasks, domains, addons, and modules)
+sysprep [silent|ssd]        Launch System Preparation Tool
                             Add [silent] to run system preparation in silent mode
-                            The [ssd] flag is similar to [silent] (with optimized settings for SSD)
-                            Silent preparation occurs automatically and without progress tracking,
-                            after the procedure is completed, a reboot will be performed!
-tasks                       Show scheduler task information
+                            Flag [ssd] is similar to [silent] (but with optimization for SSD)
+                            Silent mode preparation is performed automatically, progress
+                            is not displayed. After completion, the system will be restarted!
+tasks                       Show information about scheduler tasks
 version                     Show program version information
 
 Usage examples:
 
-osp exit & ospanel          Restart the program
-osp use PostgreSQL-9.6      Applying the PostgreSQL-9.6 module environment in the console
-osp on PHP-8.1 myprofile    Enabling PHP-8.1 module with changing the settings profile to MyProfile
-osp restart mysql-8.0       Restarting the MySQL-8.0 module (the module name is case-insensitive)
-osp reset & osp add bind    Merging the system environment with the Bind environment
+osp exit & ospanel          Restarting program
+osp use PostgreSQL-9.6      Application in the PostgreSQL-9.6 module environment console
+osp on PHP-8.1 myprofile    Enabling PHP-8.1 module with changing settings profile to MyProfile
+osp restart mysql-8.0       Restarting MySQL-8.0 module (module name is accepted in any case)
+osp reset & osp add bind    Combining system environment with Bind environment
 
-Auxiliary Utilities:
+Available utilities:
 
-aria2c                      Utility for downloading files via HTTP(S), (S)FTP and BitTorrent
-bat                         Clone of cat (linux) with syntax highlighting and Git integration
+aria2c                      Utility for downloading files via HTTP(S), (S)FTP and BitTorrent prot.
+bat                         Cat (linux) clone with syntax highlighting and Git integration
 brotli                      Open source lossless data compression utility
-curl                        Command line tool for transferring data using URLs
-dust                        A utility similar to du (linux), but more intuitive and understandable!
-fd                          Simple and fast utility for finding records in the file system
-gzip                        File compression and restoration utility using the Deflate algorithm
+curl                        Command line tool for transferring data with URLs
+dust                        Utility similar to du (linux), but more intuitive and understandable!
+fd                          Simple and fast utility for finding entries in the file system
+gzip                        Utility for compressing/restoring files using the Deflate algorithm
 jq                          Lightweight and flexible command-line JSON processor
-mmdbinspect                 A tool for finding records in one or more .mmdb databases
-sass                        Dart Sass is a popular SASS/SCSS file compiler
-sd                          An intuitive program for finding and replacing text in files
-wget                        Non-interactive console program for downloading files over the network
+mmdbinspect                 Tool for searching records in one or more .mmdb databases
+sass                        Dart Sass — popular SASS/SCSS file compiler
+sd                          Intuitive program for finding and replacing text in files
+wget                        Non-interactive console program for downloading files
 xh                          Convenient and fast tool for sending HTTP requests
 ```
 
@@ -407,8 +381,8 @@ Open Server Panel inherits the environment of the parent process (usually `explo
 
 Open Server Panel modules run in their own isolated environment, which is formed as follows:
 
-1. **System Environment Filtering:** Variables not specified in the `allowed_env_vars` parameter of the configuration file are removed from the system environment.
-2. **Adding Variables:** Variables specified in the `environment` section of the Open Server Panel settings are added to the filtered environment.
+1. **System Environment Filtering:** Environment variables that are not listed in the allowed variables in the program or module settings are removed from the system environment.  
+2. **Adding Variables:** Additional variables specified in the program or module settings are added to the filtered environment.
 
 ### Module Environment Management
 
@@ -619,6 +593,8 @@ Test Task               = * * * * * * * "%COMSPEC%" /c "osp project {host} & php
 
 In this example, the task will run every minute and execute the `script.php` script using the PHP engine selected for the project. The result of the script execution will be written to the `log.txt` file.
 
+The task name is required.
+
 ## Working with Modules
 
 ### Basic Principles
@@ -627,7 +603,7 @@ In this example, the task will run every minute and execute the `script.php` scr
 * **Parallel operation:** Modules can be launched in parallel without conflicts.
 * **Isolated environment:** Each module runs in its own isolated environment, which prevents conflicts with other software.
 * **Support for modules of the same type:** You can run multiple versions of the same module simultaneously (for example, MySQL 5.5 and MySQL 8.0).
-* **Local IP addresses:** By default, all modules are configured to use only local IP addresses (except for Bind and Unbound).
+* **Local IP addresses:** By default, all modules are configured to use only local IP addresses (except for Bind, Unbound, Mailpit and Smtp4dev).
 * **Standard ports and credentials:** Standard ports and logins are used. There are no default passwords or restrictions. These settings can be changed.
 
 **Important:**
@@ -642,7 +618,6 @@ In this example, the task will run every minute and execute the `script.php` scr
 
 ### Additional Features
 
-* **Built-in mail server:** A built-in mail server is available for all PHP modules. Emails sent from PHP are saved to the `.\logs\mail` directory.
 * **Support for `.user.ini`:** PHP FCGI modules support `.user.ini` files at the directory level. PHP looks for `.user.ini` in each directory, starting with the directory of the requested PHP file, and continues searching up to the root directory of the project. Only INI settings with `INI_PERDIR` and `INI_USER` modes are recognized in `.user.ini` files.
 
 ### Module Initialization
@@ -708,7 +683,7 @@ To connect to modules from PHP scripts and third-party applications, use the fol
 | PostgreSQL-12 | `PostgreSQL-12` | `5432` | `postgres` | - |
 | RabbitMQ-3.13 | `RabbitMQ-3.13` | `5672` | - | - |
 | Redis-5.0 | `Redis-5.0` | `6379` | - | - |
-| SMTP | `ospanel` (see `api_domain` option) | `25` | - | - |
+| SMTP | `127.0.0.1` | `25` | - | - |
 
 **SMTP Server:**
 
@@ -730,7 +705,7 @@ To enable an extension:
 1. Uncomment the corresponding line in the PHP configuration file template (`php.ini`).
 2. Restart the PHP module.
 
-**PHPINFO:** [PHP 7.2](https://ospanel.io/phpinfo/php-7.2.html) | [PHP 7.3](https://ospanel.io/phpinfo/php-7.3.html) | [PHP 7.4](https://ospanel.io/phpinfo/php-7.4.html) | [PHP 8.0](https://ospanel.io/phpinfo/php-8.0.html) | [PHP 8.1](https://ospanel.io/phpinfo/php-8.1.html) | [PHP 8.2](https://ospanel.io/phpinfo/php-8.2.html) | [PHP 8.3](https://ospanel.io/phpinfo/php-8.3.html)
+**PHPINFO:** [PHP 7.2](https://ospanel.io/phpinfo/php-7.2.html) | [PHP 7.3](https://ospanel.io/phpinfo/php-7.3.html) | [PHP 7.4](https://ospanel.io/phpinfo/php-7.4.html) | [PHP 8.0](https://ospanel.io/phpinfo/php-8.0.html) | [PHP 8.1](https://ospanel.io/phpinfo/php-8.1.html) | [PHP 8.2](https://ospanel.io/phpinfo/php-8.2.html) | [PHP 8.3](https://ospanel.io/phpinfo/php-8.3.html) | [PHP 8.4](https://ospanel.io/phpinfo/php-8.4.html)
 
 > [!NOTE]
 > If an extension is not available for a particular version of PHP, it means that the extension developers do not provide, develop, or compile a Windows version for that version of PHP.
@@ -778,7 +753,7 @@ For example, if your site doesn't work with Redis NoSQL databases, you don't nee
 
 ## Apache Modules
 
-Open Server Panel uses Apache version 2.4.54 (VC15) for PHP 7.2-7.4 and Apache version 2.4.59 (VS17) for PHP 8.0-8.3. The distribution includes additional Apache modules listed in the table below.
+Open Server Panel uses Apache version 2.4.54 (VC15) for PHP 7.2-7.4 and Apache version 2.4.63 (VS17) for PHP 8.0-8.4. The distribution includes additional Apache modules listed in the table below.
 
 | Module | Version | Link |
 |---|---|---|
@@ -786,15 +761,15 @@ Open Server Panel uses Apache version 2.4.54 (VC15) for PHP 7.2-7.4 and Apache v
 | `mod_apreq2` | 2.16 | [https://httpd.apache.org/apreq/docs/libapreq2/group__mod__apreq2.html](https://httpd.apache.org/apreq/docs/libapreq2/group__mod__apreq2.html) |
 | `mod_authn_ntlm` | 1.0.8 | [https://github.com/YvesR/mod_authn_ntlm](https://github.com/YvesR/mod_authn_ntlm) |
 | `mod_fcgid` | 2.3.10 | [https://httpd.apache.org/mod_fcgid/mod/mod_fcgid.html](https://httpd.apache.org/mod_fcgid/mod/mod_fcgid.html) |
-| `mod_jk` | 1.2.46 (PHP 7.2-7.4)<br>1.2.48 (PHP 8.0-8.3) | [https://tomcat.apache.org/connectors-doc/reference/apache.html](https://tomcat.apache.org/connectors-doc/reference/apache.html) |
+| `mod_jk` | 1.2.46 (PHP 7.2-7.4)<br>1.2.50 (PHP 8.0-8.4) | [https://tomcat.apache.org/connectors-doc/reference/apache.html](https://tomcat.apache.org/connectors-doc/reference/apache.html) |
 | `mod_limitipconn` | 0.24 | [https://dominia.org/djao/limitipconn2.html](https://dominia.org/djao/limitipconn2.html) |
 | `mod_log_dbd` | 1.0.6 | [https://sourceforge.net/p/dbd-modules/wiki/mod_log_dbd/](https://sourceforge.net/p/dbd-modules/wiki/mod_log_dbd/) |
-| `mod_log_rotate` | 1.00a (PHP 7.2-7.4)<br>1.0.2 (PHP 8.0-8.3) | [https://github.com/JBlond/mod_log_rotate](https://github.com/JBlond/mod_log_rotate) |
-| `mod_maxminddb` | 1.1.0 (PHP 7.3-7.4)<br>1.2.0 (PHP 8.0-8.3) | [https://github.com/maxmind/mod_maxminddb](https://github.com/maxmind/mod_maxminddb) |
+| `mod_log_rotate` | 1.00a (PHP 7.2-7.4)<br>1.0.2 (PHP 8.0-8.4) | [https://github.com/JBlond/mod_log_rotate](https://github.com/JBlond/mod_log_rotate) |
+| `mod_maxminddb` | 1.1.0 (PHP 7.3-7.4)<br>1.2.0 (PHP 8.0-8.4) | [https://github.com/maxmind/mod_maxminddb](https://github.com/maxmind/mod_maxminddb) |
 | `mod_perl` | 2.0.12 | [https://perl.apache.org](https://perl.apache.org) |
 | `mod_vhost_dbd` | 1.0.6 | [https://sourceforge.net/p/dbd-modules/wiki/mod_vhost_dbd/](https://sourceforge.net/p/dbd-modules/wiki/mod_vhost_dbd/) |
 | `mod_view` | 2.2 | |
-| `mod_watch` | 4.3P | [https://github.com/pld-linux/apache-mod_watch](https://github.com/pld-linux/apache-mod_watch) |
+| `mod_watch` | 4.3 | [https://github.com/pld-linux/apache-mod_watch](https://github.com/pld-linux/apache-mod_watch) |
 | `mod_xsendfile` | 1.0-P1 | [https://tn123.org/mod_xsendfile/](https://tn123.org/mod_xsendfile/) |
 
 ## Nginx Modules
@@ -810,103 +785,6 @@ The following Nginx modules have been added to the Open Server Panel distributio
 * `stream_geoip_module`
 * `stream_realip_module`
 * `stream_ssl_preread_module`
-
-## Program configuration
-
-Open Server Panel and its modules store their settings in the `.\config\program.ini` file.
-
-> [!IMPORTANT]
-> You need to restart Open Server Panel to apply any changes.
-
-### Section `[main]`
-
-This section contains the main settings of Open Server Panel:
-
-| Parameter | Description |
-|---|---|
-| `api_domain` |  Local domain for API and web interface.<br>**VPN/proxy:** Add this domain to VPN/proxy exceptions, if used.<br>**Default value:** `ospanel` |
-| `api_ip` |  IPv4 address for API and web interface.<br>**VPN/proxy:** Add this IP address to VPN/proxy exceptions, if used.<br>**Default value:** `127.127.127.127` |
-| `api_port` | Port for API and web interface. Open Server Panel will not start if this port is already in use.<br>**Default value:** `80` |
-| `clear_dns_cache` | Clear the system DNS cache when the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file changes (`on`/`off`).<br>**Disabling:** Only disable this option in the following cases:<br>- You manually edited the HOSTS file, cleared the DNS cache, and are not planning to make any further changes to Open Server Panel or its modules.<br>- You are only using the `localhost` domain.<br>**Default value:** `on` |
-| `lang` | Language of the Open Server Panel interface. Use the name of any language file from the `.\system\lang` directory.<br>**`auto` value (default):** The system language will be used if the corresponding language file is available. |
-| `log_max_filesize` | Maximum log file size (0 — no limit).<br>**Log files:** program, API, mail server.<br>**File recreation:** If the log file size exceeds the specified value, the file will be recreated.<br>**Units:** `B` (bytes), `K` (kilobytes), `M` (megabytes), `G` (gigabytes), `T` (terabytes).<br>**Log cleaning on startup:** Set the value to 1 (byte) to clear logs on every startup. |
-| `projects_search_depth` | Maximum depth for project search.<br>**Performance:** Increasing this value may slow down Open Server Panel startup if the directories specified in `projects_search_path` contain many subdirectories.<br>**Default value:** `3` |
-| `projects_search_path` | Directories to search for projects. Use a semicolon (`;`) to separate multiple directories.<br>**Exclusions:** `node_modules` and `vendor` subdirectories are ignored.<br>**Default value:** `{root_dir}\home` |
-| `short_project_title` | Enable or disable the short console window title for projects (`on`/`off`). If this option is enabled, only the project name will be displayed instead of the detailed window title (tab name) when the project is activated.<br>**Default value:** `off` |
-| `task_scheduler` | Enable/disable the built-in task scheduler (`on`/`off`).<br>**Default value:** `on` |
-| `terminal_ansi_fix` | Enable ANSI color code support in the console (`on`/`off`/`auto`).<br>**`auto` value (default):**<br>- Fix is applied only for Windows 7, Windows 8, Windows 10 up to version 1903 (inclusive). Newer versions of Windows already support ANSI codes.<br>- Fix is not applied for some advanced terminal emulators (e.g., Windows Terminal). |
-| `update_check` | Enable Open Server Panel update check (requires internet connection) (`on`/`off`).<br>**Default value:** `on` |
-| `use_hosts_file` | Use the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file (`on`/`off`).<br>**Organizations with restricted access to HOSTS:**<br>1. Configure all necessary modules and projects.<br>2. Ask the administrator to unlock the HOSTS file and fix its state after starting Open Server Panel.<br>3. After the administrator fixes the changes, you can disable this option.<br>**Important:** Do not disable `use_hosts_file` unless you are sure of your actions.<br>**Default value:** `on` |
-| `use_win_terminal` | Use Windows Terminal (`on`/`off`). Windows Terminal must be installed on the system and available through the `PATH` system variable.<br>**Windows Terminal as `cmd.exe`:** In newer versions of Windows, Windows Terminal can replace `cmd.exe` and be written to the `%COMSPEC%` system variable. In this case, leave this option enabled, even if Windows Terminal always launches instead of `cmd.exe`.<br>**New Windows Terminal instances:** If Windows Terminal opens new windows instead of tabs, change the settings: **Settings** -> **Startup** -> **New instance behavior** -> **Attach to the most recently used window**.<br>**Default value:** `off` |
-
-### Section `[menu]`
-
-This section contains the settings for the Open Server Panel menu.
-
-* **Detailed menu configuration:** For detailed customization of menu items, use the `menu.ini` file. For more information about menu customization, see [here](https://github.com/OSPanel/OpenServerPanel/wiki#menu-configuration).
-
-| Parameter | Description |
-|---|---|
-| `do_not_group_single_item` | Do not group lists containing only one item (see `show_addons_in_groups`, `show_modules_in_groups` and `show_projects_in_groups`).<br>**Default value:** `on` |
-| `icon_theme` | Theme for menu icons (`default`/`cobalt`/`dualtone`).<br>**Default value:** `dualtone` |
-| `font_size` | Menu font size in pixels.<br>**Default value:** `auto` |
-| `native_rendering` | Enable system menu rendering (`on`/`off`). Enable this option only when compatibility with screen readers is required.<br>**Default value:** `off` |
-| `show_icons` | Show icons in the Open Server Panel menu (`on`/`off`). Icons are not displayed when the native_rendering option is enabled.<br>**Default value:** `on` |
-| `show_addons` | Show the Add-ons menu (`on`/`off`).<br>**Default value:** `on` |
-| `show_addons_in_groups` | Group add-ons in the menu (`on`/`off`).<br>**Default value:** `on` |
-| `show_addons_in_submenu` | Show the Add-ons menu in a separate submenu (`on`/`off`).<br>**Default value:** `on` |
-| `show_modules` | Show the Modules management menu (`on`/`off`).<br>**Default value:** `on` |
-| `show_modules_in_groups` | Group modules in the menu (`on`/`off`).<br>**Default value:** `on` |
-| `show_modules_in_submenu` | Show the Modules menu in a separate submenu (`on`/`off`).<br>**Default value:** `on` |
-| `show_projects` | Show the Projects management menu (`on`/`off`).<br>**Default value:** `on` |
-| `show_projects_in_groups` | Group projects by domain zone in the menu (`on`/`off`).<br>**Default value:** `off` |
-| `show_projects_in_submenu` | Show the Projects menu in a separate submenu (`on`/`off`).<br>**Default value:** `off` |
-| `show_tray_icon` | Show the Open Server Panel icon in the [notification area](https://en.wikipedia.org/wiki/Notification_area) (`on`/`off`).<br>**Disabling:** Disable this option if you are running Open Server Panel in [Windows Server Core](https://en.wikipedia.org/wiki/Server_Core) environment or using an autostart type that does not require a Windows user login (Windows Task Scheduler -> Start up at computer startup).<br>**Default value:** `on` |
-| `show_hr_after_addons` | Show a separator after the Add-ons menu (`on`/`off`).<br>**Default value:** `on` |
-| `show_hr_after_modules` | Show a separator after the Modules menu (`on`/`off`).<br>**Default value:** `on` |
-| `show_hr_after_projects` | Show a separator after the Projects menu (`on`/`off`).<br>**Default value:** `on` |
-
-### Section `[projects]`
-
-This section contains global project settings. They are applied if other values are not specified in the settings of a specific project. The values from this section can be overridden in the project configuration file (`<project>\.osp\project.ini`).
-
-* **More information about project configuration:** [https://github.com/OSPanel/OpenServerPanel/wiki#project-configuration](https://github.com/OSPanel/OpenServerPanel/wiki#project-configuration)
-
-### Section `[modules]`
-
-This section contains global settings for modules. They are applied if the `auto` value (default) is specified in the module settings. Values from this section can be overridden in the module configuration file (`.\config\<module_name>\<profile_name>\settings.ini`).
-
-* **More information about module configuration:** [https://github.com/OSPanel/OpenServerPanel/wiki#module-configuration](https://github.com/OSPanel/OpenServerPanel/wiki#module-configuration)
-
-### Section `[smtp]`
-
-This section contains settings for the built-in SMTP server.
-
-| Parameter | Description |
-|---|---|
-| `open_email_after_saving` | Open emails after saving (`on`/`off`).<br>**Important:** Use this option with caution when locally testing email sending.<br>**Default value:** `off` |
-| `saved_email_extension` | Extension of saved email files.<br>**Default value:** `.eml` |
-| `smtp_port` | Port of the built-in SMTP server.<br>**Default value:** `25` |
-| `smtp_server` | Enable/disable the built-in SMTP server (`on`/`off`).<br>**Default value:** `on` |
-
-### Section `[environment]`
-
-This section contains global environment variables for modules.
-
-* **Overriding/removing:** For each module, these variables can be overridden or removed in its settings file (`.\config\<module_name>\<profile_name>\settings.ini`).
-* **Removing a variable:** Set an empty value or use a special filter (see `allowed_env_vars`).
-
-### Template variables
-
-| Variable | Description |
-|---|---|
-| `{root_dir}` | Open Server Panel root directory (full path) |
-| `{root_drive}` | Root directory drive |
-| `{root_path}` | Path to Open Server Panel root directory |
-| `{terminal_codepage}` | Console codepage (see `terminal_codepage`) |
-| `{time_zone}` | Time zone in `Etc/GMT` format (see `time_zone`) |
-
-In addition to template variables, you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Windows), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
 ## Project configuration
 
