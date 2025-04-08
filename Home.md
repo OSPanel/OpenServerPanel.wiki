@@ -814,7 +814,7 @@ This section contains the main project settings. All parameters are optional.
 |---|---|
 | `aliases` | Domain aliases (space-separated).<br>**Subdomains:** Aliases without a dot (`.`) are considered subdomains and are appended with the domain name (for example, `www` -> `www.test.local`).<br>**Other domains:** You can use other domains as aliases (for example, when moving a site to a new domain).<br>**Important:** Aliases of the form `*.example.local` are not supported by the HOSTS file in Windows. Do not use `*` as a wildcard without activating a DNS module (Bind or Unbound) and properly configuring the domain zone.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `www` |
 | `enabled` | Enable/disable the project (`on`/`off`).<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `on` |
-| `environment` | A list of add-ons and modules (space-separated), whose environments are appended to the project environment when it is activated with the `osp project <DOMAIN>` command.<br>**`System` (default):** Allows you to use programs installed on the system (for example, `git.exe` or `ssh.exe`). Only disable `System` if there are conflicts with system software.<br>**PHP/Nginx/Node.js modules:** The environments of these modules are always connected (if set for the domain) and do not need to be specified in this parameter.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `System` |
+| `environment` | A list of add-ons and modules (space-separated), whose environments are appended to the project environment when it is activated with the `osp project <DOMAIN>` command.<br>**`System`:** Allows you to use programs installed on the system (for example, `git.exe` or `ssh.exe`).<br>**PHP/Nginx/Node.js modules:** The environments of these modules are always connected (if set for the domain) and do not need to be specified in this parameter.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** (empty) |
 | `http_port` | Port for HTTP protocol.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `80` |
 | `https_port` | Port for HTTPS protocol.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `443`  |
 | `ip` | IP address of the domain.<br>**Multiple IP addresses:** You can specify multiple IP addresses (space-separated) and use IPv6. When updating the HOSTS file, the first specified IP will be assigned to the domain.<br>**Important:** Do not assign the same IP address to domains with different values for `php_engine` or `nginx_engine`.<br>**Automatic assignment:** Leave the value blank for automatic IP address assignment.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** (empty) |
@@ -848,7 +848,7 @@ This section contains the main project settings. All parameters are optional.
 Open Server Panel uses a universal domain configuration.
 
 * **Apache:** Configuration is set using a macro in the `httpd.conf` template.
-* **Nginx:** Configuration is set in the `virtual_*_host.conf` files located in the module's `conf` directory.
+* **Nginx:** Configuration is defined in the `virtual_*_host.conf` templates.
 
 #### Method 1. Configuration addition
 
@@ -892,105 +892,6 @@ To configure project environment variables, create a `.osp\env.ini` file.
 ANY_VALUE = SOMETHING
 ```
 
-## Menu configuration
-
-The Open Server Panel menu provides access to basic settings (choosing a PHP version, choosing a profile, etc.) and commands (restarting modules, launching a shell, etc.).
-
-> [!NOTE]
-> When changing the PHP version of a project or the profile of a module's settings through the menu, the affected modules will be automatically initialized or restarted. Consider this when performing lengthy operations on the server.
-
-The menu configuration is stored in the `.\config\menu.ini` file. You can also create additional menu items in this file. Restart Open Server Panel to apply the changes.
-
-To create a new menu item, add a new section to the `menu.ini` file.
-
-### Section `[ID]`
-
-This section contains the settings for the menu item. All parameters are optional.
-
-* **ID:** Unique identifier of the section.
-* **Sorting order:** Menu items are sorted in the same order as the corresponding sections are located in the `menu.ini` file.
-
-> [!CAUTION]
-> Do not use the same ID for different sections.
-
-| Parameter | Description |
-|---|---|
-| `caption` | The text of the menu item. You can use language constants (for example, `{lang_xxx}`).<br>**Default value:** (empty) |
-| `category` | Category of the menu item. You can use language constants (for example, `{lang_xxx}`).<br>**Subcategories:** One level of nesting is allowed (for example, `My Bookmarks\Work`).<br>**Menu root:** If no category is specified, the item will be created in the menu root.<br>**Special values:**<br>- `projects`, `modules`, `addons`: The item will be added to the action menu for projects, modules, or add-ons.<br>- `projects\<domain_name>`, `modules\<module_name>`, `addons\<addon_name>`: The item will be added to the action menu for a specific project, module, or add-on.<br>**Default value:** (empty) |
-| `command` | The command to execute when selecting this menu item. If no command is specified, the menu item will be ignored.<br>**Default value:** (empty) |
-| `enabled` | Show the menu item (`on`/`off`).<br>**Default value:** `on` |
-| `hide` | Hide the window of the called application (`on`/`off`).<br>**Note:** This option only affects the called subroutine and does not affect new processes created by this subroutine.<br>**Default value:** `off` |
-| `hr_after` | Display a separator below the menu item (`on`/`off`).<br>**Default value:** `off` |
-| `hr_before` | Display a separator above the menu item (`on`/`off`).<br>**Default value:** `off` |
-| `icon` | Icon name from the Font Awesome Free (Solid/Regular/Brands) set.<br>**Default value:** (empty) |
-| `need_category` | Show the menu item only for modules or add-ons belonging to the specified category (MySQL, PHP, etc.). Not to be confused with the menu item category.<br>**Supported categories:** `modules`, `addons`, `modules\<module_name>`, `addons\<addon_name>`.<br>**Default value:** (empty) |
-| `need_module_shell` | Show the menu item only if the module specified in the parent menu item has/doesn't have a shell/cli shell.<br>**Supported categories:** `modules`, `modules\<module_name>`.<br>**Default value:** (empty)<br>**Allowed values:** `on`, `off` |
-| `need_state` | Show the menu item only when the module specified in the parent menu item is in the desired state (enabled/disabled).<br>**Supported categories:** `modules`, `modules\<module_name>`.<br>**Default value:** (empty)<br>**Allowed values:** `on`, `off` |
-| `need_start_command` | Show the menu item only if a start command is specified in the project settings (see `start_command`).<br>**Supported categories:** `projects`, `projects\<domain_name>`.<br>**Default value:** (empty)<br>**Allowed values:** `on`, `off` |
-| `need_use_win_terminal` | Show the menu item only when the `use_win_terminal` option is enabled/disabled in the Open Server Panel settings.<br>**Default value:** (empty)<br>**Allowed values:** `on`, `off` |
-| `work_directory` | Working directory to execute the command (see `command`).<br>**Important:** The current directory may change during the execution of some commands (for example, `osp project ...`) and may not match the initial working directory.<br>**Default value:** `{root_dir}` |
-
-#### Template variables
-
-The following template variables can be used in the `command` and `work_directory` parameters:
-
-| Variable | Description |
-|---|---|
-| `{root_dir}` | Open Server Panel root directory (full path) |
-| `{root_drive}` | Root directory drive |
-| `{root_path}` | Path to Open Server Panel root directory |
-| `{web_panel_url}` | Web interface URL |
-| **Special variables** | **(only for `projects` and `projects\<domain_name>`)** |
-| `{base_dir}` | Project base directory |
-| `{host}` | Domain name (Punycode) |
-| `{host_decoded}` | Displayed domain name (without Punycode) |
-| `{nginx_engine}` | Nginx engine |
-| `{node_engine}` | Node.js engine |
-| `{php_engine}` | PHP engine |
-| `{project_dir}` | Project root directory |
-| `{project_url}` | Project URL |
-| `{public_dir}` | Project public directory |
-| `{start_command}` | Project start command (if configured) |
-| `{terminal_codepage}` | Console codepage (see `terminal_codepage`) |
-| **Special variables** | **(only for `addons` and `addons\<addon_name>`)** |
-| `{addon_name}` | Add-on name |
-| `{terminal_codepage}` | Console codepage (see `terminal_codepage`) |
-| **Special variables** | **(only for `modules` and `modules\<module_name>`)** |
-| `{ip}` | Module IP address |
-| `{log_level}` | Error logging level |
-| `{module_name}` | Module name |
-| `{port}` | Module port |
-| `{profile_name}` | Name of the current module settings profile |
-| `{query_log_level}` | Query logging level |
-| `{shell_command}` | Command to launch the module's shell/cli shell (if configured) |
-| `{terminal_codepage}` | Console codepage (see `terminal_codepage`) |
-| `{time_zone}` | Time zone |
-
-In addition to template variables, you can use [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Windows), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
-
-### Examples of use
-
-```ini
-[21]
-caption  = Open in PhpStorm
-category = projects
-command  = "%COMSPEC%" /c "osp project {host_decoded} & start "" "C:\Program Files\JetBrains\PhpStorm 2018.2\bin\phpstorm64.exe" "{project_dir}""
-hide     = on
-icon     = code
-
-[22]
-caption  = Google
-category = My Bookmarks\Search Engines
-command  = "%COMSPEC%" /c "start "" "https://google.com""
-hide     = on
-icon     = bookmark
-```
-
-**`cmd.exe` options:**
-
-* `/c`: Execute the command and close the terminal.
-* `/k`: Execute the command and leave the terminal open.
-
 ## Module configuration
 
 The settings for each module are stored in the `.\config\<module_name>\<profile_name>\settings.ini` file.
@@ -1008,7 +909,6 @@ Configuration templates for each module are stored in the `.\config\<module_name
 
 * **Applying settings changes:** Restart Open Server Panel.
 * **Applying changes to templates:** Restart or reinitialize the module.
-* **Do not edit the `.\config\<module_name>\module.ini` file:** This file is managed automatically.
 
 ### Section `[main]`
 
@@ -1016,6 +916,8 @@ This section contains the main settings of the module. All parameters are option
 
 | Parameter | Description |
 |---|---|
+| `additional_ssl_hosts` | A list of additional IP addresses and domain names to be included in the automatically generated SSL certificate. |
+| `ignore_shutdown_all` | When this option is enabled, the module will ignore the shutdown-all command and continue running even after other modules are turned off. This setting does not prevent the module from being individually shut down. |
 | `ip` | IP address of the module.<br>**Multiple IP addresses:** You can specify multiple IP addresses (space-separated) and use IPv6 if the module supports it. When updating the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file, the first IP address specified will be used.<br>**DNS:** This parameter is ignored for DNS modules. |
 | `port` | Port of the module.<br>**PHP/Nginx/DNS:** This parameter is ignored for PHP, Nginx, and DNS modules. |
 | `clean_directories` | Directories to be cleared before starting the module (space-separated). For example: cache, temporary files, etc. Template variables can be used. |
