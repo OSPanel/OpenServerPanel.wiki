@@ -949,6 +949,7 @@ The following template variables can be used in the `clean_directories`, `log_di
 | Variable | Description |
 |---|---|
 | `{module_name}` | Module name |
+| `{parent_module}` | Parent module (specified in the descriptor file) |
 | `{profile_name}` | Name of the current module settings profile |
 | `{root_dir}` | Open Server Panel root directory (full path) |
 | `{root_drive}` | Root directory drive |
@@ -978,6 +979,7 @@ In this section, you can set/override the module's environment variables (suppor
 | Variable | Description |
 |---|---|
 | `{module_name}` | Module name |
+| `{parent_module}` | Parent module (specified in the descriptor file) |
 | `{profile_name}` | Name of the current module settings profile |
 | `{root_dir}` | Open Server Panel root directory (full path) |
 | `{root_drive}` | Root directory drive |
@@ -1019,6 +1021,7 @@ The following template variables can be used in the `destination` and `source_di
 | Variable | Description |
 |---|---|
 | `{module_name}` | Module name |
+| `{parent_module}` | Parent module (specified in the descriptor file) |
 | `{profile_name}` | Name of the current module settings profile |
 | `{root_dir}` | Open Server Panel root directory (full path) |
 | `{root_drive}` | Root directory drive |
@@ -1136,6 +1139,7 @@ Each Open Server Panel module has the following minimum file structure:
         |---|---|
         | `architecture` | Module architecture: `x64` or `x86` |
         | `category` | Module category (you can use existing categories or create a new one) |
+        | `exclusive` | Exclusive launch (only one module in this category can be enabled at a time): `yes` or `no` |
         | `fast_start` | Fast module start (without waiting for console initialization): `yes` or `no` |
         | `fast_stop` | Fast module stop (forced process termination): `yes` or `no` |
         | `ipv6_support` | IPv6 support: `yes` or `no` |
