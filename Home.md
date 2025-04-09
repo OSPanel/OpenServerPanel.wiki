@@ -845,7 +845,7 @@ This section contains the main project settings. All parameters are optional.
 | `{php_engine}` | PHP engine |
 | `{project_dir}` | Root directory of the project |
 | `{public_dir}` | Public directory of the project |
-| `{scheme_port}` | Project request port (":{http_port}" or ":{https_port}", depends on the SSL parameter in project settings). If {http_port} or {https_port} has the standard value 80 or 443, then {scheme_port} will be empty. |
+| `{scheme_port}` | Project request port (":{http_port}" or ":{https_port}", depends on the SSL parameter in project settings).<br><br>If {http_port} or {https_port} has the standard value 80 or 443, then {scheme_port} will be empty. |
 | `{root_dir}` | Root directory of Open Server Panel (full path) |
 | `{root_drive}` | Root directory drive |
 | `{root_path}` | Path to the root directory of Open Server Panel |
