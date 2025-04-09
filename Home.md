@@ -834,12 +834,22 @@ This section contains the main project settings. All parameters are optional.
 
 | Variable | Description |
 |---|---|
-| `{base_dir}` | The project's root directory (where the `.osp` directory is located) |
+| `{base_dir}` | Root directory of the project (where the `.osp` directory is located) |
 | `{host}` | Domain name (Punycode is used for internationalized domains) |
-| `{host_decoded}` | Displayed domain name (without Punycode) |
-| `{root_dir}` | Open Server Panel root directory (full path) |
+| `{host_decoded}` | Visible domain name (without Punycode) |
+| `{host_scheme}` | Project request scheme ("http" or "https", depends on the SSL parameter in project settings) |
+| `{http_port}` | HTTP protocol port for project requests |
+| `{https_port}` | HTTPS protocol port for project requests |
+| `{nginx_engine}` | Nginx engine |
+| `{node_engine}` | Node.js engine |
+| `{php_engine}` | PHP engine |
+| `{project_dir}` | Root directory of the project |
+| `{public_dir}` | Public directory of the project |
+| `{scheme_port}` | Project request port (":{http_port}" or ":{https_port}", depends on the SSL parameter in project settings). If {http_port} or {https_port} has the standard value 80 or 443, then {scheme_port} will be empty. |
+| `{root_dir}` | Root directory of Open Server Panel (full path) |
 | `{root_drive}` | Root directory drive |
-| `{root_path}` | Path to Open Server Panel root directory |
+| `{root_path}` | Path to the root directory of Open Server Panel |
+| `{terminal_codepage}` | Console encoding |
 
 ### Manual configuration setup
 
