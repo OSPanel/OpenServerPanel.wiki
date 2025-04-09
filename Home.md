@@ -917,7 +917,7 @@ This section contains the main settings of the module. All parameters are option
 | Parameter | Description |
 |---|---|
 | `additional_ssl_hosts` | A list of additional IP addresses and domain names to be included in the automatically generated SSL certificate. |
-| `ignore_shutdown_all` | When this option is enabled, the module will ignore the shutdown-all command and continue running even after other modules are turned off. This setting does not prevent the module from being individually shut down. |
+| `ignore_shutdown_all` | When this option is enabled, the module will ignore the shutdown-all command and continue running even after other modules are turned off. The setting does not affect the ability to individually disable a module or the disabling of all modules triggered via the console interface (in this case, all modules will be disabled). |
 | `ip` | IP address of the module.<br>**Multiple IP addresses:** You can specify multiple IP addresses (space-separated) and use IPv6 if the module supports it. When updating the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) file, the first IP address specified will be used.<br>**DNS:** This parameter is ignored for DNS modules. |
 | `port` | Port of the module.<br>**PHP/Nginx/DNS:** This parameter is ignored for PHP, Nginx, and DNS modules. |
 | `clean_directories` | Directories to be cleared before starting the module (space-separated). For example: cache, temporary files, etc. Template variables can be used. |
