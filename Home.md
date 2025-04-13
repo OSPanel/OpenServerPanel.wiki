@@ -143,7 +143,7 @@ To avoid performance issues and conflicts, it is recommended to add the program 
 2. **Analyzing Launch Errors (if necessary):**
     * If the program does not start, check the log file: `.\logs\general.log`.
     * **Common Web Server Errors:**
-        * `Address already in use (#10048 in listen: Bind)`: The specified IP address and port are already in use by another application. Change the [IP/port settings](https://github.com/OSPanel/OpenServerPanel/wiki#section-main) in the Open Server Panel configuration or in the settings of the conflicting application.
+        * `Address already in use (#10048 in listen: Bind)`: The specified IP address and port are already in use by another application. Change the IP/port settings in the Open Server Panel configuration or in the settings of the conflicting application.
         * `Permission denied (#10013 in listen: Bind)`: Permission to use the specified IP address and port is denied. Configure the system firewall to allow Open Server Panel network access.
 
 3. **Launching the CLI Interface:**
