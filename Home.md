@@ -64,13 +64,11 @@ Open Server Panel can run on older versions of Windows (x64), but with some limi
     │       └── ospanel_data      # Service files (settings and configs)
     ├── bin                       # Common executable files
     ├── config                    # Settings
-    │   ├── <module_name>         # Module settings
-    │   │   ├── default           # Default profile directory
-    │   │   │   ├── templates     # Configuration templates
-    │   │   │   └── settings.ini  # Module settings for the Default profile
-    │   │   └── module.ini        # Basic module settings (on/off + profile name)
-    │   ├── menu.ini              # Menu settings
-    │   └── program.ini           # Program settings
+    │   └── <module_name>         # Module settings
+    │       ├── default           # Default profile directory
+    │       │   ├── templates     # Configuration templates
+    │       │   └── settings.ini  # Module settings for the Default profile
+    │       └── module.ini        # Basic module settings (on/off + profile name)
     ├── data                      # Data storage (databases, etc.)
     ├── home                      # User projects (domains)
     ├── licenses                  # Licenses for third-party components
