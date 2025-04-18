@@ -106,7 +106,13 @@ Open Server Panel can run on older versions of Windows (x64), but with some limi
     * After the installation is complete, run the **System Preparation Tool**. This utility requires administrator rights to run.
     * **Exceptions:** Running the **System Preparation Tool** is not required if you are only installing missing modules, and the same version of Open Server Panel is already installed.
 
-4. **Configuring the Firewall/Antivirus:**
+4. **VPN/Proxy Configuration:**
+   * **Exceptions:** Add the subnets `127.0.0.0/8`, `127.127.127.0/24`, and `127.127.126.0/24` to the exception list of your VPN/proxy service.
+   * **WARP 1.1.1.1:** If you are using Cloudflare WARP, you must also add these subnets to the exception list, as WARP routes all requests through its proxy. Without proper exception settings, utility tools will not be able to interact correctly with the Open Server Panel, resulting in connection errors.
+   * **Browsers:** You also need to configure exceptions for local subnets in the proxy/VPN extension settings of your browsers. If you are using browser-based VPNs or proxies, make sure to add the same exceptions there.
+   * **DNS-over-HTTPS/TLS:** Modern browsers often use secure DNS providers (DoH, DoT), such as Cloudflare, Google, or Firefox Trusted Recursive Resolver. These services may block access to local Open Server Panel domains. You should disable DNS-over-HTTPS/TLS in your browser settings or add exceptions for local domains when working with Open Server Panel.
+
+5. **Configuring the Firewall/Antivirus:**
     * **Exceptions:** Add the Open Server Panel directory to your firewall/antivirus exceptions.
     * **Protecting the [HOSTS](https://en.wikipedia.org/wiki/Hosts_(file)) File:** If your firewall/antivirus protects the HOSTS file and ignores programs added to exceptions, disable this feature.
     * **Traffic Monitoring:** Disable the traffic monitoring or interception feature in your firewall/antivirus. Such actions by security software can slow down work with local projects, cause issues with SSL certificates, and lead to other unexpected errors.
@@ -139,10 +145,11 @@ To avoid performance issues and conflicts, it is recommended to add the program 
     * Make sure the Open Server Panel icon appears in the Windows [notification area](https://en.wikipedia.org/wiki/Notification_area).
 
 2. **Analyzing Launch Errors (if necessary):**
-    * If the program does not start, check the log file: `.\logs\general.log`.
+    * If the program fails to start, check its log.
     * **Common Web Server Errors:**
         * `Address already in use (#10048 in listen: Bind)`: The specified IP address and port are already in use by another application. Change the IP/port settings in the Open Server Panel configuration or in the settings of the conflicting application.
         * `Permission denied (#10013 in listen: Bind)`: Permission to use the specified IP address and port is denied. Configure the system firewall to allow Open Server Panel network access.
+        * `cURL (system\bin\curl.exe) failed to establish a connection with the program's API`: Configure the system firewall to allow the utilities included in the software package to access the Open Server Panel API and the Internet.
 
 3. **Launching the CLI Interface:**
     * Open the CLI interface: **Menu** -> **Command Line Interface**.
