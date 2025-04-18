@@ -804,7 +804,7 @@ Project settings are stored in the `<project>\.osp\project.ini` file.
 * **Switching PHP/Nginx/Node.js versions:** Restarting Open Server Panel is not required when changing the PHP, Nginx, or Node.js version through the program menu. All necessary restarts and initializations are performed automatically.
 * **Chromium-based browsers and IPv6:** Chromium-based browsers (Chrome, Edge, Vivaldi, Yandex.Browser, etc.) cannot see local domains with IPv6 addresses without IPv6 internet access. To work with such domains, use Firefox or disable IPv6 for PHP/Nginx modules and domains.
 * **VPN and proxy:** Local domains may be unavailable when using VPN or proxy. Add all local domains to VPN/proxy exceptions.
-* **Name conflicts:** Do not create domains with names that match the names of modules or add-ons.
+* **Name conflicts:** Do not create domains with names that match the names of modules or add-ons. Your project (domain) cannot be named `auto`. This name is reserved for system commands.
 * **`localhost`:** Do not use `localhost` as a domain name. If this is absolutely necessary, specify `127.0.0.1` as the domain's `ip`.
 
 ### Section `[domain_name]`
