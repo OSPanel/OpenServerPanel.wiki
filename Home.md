@@ -73,8 +73,7 @@ Open Server Panel can run on older versions of Windows (x64), but with some limi
     ├── home                      # User projects (domains)
     ├── licenses                  # Licenses for third-party components
     ├── logs                      # Log files
-    │   ├── domains               # Project logs
-    │   └── mail                  # Mail storage
+    │   └── domains               # Project logs
     ├── modules                   # Modules
     │   └── <module_name>         # Main module directory
     │       └── ospanel_data      # Service files (source settings and configurations)
