@@ -607,7 +607,7 @@ The task name is required.
 * **Parallel operation:** Modules can be launched in parallel without conflicts.
 * **Isolated environment:** Each module runs in its own isolated environment, which prevents conflicts with other software.
 * **Support for modules of the same type:** You can run multiple versions of the same module simultaneously (for example, MySQL 5.5 and MySQL 8.0).
-* **Local IP addresses:** By default, all modules are configured to use only local IP addresses (except for Bind, Unbound, Mailpit and Smtp4dev).
+* **Local IP addresses:** By default, all modules are configured to use only local IP addresses (except for the DNS and Mail category modules).
 * **Standard ports and credentials:** Standard ports and logins are used. There are no default passwords or restrictions. These settings can be changed.
 
 **Important:**
