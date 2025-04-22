@@ -876,6 +876,9 @@ If your server is **inside a local network** behind a router:
 > [!IMPORTANT]
 > Using a dynamic external IP address (which may change) can result in service unavailability. It is recommended to use a static external IP or configure dynamic DNS (DDNS).
 
+> [!TIP]
+> To make the domains accessible by name, you need to manually add them to the HOSTS file on the remote computer(s), specifying the corresponding external IP address.
+
 ### Manual configuration setup
 
 #### Universal configuration
