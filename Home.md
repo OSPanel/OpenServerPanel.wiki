@@ -858,6 +858,8 @@ This section contains the main project settings. All parameters are optional.
 
 ### **Domain Configuration with IP Address Access**
 
+#### **Configuration Without Using a Router**
+
 To enable domain access by IP address, follow these steps:
 
 1. **Specify the IP address in the `ip` parameter** — this is the primary IP to which the domain will be linked.
