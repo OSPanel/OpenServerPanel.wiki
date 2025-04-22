@@ -812,7 +812,7 @@ Project settings are stored in the `<project>\.osp\project.ini` file.
 This section contains the main project settings. All parameters are optional.
 
 * **Internationalized domains:** Both regular and Punycode representations are allowed.
-* **IP addresses as domain names:** Using an IP address as a domain name is prohibited. For direct access to a domain by IP, use aliases.
+* **IP addresses as domain names:** Using an IP address as a domain name is prohibited. For direct access to the domain via IP, please refer to the instructions below.
 
 | Parameter | Description |
 |---|---|
@@ -855,6 +855,26 @@ This section contains the main project settings. All parameters are optional.
 | `{root_drive}` | Root directory drive |
 | `{root_path}` | Path to the root directory of Open Server Panel |
 | `{terminal_codepage}` | Console encoding |
+
+### **Domain Configuration with IP Address Access**
+
+#### **Setting Up Domain Access via IP Address**
+
+To enable domain access by IP address, follow these steps:
+
+1. **Specify the IP address in the `ip` parameter** -- this is the primary IP to which the domain will be linked.
+2. **Add the IP address to the `aliases` list** -- if you want your resource to be accessible directly by IP, add this IP as an alias.
+
+**Configuration When Using a Router**
+
+If your server is **inside a local network** behind a router:
+
+- In the `ip` parameter, specify **the local static IP address of your computer** (for example, `192.168.1.100`).
+- In the `aliases` tab, add **the external static IP address** that your router received from your internet service provider (for example, `203.0.113.25`).
+- Make sure that **port forwarding** is configured on your router -- at minimum HTTP (port 80) and HTTPS (port 443) -- to the internal IP address of your machine. For more details on configuring port forwarding, refer to your router's manual.
+
+> [!IMPORTANT]
+> Using a dynamic external IP address (which may change) can result in service unavailability. It is recommended to use a static external IP or configure dynamic DNS (DDNS).
 
 ### Manual configuration setup
 
