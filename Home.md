@@ -870,7 +870,7 @@ To enable domain access by IP address, follow these steps:
 If your server is **inside a local network** behind a router:
 
 - In the `ip` parameter, specify **the local static IP address of your computer** (for example, `192.168.1.100`).
-- In the `aliases` tab, add **the external static IP address** that your router received from your internet service provider (for example, `203.0.113.25`).
+- In the `aliases` parameter, add the **external static IP address** that your router received from your Internet Service Provider (e.g., `203.0.113.25`).
 - Make sure that **port forwarding** is configured on your router -- at minimum HTTP (port 80) and HTTPS (port 443) — to the internal IP address of your machine. For more details on configuring port forwarding, refer to your router's manual.
 
 > [!IMPORTANT]
