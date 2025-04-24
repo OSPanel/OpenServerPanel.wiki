@@ -842,6 +842,8 @@ This section contains the main project settings. All parameters are optional.
 
 | Variable | Description |
 |---|---|
+| `{backend_ip}` | IP address for connecting to the Backend |
+| `{backend_port}` | Port for connecting to the Backend |
 | `{base_dir}` | Root directory of the project (where the `.osp` directory is located) |
 | `{host}` | Domain name (Punycode is used for internationalized domains) |
 | `{host_decoded}` | Visible domain name (without Punycode) |
