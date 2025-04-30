@@ -1383,9 +1383,9 @@ The amount of memory used by Apache is directly dependent on two parameters: `Th
 
 In Open Server Panel, the default values are:
 - `ThreadStackSize` — 8 MB
-- `ThreadsPerChild` — 32
+- `ThreadsPerChild` — 64
 
-Thus, the minimum amount of memory used by Apache is 8 MB * 32 = 256 MB, not including the memory used by enabled PHP extensions. The more extensions are activated, the greater the memory usage per Apache thread.
+Thus, the minimum amount of memory used by Apache is 8 MB * 64 = 512 MB, not including the memory used by enabled PHP extensions. The more extensions are activated, the greater the memory usage per Apache thread.
 
 #### Configuration Recommendations
 
