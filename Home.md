@@ -1243,15 +1243,13 @@ To enable the XDebug extension, for example, for PHP 8.1, follow these steps:
 
     Open the `php.ini` file in a text editor (e.g., Notepad++ or VS Code).
 
-3. **Uncomment the Line to Load XDebug:**
-
-    Find the line containing `zend_extension` and ensure it is uncommented (without a semicolon at the beginning of the line):
+    Find the line containing `xdebug` and ensure it is uncommented (without a semicolon at the beginning of the line):
 
     ```ini
     zend_extension = xdebug
     ```
 
-4. **Configure XDebug Settings (Optional):**
+3. **Configure XDebug Settings (Optional):**
 
     Here is an example of a basic configuration:
 
@@ -1265,14 +1263,14 @@ To enable the XDebug extension, for example, for PHP 8.1, follow these steps:
 
     You can adjust the settings according to your needs.
 
-5. **Restart Open Server Panel:**
+4. **Restart Open Server Panel:**
 
     After making changes to `php.ini`, restart the PHP module to apply the new settings. To do this:
 
     - Right-click on the Open Server Panel icon in the system tray.
     - Select the required module and click **Restart**.
 
-6. **Verify XDebug is Working:**
+5. **Verify XDebug is Working:**
 
     To ensure XDebug is enabled and working, create a file named `info.php` in the root directory of your web project with the following content:
 
