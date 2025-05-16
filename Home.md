@@ -1313,7 +1313,7 @@ To enable the OCI8 extension, for example for PHP 8.1, follow these steps:
    | 23c (Current long-term)  | 23.3+ (e.g., 23.8)              | 23.x                          |
 
    Explanations:
-   
+
    - Recommended version is the Instant Client version that matches the database version, especially if you're using specific functionality.
    - Compatible versions are Instant Client versions that can connect to the specified database version (Oracle maintains backward compatibility through the OCI protocol).
    - Oracle recommends using the same major version of Instant Client and Database unless there are compelling reasons to use a different one (for example, when upgrading the client without upgrading the server).
@@ -1342,7 +1342,7 @@ To enable the OCI8 extension, for example for PHP 8.1, follow these steps:
 
 6. **Copy Oracle client configuration files:**
 
-   Copy the configuration files `tnsnames.ora`, `sqlnet.ora*`, `ldap.ora`, `oraaccess.xml`, obtained from your employer, to the directory `\addons\InstantClient-x.x\network\admin`.
+   Copy the configuration files `tnsnames.ora`, `sqlnet.ora`, `ldap.ora`, `oraaccess.xml`, obtained from your employer, to the directory `\addons\InstantClient-x.x\network\admin`.
 
 7. **Verify OCI8 is working:**
 
