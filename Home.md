@@ -1342,7 +1342,7 @@ To enable the OCI8 extension, for example for PHP 8.1, follow these steps:
 
 6. **Copy Oracle client configuration files:**
 
-   Copy the configuration files **tnsnames.ora**, **sqlnet.ora**, **ldap.ora**, **oraaccess.xml**, obtained from your employer, to the directory `\addons\InstantClient-x.x\network\admin`.
+   Copy the configuration files `tnsnames.ora`, `sqlnet.ora*`, `ldap.ora`, `oraaccess.xml`, obtained from your employer, to the directory `\addons\InstantClient-x.x\network\admin`.
 
 7. **Verify OCI8 is working:**
 
