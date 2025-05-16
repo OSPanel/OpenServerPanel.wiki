@@ -1227,7 +1227,7 @@ Each Open Server Panel module has the following minimum file structure:
 
 ## FAQ
 
-# How to Enable the Imagick Extension?
+### How to Enable the Imagick Extension?
 
 To enable the Imagick extension, for example for PHP 8.1, follow these steps:
 
@@ -1271,7 +1271,7 @@ To enable the Imagick extension, for example for PHP 8.1, follow these steps:
 
 After these steps, the Imagick extension should be successfully activated for PHP 8.1 in Open Server Panel.
 
-# How to Enable the OCI8 Extension?
+### How to Enable the OCI8 Extension?
 
 To enable the OCI8 extension, for example for PHP 8.1, follow these steps:
 
