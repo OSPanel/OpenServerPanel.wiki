@@ -30,7 +30,7 @@ For Open Server Panel to function properly, the following is required:
 | Operating System | Windows 10 (version 1607 or later), Windows Server 2016 or later.<br>32-bit systems are not supported.<br>Versions for Linux and MacOS are not available. |
 | Hardware Resources | At least 4 GB of RAM and 15 GB of free disk space. |
 | Required Software | MSVC++ 2005-2022 Redistributable Packages (x86/x64, included). |
-| File System | NTFS (network drives are not supported). |
+| File System | NTFS (compressed volumes and network drives are not supported). |
 
 > [!NOTE]
 > With limited RAM (less than 3 GB), it may be necessary to limit the number of modules running simultaneously. On low-performance computers, it is recommended to run no more than one module of each type at a time.
