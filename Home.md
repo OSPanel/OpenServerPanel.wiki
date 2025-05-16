@@ -1135,6 +1135,82 @@ To create a new settings profile:
     * Testing new configurations
     * Experimenting with settings
 
+## Creating Add-ons
+
+### Add-on Structure
+
+Each Open Server Panel add-on has the following minimum file structure:
+
+```
+.
+├── data
+│   └── <addon_name>                 # Add-on data directory (optional)
+└── addons
+    └── <addon_name>                 # Main add-on directory
+        └── ospanel_data             # Service files (settings and configuration)
+            ├── templates            # Templates directory
+            ├── addon.dat            # Add-on description file
+            ├── menu.ini             # Add-on menu settings file (additional menu items)
+            └── lang                 # Language files directory (English.ini, Russian.ini, etc.)
+```
+
+### Creating an Add-on
+
+1. **Create the directory structure:** Create directories as shown in the example above.
+2. **Copy the add-on files:** Place the contents of your add-on in the `.\addons\<addon_name>` directory. For example, if you're installing the MongoDB Tools add-on, extract its distribution (ZIP archive) into this directory.
+3. **Language files (optional):**
+   * **Location:** `.\addons\<addon_name>\ospanel_data\lang`
+   * **Content:** Add-on constants in the `[main]` section.
+   * **Unique prefix:** Use a unique prefix in constant names (e.g., `myaddon_...`).
+4. **Additional menu (optional):**
+   * **Location:** `.\addons\<addon_name>\ospanel_data\menu.ini`
+   * **Unique IDs:** Use unique IDs for sections. It's recommended to use a prefix equal to the add-on name.
+5. **Configuration file templates:**
+   * **Location:** `.\addons\<addon_name>\ospanel_data\templates`
+6. **Description file:**
+   * **Location:** `.\addons\<addon_name>\ospanel_data\addon.dat`
+   * **Format:** INI file
+   * **`[main]` section with parameters:**
+
+      | Parameter | Description |
+      |---|---|
+      | `architecture` | Add-on architecture: `x64` or `x86` |
+      | `category` | Add-on category (you can use existing categories or create a new one) |
+      | `enabled` | Enable or disable the add-on: `yes` or `no` |
+      | `license` | Link to the add-on license |
+      | `license_type` | Add-on license type |
+      | `min_windows_ver` | Minimum supported Windows version (see table below) |
+      | `timestamp` | Add-on release timestamp |
+      | `version` | Add-on version |
+
+   * **Minimum Windows version:**
+
+      | Version number | Windows version |
+      |---|---|
+      | `6.1.7601` | Windows 7 SP1 |
+      | `6.2.9200` | Windows 8 |
+      | `6.3.9600` | Windows 8.1 |
+      | `10.0.10240` | Windows 10 1507 |
+      | `10.0.10586` | Windows 10 1511 |
+      | `10.0.14393` | Windows 10 1607 |
+      | `10.0.15063` | Windows 10 1703 |
+      | `10.0.16299` | Windows 10 1709 |
+      | `10.0.17134` | Windows 10 1803 |
+      | `10.0.17763` | Windows 10 1809 |
+      | `10.0.18362` | Windows 10 1903 |
+      | `10.0.18363` | Windows 10 1909 |
+      | `10.0.19041` | Windows 10 2004 |
+      | `10.0.19042` | Windows 10 20H2 |
+      | `10.0.19043` | Windows 10 21H1 |
+      | `10.0.19044` | Windows 10 21H2 |
+      | `10.0.19045` | Windows 10 22H2 |
+      | `10.0.22000` | Windows 11 21H2 |
+      | `10.0.22621` | Windows 11 22H2 |
+
+7. **Restart Open Server Panel.**
+
+To learn more about how add-ons work, you can study the structure and configuration files of any of the installed add-ons.
+
 ## Creating modules
 
 ### Module structure
