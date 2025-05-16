@@ -1227,6 +1227,135 @@ Each Open Server Panel module has the following minimum file structure:
 
 ## FAQ
 
+# How to Enable the Imagick Extension?
+
+To enable the Imagick extension, for example for PHP 8.1, follow these steps:
+
+1. **Open the PHP 8.1 configuration file:**
+
+   Navigate to the PHP 8.1 settings templates directory:
+
+   ```
+   .\config\PHP-8.1\default\templates\php.ini
+   ```
+
+2. **Edit `php.ini`:**
+
+   Open the `php.ini` file in a text editor (such as Notepad++ or VS Code).
+
+   Find the line containing `imagick` and make sure it's not commented out (no semicolon at the beginning of the line):
+
+   ```ini
+   extension = imagick
+   ```
+
+3. **Install the ImageMagick component (optional):**
+
+   Install the ImageMagick component if it wasn't selected during the initial installation of Open Server Panel. To do this, run the Open Server Panel installer again, uncheck all components, and select only ImageMagick.
+
+4. **Restart Open Server Panel:**
+
+   After making changes, restart Open Server Panel. To do this:
+   - Right-click on the Open Server Panel icon in the notification area
+   - Select **Restart**
+
+5. **Verify Imagick is working:**
+
+   To make sure Imagick is enabled and working, create a file named `info.php` in the root directory of your web project with the following content:
+
+   ```php
+   <?php phpinfo(); ?>
+   ```
+
+   Open this file in a browser (for example, `http://example.local/info.php`) and find the Imagick section in the displayed information. If Imagick is enabled, you will see information about supported formats in the line next to **ImageMagick supported formats**.
+
+After these steps, the Imagick extension should be successfully activated for PHP 8.1 in Open Server Panel.
+
+# How to Enable the OCI8 Extension?
+
+To enable the OCI8 extension, for example for PHP 8.1, follow these steps:
+
+1. **Open the PHP 8.1 configuration file:**
+
+   Navigate to the PHP 8.1 settings templates directory:
+
+   ```
+   .\config\PHP-8.1\default\templates\php.ini
+   ```
+
+2. **Edit `php.ini`:**
+
+   Open the `php.ini` file in a text editor (such as Notepad++ or VS Code).
+
+   Find the line containing `oci8` and make sure it's not commented out (no semicolon at the beginning of the line):
+
+   ```ini
+   ;extension = oci8
+   ;extension = oci8_11g
+   ;extension = oci8_12c
+   extension  = oci8_19
+   ```
+
+   Activate only the extension version you need! It is forbidden to activate more than one OCI8 extension at the same time.
+
+3. **Install the Instant Client component (optional):**
+
+   Install the InstantClient component if it wasn't selected during the initial installation of Open Server Panel. To do this, run the Open Server Panel installer again, uncheck all components, and select only the required version of InstantClient.
+
+   | Oracle Database version  | Recommended Instant Client ver. | Compatible Instant Client ver.|
+   |--------------------------|---------------------------------|-------------------------------|
+   | 11g Release 2 (11.2)     | 11.2                            | 11.2 -- 23.x (limited comp.)  |
+   | 12c Release 1 (12.1)     | 12.1                            | 12.1 -- 23.x                  |
+   | 12c Release 2 (12.2)     | 12.2                            | 12.2 -- 23.x                  |
+   | 18c                      | 18.5                            | 18.x -- 23.x                  |
+   | 19c                      | 19.x (LTS)                      | 19.x -- 23.x                  |
+   | 21c (Innovation release) | 21.x                            | 21.x -- 23.x                  |
+   | 23c (Current long-term)  | 23.3+ (e.g., 23.8)              | 23.x                          |
+
+   Explanations:
+   
+   - Recommended version is the Instant Client version that matches the database version, especially if you're using specific functionality.
+   - Compatible versions are Instant Client versions that can connect to the specified database version (Oracle maintains backward compatibility through the OCI protocol).
+   - Oracle recommends using the same major version of Instant Client and Database unless there are compelling reasons to use a different one (for example, when upgrading the client without upgrading the server).
+
+4. **Edit `settings.ini`:**
+
+   Open the file `config\PHP-8.1\default\settings.ini` in a text editor (such as Notepad++ or VS Code).
+
+   Find the line containing `used_addons_environment` and add the required version of Instant Client to the list of connected components:
+
+   Before:
+   ```ini
+   used_addons_environment  = FFMpeg-7.1 Ghostscript-10.05 ImageMagick-7.1 Perl-5.32
+   ```
+
+   After:
+   ```ini
+   used_addons_environment  = FFMpeg-7.1 Ghostscript-10.05 ImageMagick-7.1 Perl-5.32 InstantClient-x.x
+   ```
+
+5. **Restart Open Server Panel:**
+
+   After making changes, restart Open Server Panel. To do this:
+   - Right-click on the Open Server Panel icon in the notification area
+   - Select **Restart**
+
+6. **Copy Oracle client configuration files:**
+
+   Copy the configuration files tnsnames.ora, sqlnet.ora, ldap.ora, oraaccess.xml, obtained from your employer, to the directory `\addons\InstantClient-x.x\network\admin`.
+
+7. **Verify OCI8 is working:**
+
+   To make sure OCI8 is enabled and working, create a file named `info.php` in the root directory of your web project with the following content:
+
+   ```php
+   <?php phpinfo(); ?>
+   ```
+
+   Open this file in a browser (for example, `http://example.local/info.php`) and find the OCI8 section in the displayed information. If OCI8 is correctly enabled, you will see information about the Instant Client version in the line next to **Oracle Run-time Client Library Version**.
+
+After these steps, the OCI8 extension should be successfully activated for PHP 8.1 in Open Server Panel.
+
 ### How to Enable the XDebug Extension?
 
 To enable the XDebug extension, for example, for PHP 8.1, follow these steps:
