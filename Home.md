@@ -1635,9 +1635,9 @@ If Open Server Panel is installed as portable, you must add the path to the `\bi
 5. Insert the following content (see Important note below):
    ```json
    {
-       "terminal.integrated.defaultProfile.windows": "Custom CMD",
+       "terminal.integrated.defaultProfile.windows": "OSPanel",
        "terminal.integrated.profiles.windows": {
-         "Custom CMD": {
+         "OSPanel": {
            "path": "C:\\Windows\\System32\\cmd.exe",
            "args": ["/k", "osp project auto"]
          }
@@ -1654,9 +1654,9 @@ If Open Server Panel is installed as portable, you must add the path to the `\bi
 3. Open it with any text editor (or VS Code) and insert the following content (see Important note below):
    ```json
    {
-       "terminal.integrated.defaultProfile.windows": "Custom CMD",
+       "terminal.integrated.defaultProfile.windows": "OSPanel",
        "terminal.integrated.profiles.windows": {
-         "Custom CMD": {
+         "OSPanel": {
            "path": "C:\\Windows\\System32\\cmd.exe",
            "args": ["/k", "osp project auto"]
          }
