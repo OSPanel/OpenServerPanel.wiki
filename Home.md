@@ -1619,3 +1619,101 @@ Let's consider an example of editing the `httpd.conf` template for the PHP 8.1 m
 2. Ensure the module starts without errors.
 
 Now you have successfully edited the Apache configuration in Open Server Panel 6.
+
+### How to Configure VS Code Terminal
+
+**Requirement:** Open Server Panel must be installed as a stationary (non-portable) installation.
+
+If Open Server Panel is installed as portable, you must add the path to the `\bin` subdirectory of the Open Server installation directory to the **PATH** environment variable (see the [instructions](#how-to-configure-path-for-portable-installation)).
+
+#### Method 1: Using the Graphical Settings Interface
+
+1. **Open VS Code**.
+2. Press `Ctrl + ,` (or go to menu: **File → Preferences → Settings**).
+3. In the top right corner of the settings window, find the icon with a page and pencil (Open Settings (JSON)).
+4. Click on it — the `settings.json` file will open (it will be created if it doesn't exist).
+5. Insert the following content (see Important note below):
+   ```json
+   {
+       "terminal.integrated.defaultProfile.windows": "Custom CMD",
+       "terminal.integrated.profiles.windows": {
+         "Custom CMD": {
+           "path": "C:\\Windows\\System32\\cmd.exe",
+           "args": ["/k", "osp project auto"]
+         }
+       }
+   }
+   ```
+6. Save the file and restart VS Code.
+
+#### Method 2: By Manually Creating the File
+
+1. Open File Explorer and navigate to:  
+   `C:\Users\<YOUR_USERNAME>\AppData\Roaming\Code\User\`
+2. If there's no `settings.json` file there, create it (right-click → Create → Text Document → rename to `settings.json`).
+3. Open it with any text editor (or VS Code) and insert the following content (see Important note below):
+   ```json
+   {
+       "terminal.integrated.defaultProfile.windows": "Custom CMD",
+       "terminal.integrated.profiles.windows": {
+         "Custom CMD": {
+           "path": "C:\\Windows\\System32\\cmd.exe",
+           "args": ["/k", "osp project auto"]
+         }
+       }
+   }
+   ```
+4. Save the file and restart VS Code.
+
+#### Important
+
+- If the file already contains other settings, just **add** or **modify** only the necessary lines (`terminal.integrated.*`), don't delete everything else.
+- If you work with third-party projects outside the Open Server Panel environment and don't want to see an error when launching the terminal when the project environment is not detected, replace the line:
+`"args": ["/k", "osp project auto"]`
+with
+`"args": ["/k", "osp project auto 2>nul"]`.
+- After making changes, be sure to **restart VS Code**.
+
+Done! Now open your project folder and launch the terminal. To call the terminal, use ``Ctrl + ` `` or select the menu item **Terminal → New Terminal**.
+
+### How to Configure PhpStorm Terminal
+
+**Requirement:** Open Server Panel must be installed as a stationary (non-portable) installation.
+
+If Open Server Panel is installed as portable, you must add the path to the `\bin` subdirectory of the Open Server installation directory to the **PATH** environment variable (see the [instructions](#how-to-configure-path-for-portable-installation)).
+
+1. Open **PhpStorm**.
+2. Go to menu:  
+   **File → Settings** (or `Ctrl + Alt + S`).
+3. In the opened window, select from the left menu:  
+   **Tools → Terminal**.
+4. Find the **Shell path** field.
+5. Enter the following string:
+   ```
+   cmd.exe /k "osp project auto"
+   ```
+6. Click **OK** or **Apply** to save the settings.
+
+#### Important
+
+- If you work with third-party projects outside the Open Server Panel environment and don't want to see an error when launching the terminal when the project environment is not detected, replace the line:
+`cmd.exe /k "osp project auto"`
+with
+`cmd.exe /k "osp project auto 2>nul"`.
+- If something doesn't work, try completely restarting PhpStorm.
+
+Done! Now open your project folder and launch the terminal. To call the terminal, use `Alt + F12` or select the menu item **View → Tool Windows → Terminal**.
+
+### How to Configure PATH for Portable Installation
+
+1. Find the folder where Open Server Panel is installed (e.g., `C:\OSPanel`).
+2. Navigate to the `bin` subdirectory within that folder (e.g., `C:\OSPanel\bin`).
+3. Copy the path to the `bin` folder.
+4. Open Windows environment variables settings:
+   - Right-click on the **This PC** icon → **Properties**.
+   - Select **Advanced system settings** → **Environment Variables**.
+   - In the **System variables** section, find the **Path** variable and select **Edit**.
+   - Add the copied path to `bin` in a new line, click **OK**.
+5. Restart PhpStorm (and/or your computer) for the changes to take effect.
+
+**Why this is needed:** If Open Server Panel is installed as portable, the `osp` command (and other OSPanel utilities) are not available from the terminal without adding the path to `bin` in the **PATH** environment variable.
