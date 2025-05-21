@@ -876,7 +876,7 @@ If your server is **inside a local network** behind a router:
 
 - In the `ip` parameter, specify **the local static IP address of your computer** (for example, `192.168.1.100`).
 - In the `aliases` parameter, add the **external static IP address** that your router received from your Internet Service Provider (e.g., `203.0.113.25`).
-- Make sure that **port forwarding** is configured on your router -- at minimum HTTP (port 80) and HTTPS (port 443) — to the internal IP address of your machine. For more details on configuring port forwarding, refer to your router's manual.
+- Make sure that **port forwarding** is configured on your router — at minimum HTTP (port 80) and HTTPS (port 443) — to the internal IP address of your machine. For more details on configuring port forwarding, refer to your router's manual.
 
 > [!IMPORTANT]
 > Using a dynamic external IP address (which may change) can result in service unavailability. It is recommended to use a static external IP or configure dynamic DNS (DDNS).
@@ -1380,12 +1380,12 @@ To enable the OCI8 extension, for example for PHP 8.1, follow these steps:
 
    | Oracle Database version  | Recommended Instant Client ver. | Compatible Instant Client ver.|
    |--------------------------|---------------------------------|-------------------------------|
-   | 11g Release 2 (11.2)     | 11.2                            | 11.2 -- 23.x (limited comp.)  |
-   | 12c Release 1 (12.1)     | 12.1                            | 12.1 -- 23.x                  |
-   | 12c Release 2 (12.2)     | 12.2                            | 12.2 -- 23.x                  |
-   | 18c                      | 18.5                            | 18.x -- 23.x                  |
-   | 19c                      | 19.x (LTS)                      | 19.x -- 23.x                  |
-   | 21c (Innovation release) | 21.x                            | 21.x -- 23.x                  |
+   | 11g Release 2 (11.2)     | 11.2                            | 11.2 — 23.x (limited comp.)   |
+   | 12c Release 1 (12.1)     | 12.1                            | 12.1 — 23.x                   |
+   | 12c Release 2 (12.2)     | 12.2                            | 12.2 — 23.x                   |
+   | 18c                      | 18.5                            | 18.x — 23.x                   |
+   | 19c                      | 19.x (LTS)                      | 19.x — 23.x                   |
+   | 21c (Innovation release) | 21.x                            | 21.x — 23.x                   |
    | 23c (Current long-term)  | 23.3+ (e.g., 23.8)              | 23.x                          |
 
    Explanations:
