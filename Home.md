@@ -1626,44 +1626,39 @@ Now you have successfully edited the Apache configuration in Open Server Panel 6
 
 If Open Server Panel is installed as portable, you must add the path to the `\bin` subdirectory of the Open Server installation directory to the **PATH** environment variable (see the [instructions](#how-to-configure-path-for-portable-installation)).
 
-#### Method 1: Using the Graphical Settings Interface
+You can change the terminal settings in one of two ways:
+
+#### **Method 1: Through the VS Code interface**
 
 1. **Open VS Code**.
-2. Press `Ctrl + ,` (or go to menu: **File → Preferences → Settings**).
-3. In the top right corner of the settings window, find the icon with a page and pencil (Open Settings (JSON)).
-4. Click on it — the `settings.json` file will open (it will be created if it doesn't exist).
-5. Insert the following content (see Important note below):
-   ```json
-   {
-       "terminal.integrated.defaultProfile.windows": "OSPanel",
-       "terminal.integrated.profiles.windows": {
-         "OSPanel": {
-           "path": "C:\\Windows\\System32\\cmd.exe",
-           "args": ["/k", "osp project auto"]
-         }
-       }
-   }
-   ```
-6. Save the file and restart VS Code.
+2. Go to settings:  
+   Press `Ctrl + ,` or select **File → Preferences → Settings** from the menu.
+3. In the upper right corner of the settings window, click on the file and pencil icon (**Open Settings (JSON)**) -- this will open the `settings.json` file (it will be created if it doesn't exist).
 
-#### Method 2: By Manually Creating the File
+#### **Method 2: Through Windows Explorer**
 
-1. Open File Explorer and navigate to:  
+1. Open Explorer and navigate to the folder:  
    `C:\Users\<YOUR_USERNAME>\AppData\Roaming\Code\User\`
-2. If there's no `settings.json` file there, create it (right-click → Create → Text Document → rename to `settings.json`).
-3. Open it with any text editor (or VS Code) and insert the following content (see Important note below):
-   ```json
-   {
-       "terminal.integrated.defaultProfile.windows": "OSPanel",
-       "terminal.integrated.profiles.windows": {
-         "OSPanel": {
-           "path": "C:\\Windows\\System32\\cmd.exe",
-           "args": ["/k", "osp project auto"]
-         }
-       }
-   }
-   ```
-4. Save the file and restart VS Code.
+2. If the `settings.json` file doesn't exist -- create it (right-click → Create → Text Document → rename to `settings.json`).
+3. Open this file in any editor (for example, in VS Code).
+
+**Further steps for both methods:**
+
+4. Insert the following code into the opened `settings.json` (see Important note):
+
+    ```json
+    {
+        "terminal.integrated.defaultProfile.windows": "OSPanel",
+        "terminal.integrated.profiles.windows": {
+          "OSPanel": {
+            "path": "C:\\Windows\\System32\\cmd.exe",
+            "args": ["/k", "osp project auto"]
+          }
+        }
+    }
+    ```
+
+5. Save the file and restart VS Code.
 
 #### Important
 
