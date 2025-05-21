@@ -1714,6 +1714,6 @@ Done! Now open your project folder and launch the terminal. To call the terminal
    - Select **Advanced system settings** → **Environment Variables**.
    - In the **System variables** section, find the **Path** variable and select **Edit**.
    - Add the copied path to `bin` in a new line, click **OK**.
-5. Restart PhpStorm (and/or your computer) for the changes to take effect.
+5. Restart your computer for the changes to take effect.
 
 **Why this is needed:** If Open Server Panel is installed as portable, the `osp` command (and other OSPanel utilities) are not available from the terminal without adding the path to `bin` in the **PATH** environment variable.
