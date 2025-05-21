@@ -1633,13 +1633,13 @@ You can change the terminal settings in one of two ways:
 1. **Open VS Code**.
 2. Go to settings:  
    Press `Ctrl + ,` or select **File → Preferences → Settings** from the menu.
-3. In the upper right corner of the settings window, click on the file and pencil icon (**Open Settings (JSON)**) -- this will open the `settings.json` file (it will be created if it doesn't exist).
+3. In the upper right corner of the settings window, click on the file and pencil icon (**Open Settings (JSON)**) — this will open the `settings.json` file (it will be created if it doesn't exist).
 
 #### **Method 2: Through Windows Explorer**
 
 1. Open Explorer and navigate to the folder:  
    `C:\Users\<YOUR_USERNAME>\AppData\Roaming\Code\User\`
-2. If the `settings.json` file doesn't exist -- create it (right-click → Create → Text Document → rename to `settings.json`).
+2. If the `settings.json` file doesn't exist — create it (right-click → Create → Text Document → rename to `settings.json`).
 3. Open this file in any editor (for example, in VS Code).
 
 **Further steps for both methods:**
