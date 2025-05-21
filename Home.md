@@ -1380,12 +1380,12 @@ To enable the OCI8 extension, for example for PHP 8.1, follow these steps:
 
    | Oracle Database version  | Recommended Instant Client ver. | Compatible Instant Client ver.|
    |--------------------------|---------------------------------|-------------------------------|
-   | 11g Release 2 (11.2)     | 11.2                            | 11.2 — 23.x (limited comp.)   |
-   | 12c Release 1 (12.1)     | 12.1                            | 12.1 — 23.x                   |
-   | 12c Release 2 (12.2)     | 12.2                            | 12.2 — 23.x                   |
-   | 18c                      | 18.5                            | 18.x — 23.x                   |
-   | 19c                      | 19.x (LTS)                      | 19.x — 23.x                   |
-   | 21c (Innovation release) | 21.x                            | 21.x — 23.x                   |
+   | 11g Release 2 (11.2)     | 11.2                            | 11.2 – 23.x (limited comp.)   |
+   | 12c Release 1 (12.1)     | 12.1                            | 12.1 – 23.x                   |
+   | 12c Release 2 (12.2)     | 12.2                            | 12.2 – 23.x                   |
+   | 18c                      | 18.5                            | 18.x – 23.x                   |
+   | 19c                      | 19.x (LTS)                      | 19.x – 23.x                   |
+   | 21c (Innovation release) | 21.x                            | 21.x – 23.x                   |
    | 23c (Current long-term)  | 23.3+ (e.g., 23.8)              | 23.x                          |
 
    Explanations:
