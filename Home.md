@@ -1420,7 +1420,9 @@ To enable the OCI8 extension, for example for PHP 8.1, follow these steps:
 
    Copy the configuration files `tnsnames.ora`, `sqlnet.ora`, `ldap.ora`, `oraaccess.xml`, obtained from your employer, to the directory `\addons\InstantClient-x.x\network\admin`.
 
-7. **Verify OCI8 is working:**
+7. **ODBC Driver:** If necessary, install the ODBC driver using the file `addons\InstantClient-x.x\odbc_install.exe`.
+
+8. **Verify OCI8 is working:**
 
    To make sure OCI8 is enabled and working, create a file named `info.php` in the root directory of your web project with the following content:
 
