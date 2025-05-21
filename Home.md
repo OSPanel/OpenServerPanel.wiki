@@ -1716,4 +1716,4 @@ Done! Now open your project folder and launch the terminal. To call the terminal
    - Add the copied path to `bin` in a new line, click **OK**.
 5. Restart your computer for the changes to take effect.
 
-**Why this is needed:** If Open Server Panel is installed as portable, the `osp` command (and other OSPanel utilities) are not available from the terminal without adding the path to `bin` in the **PATH** environment variable.
+**Why this is needed:** If Open Server Panel is installed in portable mode, the `osp` command (and other OSPanel utilities) are not accessible from terminals in various IDEs without adding the path to the `bin` directory to the **PATH** environment variable.
