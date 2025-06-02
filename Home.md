@@ -356,13 +356,7 @@ For the following CLI commands, the `silent` argument is available, which suppre
 
 For the `osp reset init` command, instead of the `silent` argument, you can use the `noprint` argument to suppress the output of environment information.
 
-For the following CLI commands, you can use the `all` argument instead of the module name:
-
-* `osp init`
-* `osp off`
-* `osp on`
-* `osp restart`
-* `osp status`
+For the `osp off ...`, you can use the `all` argument instead of the module name.
 
 > [!NOTE]
 > Only use the `all` argument if you are absolutely sure of your actions.
