@@ -174,10 +174,10 @@ After restarting Open Server Panel, you can change the engine versions for your 
 
 **Available web server configurations:**  
 
-* **Apache only (without PHP):** Select only the Apache module for your project.  
-* **Apache + PHP:** Select both Apache and PHP modules for your project.  
-* **Nginx + PHP:** Select both Nginx and PHP modules for your project.  
-* **Nginx only (without PHP):** Select only the Nginx module for your project.  
+* **Apache only (without PHP):** Select only the Apache module for your project.
+* **Nginx only (without PHP):** Select only the Nginx module for your project.
+* **Apache + PHP:** Select both Apache and PHP modules for your project.
+* **Nginx + PHP:** Select both Nginx and PHP modules for your project.
 
 **Important:**  
 
@@ -1108,7 +1108,7 @@ Each Open Server Panel add-on has the following minimum file structure:
     └── <addon_name>                 # Main add-on directory
         └── ospanel_data             # Service files (settings and configuration)
             ├── templates            # Templates directory
-            ├── addon.dat            # Add-on description file
+            ├── addon.ini            # Add-on description file
             ├── menu.ini             # Add-on menu settings file (additional menu items)
             └── lang                 # Language files directory (English.ini, Russian.ini, etc.)
 ```
@@ -1127,7 +1127,7 @@ Each Open Server Panel add-on has the following minimum file structure:
 5. **Configuration file templates:**
    * **Location:** `.\addons\<addon_name>\ospanel_data\templates`
 6. **Description file:**
-   * **Location:** `.\addons\<addon_name>\ospanel_data\addon.dat`
+   * **Location:** `.\addons\<addon_name>\ospanel_data\addon.ini`
    * **Format:** INI file
    * **`[main]` section with parameters:**
 
@@ -1187,7 +1187,7 @@ Each Open Server Panel module has the following minimum file structure:
             │   ├── settings.ini      # Module settings file
             │   └── templates         # Templates directory
             ├── default_data          # Original profile data directory (optional)
-            ├── module.dat            # Module description file
+            ├── module.ini            # Module description file
             ├── menu.ini              # Module menu configuration file (additional items)
             └── lang                  # Language files directory (English.ini, Russian.ini, etc.)
 ```
@@ -1209,7 +1209,7 @@ Each Open Server Panel module has the following minimum file structure:
 6.  **Source data (optional):**
     * **Location:** `.\modules\<module_name>\ospanel_data\default_data` (for example, databases)
 7.  **Description file:**
-    * **Location:** `.\modules\<module_name>\ospanel_data\module.dat`
+    * **Location:** `.\modules\<module_name>\ospanel_data\module.ini`
     * **Format:** INI file
     * **Section `[main]` with parameters:**
 
@@ -1560,12 +1560,12 @@ Properly configuring these parameters will help optimize the memory usage of the
 
 ### How to edit the configuration template of a module
 
-Let's consider an example of editing the `httpd.conf` template for the PHP 8.1 module:
+Let's consider an example of editing the `httpd.conf` template for the Apache module:
 
 #### Step 1: Locate the configuration template file
 
 1. Navigate to the Open Server Panel installation directory (e.g., `C:\OSPanel`).
-2. Go to `config\PHP-8.1\default\templates`.
+2. Go to `config\Apache\default\templates`.
 3. Find the file `httpd.conf`.
 
 #### Step 2: Edit the configuration file
@@ -1576,7 +1576,7 @@ Let's consider an example of editing the `httpd.conf` template for the PHP 8.1 m
 
 #### Step 3: Restart the module
 
-1. Restart the module using the program menu or the console command `osp restart PHP-8.1`.
+1. Restart the module using the program menu or the console command `osp restart apache`.
 2. Ensure the module starts without errors.
 
 Now you have successfully edited the Apache configuration in Open Server Panel 6.
