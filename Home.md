@@ -715,7 +715,7 @@ zstd | apcu |  
 
 ## Apache Modules
 
-| Module | Version | Link |
+| Module | Link |
 |---|---|---|
 | `mod_antiloris` | [https://www.monshouwer.eu/download/mod_antiloris/](https://www.monshouwer.eu/download/mod_antiloris/) |
 | `mod_authn_ntlm` | [https://github.com/YvesR/mod_authn_ntlm](https://github.com/YvesR/mod_authn_ntlm) |
