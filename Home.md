@@ -154,37 +154,36 @@ When using the portable version of Open Server Panel on another computer, you ne
    In the `home` folder, create the project's root directory, for example, `home\example.local`.
    Inside it, create a `.osp` subdirectory for project settings and, if needed, a `public` subdirectory for storing your project files.
 
-2. **Create the configuration file:**
-   In the `home\example.local\.osp` directory, create a `project.ini` file with the following content:
+2. **Create a configuration file:** In the `home\example.local\.osp` directory, create a `project.ini` file with the following contents:
 
-   ```ini
-   [domain_name]
+```ini
+[domain_name]
 
-   public_dir = {base_dir}\public
-   php_engine = PHP-7.2
-   ```
+public_dir = {base_dir}\public
+php_engine = PHP-7.2
+web_engine = Apache
+```
 
-   Replace `domain_name` with your desired project domain name and `PHP-7.2` with the preferred PHP version.
+Replace `domain_name`, `PHP-7.2`, and `Apache` with your project’s desired domain name, PHP version, and web server type, respectively.  
 
-   If multiple projects are located in the same root folder, you can add multiple configuration blocks in a single file `project.ini`.
+If multiple projects are located in the same root folder, you can add several configuration blocks to a single `project.ini` file.  
 
-### Choosing the Server Configuration
+### Server configuration selection
 
-After restarting Open Server Panel, you can select the desired PHP and Nginx versions for your projects through the program menu.
+After restarting Open Server Panel, you can change the engine versions for your project via the program menu.  
 
-**Web Server Organization Options:**
+**Available web server configurations:**  
 
-* **Apache + PHP:** Select only the PHP module for your project.
-* **Nginx + Apache + PHP:** Select the Nginx and PHP modules for your project. In this configuration, Nginx acts as a proxy server.
-* **Nginx + PHP-FCGI:** Select the Nginx and PHP-FCGI modules for your project.
-* **Nginx Only (without PHP):** Select only the Nginx module for your project.
+* **Apache only (without PHP):** Select only the Apache module for your project.  
+* **Apache + PHP:** Select both Apache and PHP modules for your project.  
+* **Nginx + PHP:** Select both Nginx and PHP modules for your project.  
+* **Nginx only (without PHP):** Select only the Nginx module for your project.  
 
-**Important:**
+**Important:**  
 
-* Your project (domain) cannot be named `auto`. This name is reserved for system commands.
-* To access the domain in a browser, you need to enable the corresponding PHP engine and/or Nginx engine.
-* Enable other modules required for your project to work.
-* PHP modules without the `FCGI` prefix are composite modules `Apache + PHP` and are named as such for ease of selection in the console.
+* Your project (domain) cannot be named `auto` — this name is reserved for internal commands.  
+* To make the project domain accessible in the browser, all modules specified in your project settings must be enabled.  
+* Enable any additional modules required for your project’s functionality.  
 
 ### Importing the Root SSL Certificate
 
@@ -301,11 +300,15 @@ brotli                      Open source lossless data compression utility
 curl                        Command line tool for transferring data with URLs
 dust                        Utility similar to du (linux), but more intuitive and understandable!
 fd                          Simple and fast utility for finding entries in the file system
+goipelookup                 Program for determining geolocation by IP address
+goipelookup6                Program for determining geolocation by IP address v6   
 gzip                        Utility for compressing/restoring files using the Deflate algorithm
 jq                          Lightweight and flexible command-line JSON processor
 mmdbinspect                 Tool for searching records in one or more .mmdb databases
+oha                         HTTP service load testing tool
 sass                        Dart Sass — popular SASS/SCSS file compiler
 sd                          Intuitive program for finding and replacing text in files
+sqlite3                     Console client for working with SQLite databases
 wget                        Non-interactive console program for downloading files
 xh                          Convenient and fast tool for sending HTTP requests
 ```
@@ -321,9 +324,6 @@ For the following CLI commands, the `silent` argument is available, which suppre
 For the `osp reset init` command, instead of the `silent` argument, you can use the `noprint` argument to suppress the output of environment information.
 
 For the `osp off ...`, you can use the `all` argument instead of the module name.
-
-> [!NOTE]
-> Only use the `all` argument if you are absolutely sure of your actions.
 
 ### Process Environment
 
@@ -357,17 +357,14 @@ The current environment is always displayed in the console window title (or tab 
 
 * **Combining Environments:** Modules of different types can be combined into one environment using the `osp add ...` command.
 * **Variable Name Conflicts:** If variables with the same name exist in different environments, the final variable value is taken from the environment of the module that was connected last (except for the `PATH` variable, whose values are combined).
-* **Switching Between Projects:** To switch between projects in the console, use the `osp project ...` command, which activates the project environment (PHP/Nginx/Node + modules and add-ons specified by the `environment` option in the `project.ini` file) and navigates to its root directory (see `project_dir`).
-
-> [!NOTE]
-> PHP modules are combined (except for modules with the `FCGI` prefix) and include Apache and PHP.
+* **Switching Between Projects:** To switch between projects in the console, use the `osp project ...` command, which activates the project environment (PHP/Apache/Node + modules and add-ons specified by the `environment` option in the `project.ini` file) and navigates to its root directory (see `project_dir`).
 
 ### Enabling Multiple Modules
 
 To run multiple modules simultaneously, use the `osp on` command for each module:
 
 ```
-osp on Redis-7.0
+osp on Redis
 osp on MySQL-5.7
 osp on PHP-7.4
 ```
@@ -383,7 +380,7 @@ To combine the environments of several modules without isolation from the system
 
 ```
 osp reset
-osp add Redis-7.0
+osp add Redis
 osp add MySQL-5.7
 osp add PHP-7.4
 ```
@@ -393,7 +390,7 @@ osp add PHP-7.4
 To combine the environments of several modules with isolation from the system `PATH` variable, use the following commands:
 
 ```
-osp use Redis-7.0
+osp use Redis
 osp add MySQL-5.7
 osp add PHP-7.4
 ```
@@ -403,21 +400,20 @@ osp add PHP-7.4
 After executing the commands, you will see the following output in the console:
 
 ```
-Redis-7.0: Module worker process started successfully
+Redis: Module worker process started successfully
 MySQL-5.7: Module worker process started successfully
 PHP-7.4: Module worker process started successfully
-Current environment: Redis-7.0
-Current environment: Redis-7.0 + MySQL-5.7
-Current environment: Redis-7.0 + MySQL-5.7 + PHP-7.4
+Current environment: Redis
+Current environment: Redis + MySQL-5.7
+Current environment: Redis + MySQL-5.7 + PHP-7.4
 ```
 
 #### Using the Combined Environment
 
-Now you can work with PHP-7.4, Apache-2.4, MySQL-5.7, and Redis-7.0 simultaneously:
+Now you can work with PHP-7.4, MySQL-5.7, and Redis simultaneously:
 
 ```
 php -v
-httpd -V
 mysql -V
 redis-cli -v
 ```
