@@ -13,8 +13,8 @@ For Open Server Panel to function properly, the following is required:
 | Required Software | MSVC++ Redistributable Packages (included) |
 | File System | NTFS (network drives are not supported) |
 
-[!CAUTION]
-Not supported: Linux, macOS, Windows XP, Windows 7, Windows 8, 32‑bit systems, or processors without SSE4.2
+> [!CAUTION]
+> **Not supported** Linux, macOS, Windows XP, Windows 7, Windows 8, 32‑bit systems, or processors without SSE4.2.
 
 With limited RAM (less than 3 GB), it may be necessary to limit the number of modules running simultaneously. On low-performance computers, it is recommended to run no more than one module of each type at a time.
 
