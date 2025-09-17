@@ -734,15 +734,27 @@ zstd | apcu |  
 
 The following Nginx modules have been added to the Open Server Panel distribution, which are not available in the original Nginx distribution:
 
-* `brotli_module`
-* `fancyindex_module`
-* `http_geoip_module`
-* `http_geoip2_module`
-* `http_image_filter_module`
-* `poll_module`
-* `stream_geoip_module`
-* `stream_realip_module`
-* `stream_ssl_preread_module`
+| Module | Description |
+|--------|-------------|
+| `http_addition_module` | 📝 Add content before and after a response |
+| `http_auth_request_module` | 🔐 Authentication via external service |
+| `http_dav_module` | 📂 WebDAV methods |
+| `http_flv_module` | 🎬 FLV streaming |
+| `http_geoip_module` | 🌍 GeoIP legacy support |
+| `http_gunzip_module` | 📤 Decompression for clients |
+| `http_gzip_static_module` | 🗜️ Pre-compressed files |
+| `http_image_filter_module` | 🖼️ Image processing |
+| `http_mp4_module` | 🎥 MP4 streaming |
+| `http_random_index_module` | 🎲 Random index file |
+| `http_realip_module` | 🌐 Get the real client IP |
+| `http_secure_link_module` | 🔗 Secure links |
+| `http_slice_module` | ⚡ Large file caching by slices |
+| `nginx_brotli_module` | 🗜️ Brotli advanced compression |
+| `nginx_fancyindex` | 🎨 Fancy directory listings |
+| `nginx_http_geoip2_module` | 🗺️ Modern GeoIP (MaxMind) |
+| `poll_module` | ⚡ Optimized event handling |
+| `stream_geoip_module` | 🌐 GeoIP for TCP/UDP streams |
+| `stream_realip_module` | 📡 Real IP for streams |
 
 ## Project configuration
 
