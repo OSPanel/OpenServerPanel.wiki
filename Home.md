@@ -2,38 +2,21 @@
 
 Open Server Panel is a powerful alternative to [WAMP](https://en.wikipedia.org/wiki/WAMP) stacks like Xampp, Wampserver, Laravel Herd, EasyPHP, Vertrigo, and similar solutions. This application runs on the Windows operating system, supports Apache and Nginx as web servers, and provides the ability to run various versions of PHP, MySQL, PostgreSQL, MongoDB, and other popular modules. If you have experience with similar software, mastering Open Server Panel will be straightforward.
 
-The application can be used in both stationary and portable modes. In portable mode, you can freely move the program folder across the disk or copy it to another computer. However, note that on older versions of Windows, full portability may be limited (due to the 255-character path limit). The package includes the [System Preparation Tool](https://github.com/OSPanel/SysPrepTool), designed to prepare Windows for working with Open Server Panel. It requires administrator rights to run.
-
-## Key Features
-
-* **Full Customization:** Users have full access to the settings of all modules.
-* **Flexible Management:** Management is carried out through the console, tray menu, or web interface (in development).
-* **Reliable Process Control:** Monitoring and automatic recovery after failures.
-* **Parallel Module Operation:** Ability to run all modules simultaneously, including launching multiple versions of the same module (e.g., MySQL 5.5 and MySQL 8.0).
-* **Configuration Profiles:** Creating profiles with individual module settings, including configurations and data.
-* **Domain Personalization:** Individual settings for each domain, from IP address to PHP version.
-* **Built-in SSL and IPv6 Support:** Works "out of the box" and does not require additional configuration.
-* **Optimized Environment:** Pre-configured environment for each module, including quick access to shell/cli.
-* **Convenient Environment Switching:** Instant switching between environments in the console.
-* **Rich Set of PHP Extensions:** Over 115 available extensions.
-* **Built-in Functionality:** Task scheduler and SMTP server.
-* **Composer and Node.js:** Managing Node.js versions with NVM. Composer is available in all PHP modules.
-* **Improved Stability:** No bugs, freezes, or encoding issues.
-* **Accessibility:** All settings, templates, language files, and documentation are available on GitHub.
-
 ## System Requirements
 
 For Open Server Panel to function properly, the following is required:
 
 | Component | Requirements |
 |---|---|
-| Operating System | Windows 10 (version 1607 or later), Windows Server 2016 or later.<br>32-bit systems are not supported.<br>Versions for Linux and MacOS are not available. |
-| Hardware Resources | At least 4 GB of RAM and 15 GB of free disk space. |
-| Required Software | MSVC++ 2005-2022 Redistributable Packages (x86/x64, included). |
-| File System | NTFS (compressed volumes and network drives are not supported). |
+| Operating System | Windows 10, Windows Server 2016 or later |
+| Hardware Resources | At least 3 GB of RAM and 10 GB of SSD. |
+| Required Software | MSVC++ Redistributable Packages (included) |
+| File System | NTFS (network drives are not supported) |
 
-> [!NOTE]
-> With limited RAM (less than 3 GB), it may be necessary to limit the number of modules running simultaneously. On low-performance computers, it is recommended to run no more than one module of each type at a time.
+[!CAUTION]
+Not supported: Linux, macOS, Windows XP, Windows 7, Windows 8, 32‑bit systems, or processors without SSE4.2
+
+With limited RAM (less than 3 GB), it may be necessary to limit the number of modules running simultaneously. On low-performance computers, it is recommended to run no more than one module of each type at a time.
 
 ### Support for Legacy Operating Systems
 
