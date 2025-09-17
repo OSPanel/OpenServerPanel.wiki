@@ -18,25 +18,6 @@ For Open Server Panel to function properly, the following is required:
 
 With limited RAM (less than 3 GB), it may be necessary to limit the number of modules running simultaneously. On low-performance computers, it is recommended to run no more than one module of each type at a time.
 
-### Support for Legacy Operating Systems
-
-Open Server Panel can run on older versions of Windows (x64), but with some limitations:
-
-* Not all modules are available.
-* File paths cannot exceed 255 characters.
-
-| Operating System | Version Number | Support Level |
-|---|---|---|
-| Windows 7 SP1 | 6.1.7601 | Limited |
-| Windows Server 2008 R2 SP1 | 6.1.7601 | Limited |
-| Windows Home Server 2011 | 6.1.8400 | Limited |
-| Windows Server 2012 | 6.2.9200 | Limited |
-| Windows 8 | 6.2.9200 | Limited |
-| Windows 8.1 | 6.3.9600 | Limited |
-| Windows Server 2012 R2 | 6.3.9600 | Limited |
-| Windows 10 v1507 | 10.0.10240 | Limited |
-| Windows 10 v1511 | 10.0.10586 | Limited |
-
 ## Getting Started
 
 ### Directory Structure
@@ -68,8 +49,7 @@ Open Server Panel can run on older versions of Windows (x64), but with some limi
 
 ### Installation Recommendations
 
-* **Operating System:** For optimal performance, it is recommended to use Windows 10 or later.
-* **Installation Location:** Install Open Server Panel on an SSD drive, if available, to improve module performance.
+* **Installation Location:** For optimal performance, it is recommended to install Open Server Panel on an SSD. Installation on an HDD is supported, but may result in significant latency and reduced module performance.
 * **Unsupported Configurations:**
     * **USB Flash Drives:** It is not recommended to use USB flash drives to install Open Server Panel, as this can lead to rapid device wear and significantly reduce performance.
     * **External Drives with USB 2.0:** Using external storage devices with the outdated USB 2.0 interface is not recommended due to low data transfer speeds.
@@ -83,15 +63,16 @@ Open Server Panel can run on older versions of Windows (x64), but with some limi
     * It is recommended to install Open Server Panel to the root of a drive (for example, `C:\OSPanel`).
     * **Allowed Characters in the Directory Path:** `A-Za-z0-9-+\_.\:`
     * **Portable Installation:** Choose this option only if you plan to use Open Server Panel on different computers and are installing it on a portable drive. In other cases, standard installation is recommended.
+    * Select the required components for installation and wait until their extraction is complete.
 
 3. **Running the System Preparation Tool:**
     * After the installation is complete, run the **System Preparation Tool**. This utility requires administrator rights to run.
     * **Exceptions:** Running the **System Preparation Tool** is not required if you are only installing missing modules, and the same version of Open Server Panel is already installed.
 
 4. **VPN/Proxy Configuration:**
-   * **Exceptions:** Add the subnets `127.0.0.0/8`, `127.127.127.0/24`, and `127.127.126.0/24` to the exception list of your VPN/proxy service.
-   * **WARP 1.1.1.1:** If you are using Cloudflare WARP, you must also add these subnets to the exception list, as WARP routes all requests through its proxy. Without proper exception settings, utility tools will not be able to interact correctly with the Open Server Panel, resulting in connection errors.
-   * **Browsers:** You also need to configure exceptions for local subnets in the proxy/VPN extension settings of your browsers. If you are using browser-based VPNs or proxies, make sure to add the same exceptions there.
+   * **Exceptions:** Add the subnet `127.0.0.0/8` to the exception list of your VPN/proxy service.
+   * **WARP 1.1.1.1:** If you are using Cloudflare WARP, you must also add this subnet to the exception list, as WARP routes all requests through its proxy. Without proper exception settings, utility tools will not be able to interact correctly with the Open Server Panel, resulting in connection errors.
+   * **Browsers:** You also need to configure exception for local subnet in the proxy/VPN extension settings of your browsers. If you are using browser-based VPNs or proxies, make sure to add the same exception there.
    * **DNS-over-HTTPS/TLS:** Modern browsers often use secure DNS providers (DoH, DoT), such as Cloudflare, Google, or Firefox Trusted Recursive Resolver. These services may block access to local Open Server Panel domains. You should disable DNS-over-HTTPS/TLS in your browser settings or add exceptions for local domains when working with Open Server Panel.
 
 5. **Configuring the Firewall/Antivirus:**
@@ -131,7 +112,7 @@ To avoid performance issues and conflicts, it is recommended to add the program 
     * **Common Web Server Errors:**
         * `Address already in use (#10048 in listen: Bind)`: The specified IP address and port are already in use by another application. Change the IP/port settings in the Open Server Panel configuration or in the settings of the conflicting application.
         * `Permission denied (#10013 in listen: Bind)`: Permission to use the specified IP address and port is denied. Configure the system firewall to allow Open Server Panel network access.
-        * `cURL (system\bin\curl.exe) failed to establish a connection with the program's API`: Configure the system firewall to allow the utilities included in the software package to access the Open Server Panel API and the Internet.
+        * `ospurl.exe failed to establish a connection with the program's API`: Configure the system firewall and/or proxy to allow the utilities included in the software suite to access the Open Server Panel API and the Internet.
 
 3. **Launching the CLI Interface:**
     * Open the CLI interface: **Menu** -> **Command Line Interface**.
