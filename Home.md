@@ -9,7 +9,7 @@ For Open Server Panel to function properly, the following is required:
 | Component | Requirements |
 |---|---|
 | Operating System | Windows 10, Windows Server 2016 or later |
-| Hardware Resources | At least 3 GB of RAM and 10 GB of SSD. |
+| Hardware Resources | At least 4 GB of RAM and 15 GB of SSD. |
 | Required Software | MSVC++ Redistributable Packages (included) |
 | File System | NTFS (network drives are not supported) |
 
