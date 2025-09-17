@@ -852,13 +852,6 @@ If your server is **inside a local network** behind a router:
 
 ### Manual configuration setup
 
-#### Universal configuration
-
-Open Server Panel uses a universal domain configuration.
-
-* **Apache:** Configuration is set using a macro in the `httpd.conf` template.
-* **Nginx:** Configuration is defined in the `virtual_*_host.conf` templates.
-
 #### Method 1. Configuration addition
 
 To add your own domain configuration inside the automatically configured `<VirtualHost>` (Apache) or `Server{}` (Nginx) block:
