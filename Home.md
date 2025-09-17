@@ -16,7 +16,7 @@ For Open Server Panel to function properly, the following is required:
 > [!CAUTION]
 > **Not supported** Linux, macOS, Windows XP, Windows 7, Windows 8, 32‑bit systems, or processors without SSE4.2.
 
-With limited RAM (less than 3 GB), it may be necessary to limit the number of modules running simultaneously. On low-performance computers, it is recommended to run no more than one module of each type at a time.
+With limited RAM (less than 4 GB), it may be necessary to limit the number of modules running simultaneously. On low-performance computers, it is recommended to run no more than one module of each type at a time.
 
 ## Getting Started
 
