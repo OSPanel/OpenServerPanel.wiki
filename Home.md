@@ -1333,40 +1333,24 @@ To enable the OCI8 extension, for example for PHP 8.1, follow these steps:
 
    Activate only the extension version you need! It is forbidden to activate more than one OCI8 extension at the same time.
 
-3. **Install the Instant Client component (optional):**
+3. **Install the Oracle Instant Client component (optional):**
 
-   Install the InstantClient component if it wasn't selected during the initial installation of Open Server Panel. To do this, run the Open Server Panel installer again, uncheck all components, and select only the required version of InstantClient.
-
-   | Oracle Database version  | Recommended Instant Client ver. | Compatible Instant Client ver.|
-   |--------------------------|---------------------------------|-------------------------------|
-   | 11g Release 2 (11.2)     | 11.2                            | 11.2 – 23.x (limited comp.)   |
-   | 12c Release 1 (12.1)     | 12.1                            | 12.1 – 23.x                   |
-   | 12c Release 2 (12.2)     | 12.2                            | 12.2 – 23.x                   |
-   | 18c                      | 18.5                            | 18.x – 23.x                   |
-   | 19c                      | 19.x (LTS)                      | 19.x – 23.x                   |
-   | 21c (Innovation release) | 21.x                            | 21.x – 23.x                   |
-   | 23c (Current long-term)  | 23.3+ (e.g., 23.8)              | 23.x                          |
-
-   Explanations:
-
-   - Recommended version is the Instant Client version that matches the database version, especially if you're using specific functionality.
-   - Compatible versions are Instant Client versions that can connect to the specified database version (Oracle maintains backward compatibility through the OCI protocol).
-   - Oracle recommends using the same major version of Instant Client and Database unless there are compelling reasons to use a different one (for example, when upgrading the client without upgrading the server).
+   Install the Oracle Instant Client component if it wasn't selected during the initial installation of Open Server Panel. To do this, run the Open Server Panel installer again, uncheck all components, and select only the Oracle Instant Client.
 
 4. **Edit `settings.ini`:**
 
    Open the file `config\PHP-8.1\default\settings.ini` in a text editor (such as Notepad++ or VS Code).
 
-   Find the line containing `used_addons_environment` and add the required version of Instant Client to the list of connected components:
+   Find the line containing `used_addons_environment` and add the Instant Client to the list of connected components:
 
    Before:
    ```ini
-   used_addons_environment  = FFMpeg-7.1 Ghostscript-10.05 ImageMagick-7.1 Perl-5.32
+   used_addons_environment  = FFMpeg Ghostscript ImageMagick-vs16
    ```
 
    After:
    ```ini
-   used_addons_environment  = FFMpeg-7.1 Ghostscript-10.05 ImageMagick-7.1 Perl-5.32 InstantClient-x.x
+   used_addons_environment  = FFMpeg Ghostscript ImageMagick-vs16 InstantClient
    ```
 
 5. **Restart Open Server Panel:**
@@ -1377,9 +1361,9 @@ To enable the OCI8 extension, for example for PHP 8.1, follow these steps:
 
 6. **Copy Oracle client configuration files:**
 
-   Copy the configuration files `tnsnames.ora`, `sqlnet.ora`, `ldap.ora`, `oraaccess.xml`, obtained from your employer, to the directory `\addons\InstantClient-x.x\network\admin`.
+   Copy the configuration files `tnsnames.ora`, `sqlnet.ora`, `ldap.ora`, `oraaccess.xml`, obtained from your employer, to the directory `\addons\InstantClient\network\admin`.
 
-7. **ODBC Driver:** If necessary, install the ODBC driver using the file `addons\InstantClient-x.x\odbc_install.exe`.
+7. **ODBC Driver:** If necessary, install the ODBC driver using the file `addons\InstantClient\odbc_install.exe`.
 
 8. **Verify OCI8 is working:**
 
