@@ -680,10 +680,6 @@ Don't enable all PHP extensions at once - only activate those that your websites
 
 For example, if your site doesn't work with Redis NoSQL databases, you don't need to enable the redis extension.
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><p>Вот перевод таблицы на английский:</p>
-
 Extension | Dependency | Incompatibility
 -- | -- | --
 blackfire | Caution! This extension may cause memory leaks. | ioncube, opcache, pcov, xdebug, xhprof
@@ -717,32 +713,22 @@ yac | apcu, igbinary, msgpack | Simultaneous activation across multiple PHP modu
 yar | curl, igbinary, msgpack |  
 zstd | apcu |  
 
-
-<hr>
-<p>Хочешь, я ещё сохраню русский и английский варианты рядом (двуязычную таблицу), чтобы было нагляднее при локализации документации?</p></body></html><!--EndFragment-->
-</body>
-</html>
-
 ## Apache Modules
-
-Open Server Panel uses Apache version 2.4.54 (VC15) for PHP 7.2-7.4 and Apache version 2.4.63 (VS17) for PHP 8.0-8.4. The distribution includes additional Apache modules listed in the table below.
 
 | Module | Version | Link |
 |---|---|---|
-| `mod_antiloris` | 0.6.0 | [https://www.monshouwer.eu/download/mod_antiloris/](https://www.monshouwer.eu/download/mod_antiloris/) |
-| `mod_apreq2` | 2.16 | [https://httpd.apache.org/apreq/docs/libapreq2/group__mod__apreq2.html](https://httpd.apache.org/apreq/docs/libapreq2/group__mod__apreq2.html) |
-| `mod_authn_ntlm` | 1.0.8 | [https://github.com/YvesR/mod_authn_ntlm](https://github.com/YvesR/mod_authn_ntlm) |
-| `mod_fcgid` | 2.3.10 | [https://httpd.apache.org/mod_fcgid/mod/mod_fcgid.html](https://httpd.apache.org/mod_fcgid/mod/mod_fcgid.html) |
-| `mod_jk` | 1.2.46 (PHP 7.2-7.4)<br>1.2.50 (PHP 8.0-8.4) | [https://tomcat.apache.org/connectors-doc/reference/apache.html](https://tomcat.apache.org/connectors-doc/reference/apache.html) |
-| `mod_limitipconn` | 0.24 | [https://dominia.org/djao/limitipconn2.html](https://dominia.org/djao/limitipconn2.html) |
-| `mod_log_dbd` | 1.0.6 | [https://sourceforge.net/p/dbd-modules/wiki/mod_log_dbd/](https://sourceforge.net/p/dbd-modules/wiki/mod_log_dbd/) |
-| `mod_log_rotate` | 1.00a (PHP 7.2-7.4)<br>1.0.2 (PHP 8.0-8.4) | [https://github.com/JBlond/mod_log_rotate](https://github.com/JBlond/mod_log_rotate) |
-| `mod_maxminddb` | 1.1.0 (PHP 7.3-7.4)<br>1.2.0 (PHP 8.0-8.4) | [https://github.com/maxmind/mod_maxminddb](https://github.com/maxmind/mod_maxminddb) |
-| `mod_perl` | 2.0.12 | [https://perl.apache.org](https://perl.apache.org) |
-| `mod_vhost_dbd` | 1.0.6 | [https://sourceforge.net/p/dbd-modules/wiki/mod_vhost_dbd/](https://sourceforge.net/p/dbd-modules/wiki/mod_vhost_dbd/) |
-| `mod_view` | 2.2 | |
-| `mod_watch` | 4.3 | [https://github.com/pld-linux/apache-mod_watch](https://github.com/pld-linux/apache-mod_watch) |
-| `mod_xsendfile` | 1.0-P1 | [https://tn123.org/mod_xsendfile/](https://tn123.org/mod_xsendfile/) |
+| `mod_antiloris` | [https://www.monshouwer.eu/download/mod_antiloris/](https://www.monshouwer.eu/download/mod_antiloris/) |
+| `mod_authn_ntlm` | [https://github.com/YvesR/mod_authn_ntlm](https://github.com/YvesR/mod_authn_ntlm) |
+| `mod_fcgid` | [https://httpd.apache.org/mod_fcgid/mod/mod_fcgid.html](https://httpd.apache.org/mod_fcgid/mod/mod_fcgid.html) |
+| `mod_jk` | [https://tomcat.apache.org/connectors-doc/reference/apache.html](https://tomcat.apache.org/connectors-doc/reference/apache.html) |
+| `mod_limitipconn` | [https://dominia.org/djao/limitipconn2.html](https://dominia.org/djao/limitipconn2.html) |
+| `mod_log_dbd` | [https://sourceforge.net/p/dbd-modules/wiki/mod_log_dbd/](https://sourceforge.net/p/dbd-modules/wiki/mod_log_dbd/) |
+| `mod_log_rotate` | [https://github.com/JBlond/mod_log_rotate](https://github.com/JBlond/mod_log_rotate) |
+| `mod_maxminddb` | [https://github.com/maxmind/mod_maxminddb](https://github.com/maxmind/mod_maxminddb) |
+| `mod_vhost_dbd` | [https://sourceforge.net/p/dbd-modules/wiki/mod_vhost_dbd/](https://sourceforge.net/p/dbd-modules/wiki/mod_vhost_dbd/) |
+| `mod_view` |  |
+| `mod_watch` | [https://github.com/pld-linux/apache-mod_watch](https://github.com/pld-linux/apache-mod_watch) |
+| `mod_xsendfile` | [https://tn123.org/mod_xsendfile/](https://tn123.org/mod_xsendfile/) |
 
 ## Nginx Modules
 
