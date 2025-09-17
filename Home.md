@@ -636,11 +636,11 @@ To connect to modules from PHP scripts and third-party applications, use the fol
 | Module | Host | Port | User | Password |
 |---|---|---|---|---|
 | MySQL-5.7 | `MySQL-5.7`, `mysql-5.7`, `mysql-5.7.local` | `3306` | `root` | - |
-| Memcached-1.6 | `Memcached-1.6` | `11211` | - | - |
+| Memcached | `Memcached` | `11211` | - | - |
 | MongoDB-4.4 | `MongoDB-4.4` | `27017` | - | - |
 | PostgreSQL-12 | `PostgreSQL-12` | `5432` | `postgres` | - |
 | RabbitMQ-3.13 | `RabbitMQ-3.13` | `5672` | - | - |
-| Redis-5.0 | `Redis-5.0` | `6379` | - | - |
+| Redis | `Redis` | `6379` | - | - |
 | SMTP | `127.0.0.1` | `25` | - | - |
 
 **SMTP Server:**
@@ -680,34 +680,48 @@ Don't enable all PHP extensions at once - only activate those that your websites
 
 For example, if your site doesn't work with Redis NoSQL databases, you don't need to enable the redis extension.
 
-| Extension | Dependency | Incompatibility |
-|---|---|---|
-| `blackfire` | **Caution!** The extension may cause a memory leak. | `ioncube`, `opcache`, `opencensus`, `pcov`, `xdebug`, `xhprof` |
-| `crypto` | `openssl` | |
-| `ev` | `openssl`, `sockets` | |
-| `event` | `openssl`, `sockets` | |
-| `exif` | `mbstring` | |
-| `http` | `curl`, `intl`, `propro`, `psr`, `raphf`, `sockets` | |
-| `http_message` | `psr` | |
-| `ioncube` | **Caution!** The extension may cause PHP to malfunction. | `blackfire`, `opencensus`, `pcov`, `xhprof`, `xdebug` |
-| `libevent` | `sockets` | |
-| `mailparse` | `mbstring` | |
-| `memcached` | `igbinare` | |
-| `oauth` | `curl` | |
-| `opcache` | | `blackfire` <br>Enabling `xdebug` or `pcov` disables JIT compilation. |
-| `opencensus` | | `blackfire`, `ioncube`, `pcov`, `xdebug`, `xhprof` |
-| `pcov` | | `blackfire`, `ioncube`, `opencensus`, `xdebug`, `xhprof` |
-| `phalcon` | `curl`, `fileinfo`, `gd2`, `gettext`, <br>`imagick`, `mbstring`, `openssl`, `pdo` | |
-| `rdkafka` | | `simple_kafka_client` |
-| `redis` | `igbinary` | |
-| `simple_kafka_client` | | `rdkafka` |
-| `solr` | `curl` | |
-| `ssh2` | `openssl` | |
-| `stomp` | `openssl` | |
-| `xdebug` | | `blackfire`, `ioncube`, `opencensus`, `pcov`, `xhprof` |
-| `xhprof` | | `blackfire`, `ioncube`, `opencensus`, `pcov`, `xdebug` |
-| `yac` | | Simultaneous activation in multiple PHP modules is **not allowed**! |
-| `yar` | `curl` | |
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p>Вот перевод таблицы на английский:</p>
+
+Extension | Dependency | Incompatibility
+-- | -- | --
+blackfire | Caution! This extension may cause memory leaks. | ioncube, opcache, pcov, xdebug, xhprof
+brotli | apcu |  
+couchbase | apcu, igbinary, lz4, lzf |  
+crypto | openssl |  
+ev | openssl, sockets |  
+event | openssl, sockets |  
+exif | mbstring |  
+igbinary | apcu |  
+ioncube | Caution! This extension may cause PHP crashes. | blackfire, pcov, xhprof, xdebug
+libevent | sockets |  
+lz4 | apcu |  
+mailparse | mbstring |  
+memcached | apcu, igbinary, msgpack, lz4, lzf, zstd |  
+mongodb | apcu, openssl, zstd |  
+msgpack | apcu |  
+oauth | curl |  
+opcache |   | blackfire  When xdebug or pcov is enabled, JIT compilation is disabled.
+pcov |   | blackfire, ioncube, xdebug, xhprof
+phalcon | curl, fileinfo, gd2, gettext, imagick, mbstring, openssl, pdo, psr |  
+rdkafka |   | simple_kafka_client
+redis | apcu, igbinary |  
+simple_kafka_client |   | rdkafka
+solr | curl |  
+ssh2 | openssl |  
+stomp | openssl |  
+xdebug |   | blackfire, ioncube, opencensus, pcov, xhprof
+xhprof |   | blackfire, ioncube, opencensus, pcov, xdebug
+yac | apcu, igbinary, msgpack | Simultaneous activation across multiple PHP modules is not allowed!
+yar | curl, igbinary, msgpack |  
+zstd | apcu |  
+
+
+<hr>
+<p>Хочешь, я ещё сохраню русский и английский варианты рядом (двуязычную таблицу), чтобы было нагляднее при локализации документации?</p></body></html><!--EndFragment-->
+</body>
+</html>
 
 ## Apache Modules
 
