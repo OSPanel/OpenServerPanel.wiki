@@ -1478,6 +1478,11 @@ You can install any suitable tool, for example:
     - **Features:** Lightweight and fast interface, SSH tunnel support, data export/import.
     - [Download from the official site](https://www.heidisql.com/)
 
+9. MongoDB Compass
+    - **Supported databases:** MongoDB.
+    - **Features:** Official GUI from MongoDB; visual browsing of collections and documents, query builder, Aggregation Pipeline Builder, schema validation, indexes, performance profiling, SSH/SSL connections.
+    - [Download from the official site](https://www.mongodb.com/products/tools/compass)
+
 9. **MySQL Workbench**
     - **Supported Databases:** MySQL, MariaDB.
     - **Features:** Database schema design tools (ER diagrams), SQL query editor, visual data modeling, MySQL server administration, user management, data export/import.
