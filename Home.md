@@ -1483,37 +1483,37 @@ You can install any suitable tool, for example:
     - **Features:** Official GUI from MongoDB; visual browsing of collections and documents, query builder, Aggregation Pipeline Builder, schema validation, indexes, performance profiling, SSH/SSL connections.
     - [Download from the official site](https://www.mongodb.com/products/tools/compass)
 
-9. **MySQL Workbench**
+10. **MySQL Workbench**
     - **Supported Databases:** MySQL, MariaDB.
     - **Features:** Database schema design tools (ER diagrams), SQL query editor, visual data modeling, MySQL server administration, user management, data export/import.
     - [Download from the official site](https://dev.mysql.com/downloads/workbench/)
 
-10. **NoSQLBooster for MongoDB (free version)**
+11. **NoSQLBooster for MongoDB (free version)**
     - **Supported Databases:** MongoDB.
     - **Features:** Query editor and execution for MongoDB, auto-completion, data visualization, JavaScript support.
     - [Download from the official site](https://nosqlbooster.com/)
 
-11. **pgAdmin**
+12. **pgAdmin**
     - **Supported Databases:** PostgreSQL.
     - **Features:** Comprehensive PostgreSQL management, SQL editing support, user and privilege management, data visualization.
     - [Download from the official site](https://www.pgadmin.org/)
 
-12. **phpMyAdmin**
+13. **phpMyAdmin**
     - **Supported Databases:** MySQL, MariaDB.
     - **Features:** Web interface, convenient database management through a browser, multi-language support.
     - [Download from the official site](https://www.phpmyadmin.net/)
 
-13. **SQL Workbench/J**
+14. **SQL Workbench/J**
     - **Supported Databases:** MySQL, PostgreSQL, SQL Server, Oracle, and others via JDBC.
     - **Features:** Cross-platform, support for SQL scripts, data export/import, query editor.
     - [Download from the official site](http://www.sql-workbench.eu/)
 
-14. **SQuirreL SQL**
+15. **SQuirreL SQL**
     - **Supported Databases:** MySQL, PostgreSQL, Oracle, SQL Server, DB2, SQLite, and others via JDBC.
     - **Features:** Cross-platform, graphical interface, support for multiple databases via JDBC, extensibility through plugins.
     - [Download from the official site](http://squirrel-sql.sourceforge.net/)
 
-15. **SQLyog Community Edition**
+16. **SQLyog Community Edition**
     - **Supported Databases:** MySQL, MariaDB.
     - **Features:** Intuitive graphical interface, tools for managing database data and structure, data export/import.
     - [Download from the official site](https://github.com/webyog/sqlyog-community/wiki/Downloads)
