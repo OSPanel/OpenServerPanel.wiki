@@ -682,15 +682,16 @@ For example, if your site doesn't work with Redis NoSQL databases, you don't nee
 
 Extension | Dependency | Incompatibility
 -- | -- | --
-blackfire | Caution! This extension may cause memory leaks. | ioncube, opcache, pcov, xdebug, xhprof
+blackfire | **Caution!** The extension may cause memory leaks. | ddtrace, ioncube, opcache, pcov, xdebug, xhprof
 brotli | apcu |  
 couchbase | apcu, igbinary, lz4, lzf |  
 crypto | openssl |  
+ddtrace |   | blackfire, ioncube, opencensus, pcov, xhprof
 ev | openssl, sockets |  
 event | openssl, sockets |  
 exif | mbstring |  
 igbinary | apcu |  
-ioncube | Caution! This extension may cause PHP crashes. | blackfire, pcov, xhprof, xdebug
+ioncube | **Caution!** The extension may cause PHP crashes. | ddtrace, blackfire, pcov, xhprof, xdebug
 libevent | sockets |  
 lz4 | apcu |  
 mailparse | mbstring |  
@@ -698,7 +699,7 @@ memcached | apcu, igbinary, msgpack, lz4, lzf, zstd |  
 mongodb | apcu, openssl, zstd |  
 msgpack | apcu |  
 oauth | curl |  
-opcache |   | blackfire  When xdebug or pcov is enabled, JIT compilation is disabled.
+opcache |   | blackfire When xdebug or pcov are enabled, JIT compilation is disabled.
 pcov |   | blackfire, ioncube, xdebug, xhprof
 phalcon | curl, fileinfo, gd2, gettext, imagick, mbstring, openssl, pdo, psr |  
 rdkafka |   | simple_kafka_client
@@ -708,8 +709,8 @@ solr | curl |  
 ssh2 | openssl |  
 stomp | openssl |  
 xdebug |   | blackfire, ioncube, opencensus, pcov, xhprof
-xhprof |   | blackfire, ioncube, opencensus, pcov, xdebug
-yac | apcu, igbinary, msgpack | Simultaneous activation across multiple PHP modules is not allowed!
+xhprof |   | ddtrace, blackfire, ioncube, opencensus, pcov, xdebug
+yac | apcu, igbinary, msgpack | Enabling in multiple PHP modules simultaneously is **not allowed**!
 yar | curl, igbinary, msgpack |  
 zstd | apcu |  
 
