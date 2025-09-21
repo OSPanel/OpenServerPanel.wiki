@@ -20,33 +20,6 @@ With limited RAM (less than 4 GB), it may be necessary to limit the number of mo
 
 ## Getting Started
 
-### Directory Structure
-
-    .
-    ├── addons                    # Add-ons
-    │   └── <addon_name>          # Main addon directory
-    │       └── ospanel_data      # Service files (settings and configs)
-    ├── bin                       # Common executable files
-    ├── config                    # Settings
-    │   └── <module_name>         # Module settings
-    │       ├── default           # Default profile directory
-    │       │   ├── templates     # Configuration templates
-    │       │   └── settings.ini  # Module settings for the Default profile
-    │       └── module.ini        # Basic module settings (on/off + profile name)
-    ├── data                      # Data storage (databases, etc.)
-    ├── home                      # User projects (domains)
-    ├── licenses                  # Licenses for third-party components
-    ├── logs                      # Log files
-    │   └── domains               # Project logs
-    ├── modules                   # Modules
-    │   └── <module_name>         # Main module directory
-    │       └── ospanel_data      # Service files (source settings and configurations)
-    ├── system                    # Program service directory
-    │   └── lang                  # Language files
-    ├── temp                      # Temporary files
-    └── user                      # User data
-        └── ssl                   # Custom SSL files (keys, certificates, etc.)
-
 ### Installation Recommendations
 
 * **Installation Location:** For optimal performance, it is recommended to install Open Server Panel on an SSD. Installation on an HDD is supported, but may result in significant latency and reduced module performance.
@@ -97,6 +70,33 @@ If the program is not added to the antivirus's trusted applications list, the an
    - If the program interacts with the network, the antivirus may monitor its network requests. This can sometimes cause conflicts, such as SSL certificate issues or slower connections. For example, there have been cases where Composer stopped working due to an antivirus substituting the certificate.
 
 To avoid performance issues and conflicts, it is recommended to add the program to the antivirus's exceptions (trusted applications) list.
+
+### Directory Structure
+
+    .
+    ├── addons                    # Add-ons
+    │   └── <addon_name>          # Main addon directory
+    │       └── ospanel_data      # Service files (settings and configs)
+    ├── bin                       # Common executable files
+    ├── config                    # Settings
+    │   └── <module_name>         # Module settings
+    │       ├── default           # Default profile directory
+    │       │   ├── templates     # Configuration templates
+    │       │   └── settings.ini  # Module settings for the Default profile
+    │       └── module.ini        # Basic module settings (on/off + profile name)
+    ├── data                      # Data storage (databases, etc.)
+    ├── home                      # User projects (domains)
+    ├── licenses                  # Licenses for third-party components
+    ├── logs                      # Log files
+    │   └── domains               # Project logs
+    ├── modules                   # Modules
+    │   └── <module_name>         # Main module directory
+    │       └── ospanel_data      # Service files (source settings and configurations)
+    ├── system                    # Program service directory
+    │   └── lang                  # Language files
+    ├── temp                      # Temporary files
+    └── user                      # User data
+        └── ssl                   # Custom SSL files (keys, certificates, etc.)
 
 ### First Launch
 
