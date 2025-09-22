@@ -302,7 +302,6 @@ dust                        Utility similar to du (linux), but more intuitive an
 fd                          Simple and fast utility for finding entries in the file system
 goipelookup                 Program for determining geolocation by IP address
 goipelookup6                Program for determining geolocation by IP address v6   
-gzip                        Utility for compressing/restoring files using the Deflate algorithm
 jq                          Lightweight and flexible command-line JSON processor
 mmdbinspect                 Tool for searching records in one or more .mmdb databases
 oha                         HTTP service load testing tool
