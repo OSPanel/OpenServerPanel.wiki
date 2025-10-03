@@ -554,7 +554,7 @@ In this example, the task runs every minute and executes the `script.php` script
 * **Modules are disabled by default:** Before you start, enable the modules you need.
 * **Parallel operation:** Modules can be launched in parallel without conflicts.
 * **Isolated environment:** Each module runs in its own isolated environment, which prevents conflicts with other software.
-* **Support for modules of the same type:** You can run multiple versions of the same module simultaneously (for example, MySQL 5.5 and MySQL 8.0).
+* **Support for modules of the same type:** You can run multiple versions of the same module simultaneously (for example, MySQL 5.7 and MySQL 8.0).
 * **Local IP addresses:** By default, all modules are configured to use only local IP addresses (except for the DNS and Mail category modules).
 * **Standard ports and credentials:** Standard ports and logins are used. There are no default passwords or restrictions. These settings can be changed.
 
@@ -639,6 +639,7 @@ To connect to modules from PHP scripts and third-party applications, use the fol
 
 **SMTP Server:**
 
+* To start the SMTP server, enable the Mailpit or Smtp4dev module.
 * For the SMTP server to successfully process an email, the sent email must contain a `FROM` header.
 * If the `FROM` header is missing, activate and fill in the `sendmail_from` variable in the `php.ini` file template.
 
