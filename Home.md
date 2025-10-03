@@ -519,6 +519,8 @@ Please note that if you need to execute a command within the project environment
 
 ### Executing a Command in a Project Environment
 
+The task name is required.
+
 **Example of the `tasks.ini` file:**
 
 ```ini
@@ -543,9 +545,7 @@ Backup                  = */5 * * * * 1 * cmd.exe /c "tar -czf {base_dir}\.osp\b
 Test Task               = * * * * * * * cmd.exe /c "osp project {host} & php -f {base_dir}\script.php >> {base_dir}\log.txt"
 ```
 
-In this example, the task will run every minute and execute the `script.php` script using the PHP engine selected for the project. The result of the script execution will be written to the `log.txt` file.
-
-The task name is required.
+In this example, the task runs every minute and executes the `script.php` script using the PHP module selected for the project. The script's output will be written to the `log.txt` file.
 
 ## Working with Modules
 
