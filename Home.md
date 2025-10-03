@@ -513,31 +513,26 @@ You can use the following template variables in scheduled tasks:
 | `{start_command}` | Project launch command (if configured) |
 | `{terminal_codepage}` | Console encoding (see `terminal_codepage`) |
 
-In addition to template variables, you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Windows), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
+In addition to template variables, you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Windows), for example: `%SYSTEMROOT%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
-Please note that if you need to execute a command within the project environment, you need to specify the path to `cmd.exe` (using the `%COMSPEC%` environment variable) and activate the project environment using `osp project` before executing the command itself.
+Please note that if you need to execute a command within the project environment, you need to activate the project environment using `osp project` before executing the command itself.
 
 ### Executing a Command in a Project Environment
-
-To execute a command in a project environment:
-
-1. Specify the path to `cmd.exe` using the `%COMSPEC%` environment variable.
-2. Activate the project environment using the `osp project` command before executing the command.
 
 **Example of the `tasks.ini` file:**
 
 ```ini
 [example.local]
 
-Launch Node App         = * * * * * 1 * "%COMSPEC%" /c "osp project {host} start"
-Backup                  = */5 * * * * * * "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
-Laravel Schedule        = * * * * * * * "%COMSPEC%" /c "osp project {host} & php artisan schedule:run"
+Launch Node App         = * * * * * 1 * cmd.exe /c "osp project {host} start"
+Backup                  = */5 * * * * * * cmd.exe /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
+Laravel Schedule        = * * * * * * * cmd.exe /c "osp project {host} & php artisan schedule:run"
 
 [forum.example.local]
 
 Call cron.php via HTTPS = */30 * * * * * 0 wget --secure-protocol=TLSv1_2 -q --no-cache https://{host}/cron.php -O nul
-Call cron.php from PHP  = 0-59/2 * * * * * * "%COMSPEC%" /c "osp project {host} & php -f cron.php"
-Backup                  = */5 * * * * 1 * "%COMSPEC%" /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
+Call cron.php from PHP  = 0-59/2 * * * * * * cmd.exe /c "osp project {host} & php -f cron.php"
+Backup                  = */5 * * * * 1 * cmd.exe /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
 ```
 
 **Example of a task with saving output to a file:**
@@ -545,7 +540,7 @@ Backup                  = */5 * * * * 1 * "%COMSPEC%" /c "tar -czf {base_dir}\.o
 ```ini
 [my-project.loc]
 
-Test Task               = * * * * * * * "%COMSPEC%" /c "osp project {host} & php -f {base_dir}\script.php >> {base_dir}\log.txt"
+Test Task               = * * * * * * * cmd.exe /c "osp project {host} & php -f {base_dir}\script.php >> {base_dir}\log.txt"
 ```
 
 In this example, the task will run every minute and execute the `script.php` script using the PHP engine selected for the project. The result of the script execution will be written to the `log.txt` file.
@@ -968,7 +963,7 @@ The following variables are also available in the `shell_command` and `start_com
 | `{terminal_codepage}` | Console codepage |
 | `{time_zone}` | Time zone in `Etc/GMT` format |
 
-In addition to template variables, you can use [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Windows), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
+In addition to template variables, you can use [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Windows), for example: `%SYSTEMROOT%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
 ### Section `[environment]`
 
@@ -998,7 +993,7 @@ The following variables are also available if the corresponding parameters are s
 | `{terminal_codepage}` | Console codepage |
 | `{time_zone}` | Time zone in `Etc/GMT` format |
 
-In addition to template variables, you can use [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Windows), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
+In addition to template variables, you can use [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Windows), for example: `%SYSTEMROOT%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
 ### Section `[filename]`
 
@@ -1061,7 +1056,7 @@ The following template variables can be used in template files:
 | `{web_panel_url}` | Web interface URL |
 | `{windows_environment}` | Windows environment (original, formed when Open Server Panel starts) |
 
-In addition to template variables, you can use [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Windows), for example: `%COMSPEC%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
+In addition to template variables, you can use [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Windows), for example: `%SYSTEMROOT%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
 ### Section `[services]`
 
