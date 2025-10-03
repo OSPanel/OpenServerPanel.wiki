@@ -530,7 +530,7 @@ Laravel Schedule        = * * * * * * * cmd.exe /c "osp project {host} & php art
 
 [forum.example.local]
 
-Call cron.php via HTTPS = */30 * * * * * 0 wget --secure-protocol=TLSv1_2 -q --no-cache https://{host}/cron.php -O nul
+Call cron.php via HTTPS = */30 * * * * * 0 wget.exe --secure-protocol=TLSv1_2 -q --no-cache https://{host}/cron.php -O nul
 Call cron.php from PHP  = 0-59/2 * * * * * * cmd.exe /c "osp project {host} & php -f cron.php"
 Backup                  = */5 * * * * 1 * cmd.exe /c "tar -czf {base_dir}\.osp\backup\{host_decoded}.tar.gz -C {public_dir} *"
 ```
