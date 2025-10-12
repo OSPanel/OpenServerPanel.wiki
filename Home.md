@@ -498,6 +498,7 @@ You can use the following template variables in scheduled tasks:
 
 | Variable | Description |
 |---|---|
+| `{date_time}` | Current date/time |
 | `{root_dir}` | Open Server Panel root directory (full path) |
 | `{root_drive}` | Root directory drive letter |
 | `{root_path}` | Path to the Open Server Panel root directory |
@@ -808,6 +809,7 @@ This section contains the main project settings. All parameters are optional.
 | `{backend_ip}` | IP address for connecting to the Backend |
 | `{backend_port}` | Port for connecting to the Backend |
 | `{base_dir}` | Root directory of the project (where the `.osp` directory is located) |
+| `{date_time}` | Current date/time |
 | `{host}` | Domain name (Punycode is used for internationalized domains) |
 | `{host_decoded}` | Visible domain name (without Punycode) |
 | `{host_scheme}` | Project request scheme ("http" or "https", depends on the SSL parameter in project settings) |
@@ -958,6 +960,7 @@ The following variables are also available in the `shell_command` and `start_com
 
 | Variable | Description |
 |---|---|
+| `{date_time}` | Current date/time |
 | `{ip}` | Module IP address(es) |
 | `{port}` | Module port |
 | `{log_level}` | Logging level |
