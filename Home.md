@@ -1431,9 +1431,9 @@ To enable the XDebug extension, for example, for PHP 8.1, follow these steps:
 
 After these steps, the XDebug extension should be successfully activated for PHP 8.1 in Open Server Panel.
 
-### Why is phpMyAdmin not included in the distribution?
+### What should be used to manage the data?
 
-phpMyAdmin is not included in the Open Server Panel package. Each user can choose which tool to use for database management according to their preferences.
+Each user can choose which tool to use for database management according to their preferences.
 
 You can install any suitable tool, for example:
 
