@@ -148,41 +148,27 @@ When using the portable version of Open Server Panel on another computer, you ne
 
 ## Creating Projects
 
-### Example of creating a project
+### Example of Creating a Project
 
-1. **Create the project root directory:**
-   In the `home` folder, create the project's root directory, for example, `home\example.local`.
-   Inside it, create a `.osp` subdirectory for project settings and, if needed, a `public` subdirectory for storing your project files.
+**1. Create the folder structure**
+  - Create the project’s root directory, for example: `home\example.local`.
+  - Inside it, create:
+    - a `.osp` folder — for configuration files;
+    - a `public` folder if needed — for your web project files.
 
-2. **Create a configuration file:** In the `home\example.local\.osp` directory, create a `project.ini` file with the following contents:
+**2. Restart Open Server Panel**
+  - After restarting, the project will be detected automatically.
+  - A basic set of configuration files, including `project.ini`, will appear in the `.osp` directory.
+  - Select and change the engine versions (HTTP/NODE/PHP) via the program menu.
 
-    ```ini
-    [имя_домена]
+     If your project requires additional modules that are not included in the selected engines, specify them in the `environment` parameter of the `project.ini` file separated by spaces, then restart Open Server Panel again.
 
-    http_engine = Apache
-    php_engine = PHP-7.2    
-    web_root = {base_dir}\public
-    ```
-    Replace `domain_name`, `PHP-7.2`, and `Apache` with your project’s desired domain name, PHP version, and web server type, respectively.  
+**3. Enable project modules**
+  - In the program menu, select “Enable project modules” to activate the required modules.
 
-    If multiple projects are located in the same root folder, you can add several configuration blocks to a single `project.ini` file.  
-
-### Server configuration selection
-
-After restarting Open Server Panel, you can change the engine versions for your project via the program menu.  
-
-**Available web server configurations:**  
-
-* **Apache only (without PHP):** Select only the Apache module for your project.
-* **Nginx only (without PHP):** Select only the Nginx module for your project.
-* **Apache + PHP:** Select both Apache and PHP modules for your project.
-* **Nginx + PHP:** Select both Nginx and PHP modules for your project.
-
-**Important:**  
-
-* Your project (domain) cannot be named `auto` — this name is reserved for internal commands.  
-* To make the project domain accessible in the browser, all modules specified in your project settings must be enabled.  
-* Enable any additional modules required for your project’s functionality.  
+**Important:**
+- The project (domain) name cannot be `auto` — this is a reserved name.
+- If multiple projects are placed in one root directory, you can add several configuration blocks to a single `project.ini` file.
 
 ### Importing the Root SSL Certificate
 
