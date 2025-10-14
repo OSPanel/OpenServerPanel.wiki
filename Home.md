@@ -156,17 +156,16 @@ When using the portable version of Open Server Panel on another computer, you ne
 
 2. **Create a configuration file:** In the `home\example.local\.osp` directory, create a `project.ini` file with the following contents:
 
-```ini
-[domain_name]
+    ```ini
+    [имя_домена]
 
-public_dir = {base_dir}\public
-php_engine = PHP-7.2
-web_engine = Apache
-```
+    http_engine = Apache
+    php_engine = PHP-7.2    
+    web_root = {base_dir}\public
+    ```
+    Replace `domain_name`, `PHP-7.2`, and `Apache` with your project’s desired domain name, PHP version, and web server type, respectively.  
 
-Replace `domain_name`, `PHP-7.2`, and `Apache` with your project’s desired domain name, PHP version, and web server type, respectively.  
-
-If multiple projects are located in the same root folder, you can add several configuration blocks to a single `project.ini` file.  
+    If multiple projects are located in the same root folder, you can add several configuration blocks to a single `project.ini` file.  
 
 ### Server configuration selection
 
