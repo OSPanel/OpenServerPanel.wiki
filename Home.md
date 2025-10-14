@@ -776,54 +776,57 @@ This section contains the main project settings. All parameters are optional.
 * **Internationalized domains:** Both regular and Punycode representations are allowed.
 * **IP addresses as domain names:** Using an IP address as a domain name is prohibited. For direct access to the domain via IP, please refer to the instructions below.
 
-| Parameter | Description |
-|---|---|
-| `aliases` | Domain aliases (space-separated).**Other domains:** You can use other domains as aliases (for example, when moving a site to a new domain).<br>**Important:** Aliases of the form `*.example.local` are not supported by the HOSTS file in Windows. Do not use `*` as a wildcard without activating a DNS module (Bind or Unbound) and properly configuring the domain zone.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `www.{host}` |
-| `backend_ip` | The IP address used to connect to the backend server.<br>**Inheritance:** If not specified, the global value from the main settings of Open Server Panel is used.<br>**Default value:** (empty) |
-| `backend_port` | The port number used to connect to the backend.<br>**Inheritance:** If not specified, the global value from the main settings of Open Server Panel is used.<br>**Default value:** `3000` |
-| `backend` | Enable/disable proxying to the backend (`on`/`off`). Automatically forwards all incoming project traffic (HTTP and HTTPS) to the backend server. Useful for testing or development when the frontend and backend are separated.<br>**Inheritance:** If not specified, the global value from the main settings of Open Server Panel is used.<br>**Default value:** `off` |
-| `category` | Project category in the program menu.<br>**Hidden category:** A special category `hidden` is available for service resources - projects in this category are not displayed in the main menu. This is convenient for placing administrative tools such as phpMyAdmin. |
-| `enabled` | Enable/disable the project (`on`/`off`).<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `on` |
-| `environment` | A list of add-ons and modules (space-separated), whose environments are appended to the project environment when it is activated with the `osp project <DOMAIN>` command.<br>**`System`:** Allows you to use programs installed on the system (for example, `git.exe` or `ssh.exe`).<br>**PHP/Web Servers/Node.js modules:** The environments of these modules are always connected (if set for the domain) and do not need to be specified in this parameter.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** (empty) |
-| `http_port` | Port for HTTP protocol.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `80` |
-| `https_port` | Port for HTTPS protocol.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `443`  |
-| `ip` | IP address of the domain.<br>**Multiple IP addresses:** You can specify multiple IP addresses (space-separated) and use IPv6. When updating the HOSTS file, the first specified IP will be assigned to the domain.<br>**Important:** Do not assign the same IP address to domains with different values for `web_engine`.<br>**Automatic assignment:** Leave the value blank for automatic IP address assignment.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** (empty) |
-| `web_engine` | The engine used as a web server for this domain.<br>**Non-existent module:** If the specified module is not installed, the domain will be ignored.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** (empty) |
-| `node_engine` | The Node.js engine used to run Node.js applications for this domain.<br>**Node.js installation:** First install the required version of Node.js using the NVM add-on.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** (empty) |
-| `php_engine` | The PHP engine used to process PHP files for this domain.<br>**Non-existent module:** If the specified PHP module is not installed, the domain will be ignored.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** (empty) |
-| `primary_domain` | The parameter is used to specify the primary domain in projects with multiple domains/subdomains and is needed for the correct activation of the domain by the `osp project auto` command when it is determined based on the current directory.<br>**Default value:** `off` |
-| `project_dir` | The project's root directory, used by the `osp project <DOMAIN>` command. Template variables can be used.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Allowed characters:** `A-Za-z0-9-+_.\:`<br>**Default value:** `{base_dir}` |
-| `project_url` | The URL opened when selecting the **Open project in browser** item in the Open Server Panel menu. Template variables can be used.<br>**Admin panel:** Use this parameter to specify the URL of the CMS admin panel.<br>**Default value:** `https://{host_decoded}` |
-| `public_dir` | The project's public directory. Template variables can be used.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Allowed characters:** `A-Za-z0-9-+_.\:`<br>**Default value:** `{base_dir}` |
-| `ssl` | Enable/disable SSL (`on`/`off`). If SSL is disabled, working with the domain over HTTPS will not be possible.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** `on` |
-| `ssl_cert_file` | Certificate file. Template variables can be used.<br>**Allowed characters:** `A-Za-z0-9-+_.\:`<br>**Default value:** automatically generated certificate |
-| `ssl_key_file` | Key file. Template variables can be used.<br>**Allowed characters:** `A-Za-z0-9-+_.\:`<br>**Default value:** automatically generated key |
-| `start_command` | Project start command (for example, `nodemon app.js`). Template variables can be used.<br>**Encoding:** By default, encoding 65001 (UTF-8) is used. You can change the encoding with the command `chcp <CODEPAGE>`.<br>**Inheritance:** If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>**Default value:** (empty) |
-| `terminal_codepage` | Console codepage when working with the project environment (for example, `65001` or `1251`). If the parameter is not set locally and globally, the codepage set for the PHP module environment will be used.<br>**Inheritance:** If the parameter is not set locally, the global value from the main Open Server Panel settings is used.<br>**Default value:** (empty) |
+| Parameter             | Description |
+|-----------------------|-------------|
+| `app_start_command`   | Project start command (for example, `nodemon app.js`). You can use template variables.<br>Encoding: Code page 65001 (UTF-8) is used by default. You can change the code page with `chcp <CODEPAGE>`.<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Default: (empty) |
+| `backend_enabled`     | Enable/disable proxying to the Backend (`on`/`off`). Allows automatically routing all incoming project traffic (HTTP and HTTPS) to the backend server. Useful for testing or development when the frontend and backend are separated.<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Default: `off` |
+| `backend_ip`          | IP address used to connect to the backend server.<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Default: (empty) |
+| `backend_port`        | Port number for connecting to the Backend.<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Default: `3000` |
+| `base_url`            | URL opened when selecting Open project in browser in the Open Server Panel menu. You can use template variables.<br>Admin panel: Use this parameter to specify the URL of the CMS admin panel.<br>Default: `https://{host_decoded}` |
+| `bind_ip`             | Domain IP address.<br>Multiple IPs: You can specify multiple IP addresses (space-separated) and use IPv6. When updating the HOSTS file, the first specified IP will be assigned to the domain.<br>Important: Do not assign the same IP address to domains with different `web_engine` values.<br>Automatic assignment: Leave the value empty to assign an IP automatically.<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Default: (empty) |
+| `environment`         | A space-separated list of add-ons and modules whose environments are attached to the project environment when activated with `osp project <DOMAIN>`.<br>System: Allows using programs installed on the system (e.g., `git.exe` or `ssh.exe`).<br>PHP/Web server/Node.js modules: The environments of these modules are always attached (if set for the domain) and do not need to be listed here.<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Default: (empty) |
+| `http2_enabled`       | Enable/disable HTTP/2 (`on`/`off`).<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Default: `off` |
+| `http_engine`         | The engine used as the web server for this domain.<br>Nonexistent module: If the specified module is not installed, the domain will be ignored.<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Default: (empty) |
+| `http_port`           | Port for HTTP protocol.<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Default: `80` |
+| `https_port`          | Port for HTTPS protocol.<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Default: `443` |
+| `node_engine`         | Node.js engine used to run this domain’s Node.js applications.<br>Node.js installation: Install the required Node.js version in advance using the NVM add-on.<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Default: (empty) |
+| `php_engine`          | PHP engine used to process this domain’s PHP files.<br>Nonexistent module: If the specified PHP module is not installed, the domain will be ignored.<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Default: (empty) |
+| `primary_domain`      | Used to specify the primary domain in projects with multiple domains/subdomains and is required for correct domain activation by the command osp project auto when it is determined by the current directory.<br>Default: `off` |
+| `project_category`    | Project category in the program menu.<br>Hidden category: A special category `hidden` is available for service resources—projects in this category are not shown in the main menu. This is convenient for placing administrative tools such as phpMyAdmin. |
+| `project_enabled`     | Enable/disable the project (`on`/`off`).<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Default: `on` |
+| `project_root`        | Project root directory used by the `osp project <DOMAIN>` command. You can use template variables.<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Allowed characters: `A-Za-z0-9-+_.\:`<br>Default: `{base_dir}` |
+| `server_aliases`      | Domain aliases (space-separated).<br>Other domains: You can use other domains as aliases (e.g., when moving a site to a new domain).<br>Important: Aliases like `*.example.local` are not supported by the Windows HOSTS file. Do not use `*` as a wildcard without activating a DNS module (Bind or Unbound) and properly configuring the domain zone.<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Default: `www.{host}` |
+| `terminal_codepage`   | Console code page when working with the project environment (e.g., `65001` or `1251`). If the parameter is not set locally and globally, the code page configured for the PHP module environment will be used.<br>Inheritance: If the parameter is not set locally, the global value from the main Open Server Panel settings is used.<br>Default: (empty) |
+| `tls_cert_file`       | Certificate file. You can use template variables.<br>Allowed characters: `A-Za-z0-9-+_.\:`<br>Default: automatically generated certificate |
+| `tls_enabled`         | Enable/disable SSL (`on`/`off`). If SSL is disabled, the domain will not be available over HTTPS.<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Default: `on` |
+| `tls_key_file`        | Key file. You can use template variables.<br>Allowed characters: `A-Za-z0-9-+_.\:`<br>Default: automatically generated key |
+| `web_root`            | Public directory of the project. You can use template variables.<br> |
 
 #### Template variables
 
-| Variable | Description |
-|---|---|
-| `{backend_ip}` | IP address for connecting to the Backend |
-| `{backend_port}` | Port for connecting to the Backend |
-| `{base_dir}` | Root directory of the project (where the `.osp` directory is located) |
-| `{date_time}` | Current date/time (only for `app_start_command`) |
-| `{host}` | Domain name (Punycode is used for internationalized domains) |
-| `{host_decoded}` | Visible domain name (without Punycode) |
-| `{host_scheme}` | Project request scheme ("http" or "https", depends on the SSL parameter in project settings) |
-| `{http_port}` | HTTP protocol port for project requests |
-| `{https_port}` | HTTPS protocol port for project requests |
-| `{web_engine}` | Web Server engine |
-| `{node_engine}` | Node.js engine |
-| `{php_engine}` | PHP engine |
-| `{project_dir}` | Root directory of the project |
-| `{public_dir}` | Public directory of the project |
-| `{scheme_port}` | Project request port (":{http_port}" or ":{https_port}", depends on the SSL parameter in project settings).<br><br>If {http_port} or {https_port} has the standard value 80 or 443, then {scheme_port} will be empty. |
-| `{root_dir}` | Root directory of Open Server Panel (full path) |
-| `{root_drive}` | Root directory drive |
-| `{root_path}` | Path to the root directory of Open Server Panel |
-| `{terminal_codepage}` | Console encoding |
+| Variable              | Description |
+|-----------------------|-------------|
+| `{app_start_command}` | Project application start command (if configured) |
+| `{backend_ip}`        | IP address for connecting to the backend |
+| `{backend_port}`      | Port for connecting to the backend |
+| `{base_dir}`          | Project root directory (where the `.osp` directory is located) |
+| `{base_url}`          | Project URL |
+| `{date_time}`         | Current date/time (only for `app_start_command`) |
+| `{host}`              | Domain name (Punycode is used for internationalized domains) |
+| `{host_decoded}`      | Human-readable domain name (without Punycode) |
+| `{host_scheme}`       | Request scheme for the project ("http" or "https", depends on the SSL setting in the project configuration) |
+| `{http_engine}`       | Web server engine |
+| `{http_port}`         | HTTP request port |
+| `{https_port}`        | HTTPS request port |
+| `{node_engine}`       | Node.js engine |
+| `{php_engine}`        | PHP engine |
+| `{project_root}`      | Project root directory |
+| `{root_dir}`          | Open Server Panel root directory (full path) |
+| `{root_drive}`        | Drive of the root directory |
+| `{root_path}`         | Path to the Open Server Panel root directory |
+| `{scheme_port}`       | Project request port (":{http_port}" or ":{https_port}", depends on the SSL setting in the project).<br><br>If {http_port} or {https_port} has the standard value 80 or 443, then {scheme_port} will be empty. |
+| `{terminal_codepage}` | Console code page (see `terminal_codepage`) |
+| `{web_root}`          | Public directory of the project |
 
 ### **Domain Configuration with IP Address Access**
 
