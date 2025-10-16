@@ -481,23 +481,29 @@ Examples:
 
 You can use the following template variables in scheduled tasks:
 
-| Variable | Description |
-|---|---|
-| `{date_time}` | Current date/time |
-| `{root_dir}` | Open Server Panel root directory (full path) |
-| `{root_drive}` | Root directory drive letter |
-| `{root_path}` | Path to the Open Server Panel root directory |
-| `{base_dir}` | Project base directory |
-| `{host}` | Domain name (Punycode is used for internationalized domain names) |
-| `{host_decoded}` | Visible domain name (without Punycode) |
-| `{web_engine}` | Web Server engine |
-| `{node_engine}` | Node.js engine |
-| `{php_engine}` | PHP engine |
-| `{project_dir}` | Project root directory |
-| `{project_url}` | Project URL |
-| `{public_dir}` | Project public directory |
-| `{start_command}` | Project launch command (if configured) |
-| `{terminal_codepage}` | Console encoding (see `terminal_codepage`) |
+| Variable               | Description |
+|------------------------|-------------|
+| `{app_start_command}`  | Project application start command (if configured) |
+| `{backend_ip}`         | IP address for connecting to the backend |
+| `{backend_port}`       | Port for connecting to the backend |
+| `{base_dir}`           | Project root directory (where the `.osp` directory is located) |
+| `{base_url}`           | Project URL |
+| `{date_time}`          | Current date/time |
+| `{host}`               | Domain name (Punycode is used for internationalized domains) |
+| `{host_decoded}`       | Visible domain name (without Punycode) |
+| `{host_scheme}`        | Project request scheme ("http" or "https", depends on the SSL setting in the project configuration) |
+| `{http_engine}`        | Web server engine |
+| `{http_port}`          | HTTP request port for the project |
+| `{https_port}`         | HTTPS request port for the project |
+| `{node_engine}`        | Node.js engine |
+| `{php_engine}`         | PHP engine |
+| `{project_root}`       | Project root directory |
+| `{root_dir}`           | Open Server Panel root directory (full path) |
+| `{root_drive}`         | Drive of the root directory |
+| `{root_path}`          | Path to the Open Server Panel root directory |
+| `{scheme_port}`        | Project request port (":{http_port}" or ":{https_port}", depends on the SSL setting in the project configuration). If {http_port} or {https_port} has the standard value 80 or 443, then {scheme_port} will be empty. |
+| `{terminal_codepage}`  | Console encoding (see `terminal_codepage`) |
+| `{web_root}`           | Public project directory |
 
 In addition to template variables, you can use any [Windows environment variables](https://en.wikipedia.org/wiki/Environment_variable#Windows), for example: `%SYSTEMROOT%`, `%SYSTEMDRIVE%`, `%USERNAME%`, `%PATH%`, etc.
 
