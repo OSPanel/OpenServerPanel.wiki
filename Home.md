@@ -1397,7 +1397,6 @@ To enable the XDebug extension, for example, for PHP 8.1, follow these steps:
     Here is an example of a basic configuration:
 
     ```ini
-    [xdebug]
     xdebug.mode = debug
     xdebug.start_with_request = yes
     xdebug.client_host = "localhost"
