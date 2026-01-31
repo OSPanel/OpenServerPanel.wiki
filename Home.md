@@ -562,7 +562,7 @@ In this example, the task runs every minute and executes the `script.php` script
 
 ### Additional Features
 
-* **Support for `.user.ini`:** PHP modules support `.user.ini` files at the directory level. PHP looks for `.user.ini` in each directory, starting with the directory of the requested PHP file, and continues searching up to the root directory of the project. Only INI settings with `INI_PERDIR` and `INI_USER` modes are recognized in `.user.ini` files.
+* **Support for `.user.ini`:** PHP modules support `.user.ini` files at the directory level. PHP looks for `.user.ini` in each directory, starting with the directory of the requested PHP file, and continues searching up to the root directory of the project. Only INI settings with `INI_PERDIR`, `INI_USER` and `INI_ALL` modes are recognized in `.user.ini` files.
 
 ### Module Initialization
 
@@ -619,15 +619,26 @@ To connect to modules from PHP scripts and third-party applications, use the fol
 
 ### Connection Examples
 
-| Module | Host | Port | User | Password |
-|---|---|---|---|---|
-| MySQL-5.7 | `MySQL-5.7`, `mysql-5.7`, `mysql-5.7.local` | `3306` | `root` | - |
-| Memcached | `Memcached` | `11211` | - | - |
-| MongoDB-4.4 | `MongoDB-4.4` | `27017` | - | - |
-| PostgreSQL-12 | `PostgreSQL-12` | `5432` | `postgres` | - |
-| RabbitMQ-3.13 | `RabbitMQ-3.13` | `5672` | - | - |
-| Redis | `Redis` | `6379` | - | - |
-| SMTP | `127.0.0.1` | `25` | - | - |
+Module | Host | Port | User | Password
+-- | -- | -- | -- | --
+Bind | localhost or any available IP | 53 | - | -
+Blackfire | localhost | 8307 | - | -
+MySQL-5.7 | MySQL-5.7, mysql-5.7, mysql-5.7.local | 3306 | root | -
+Memcached | Memcached | 11211 | - | -
+MongoDB-4.4 | MongoDB-4.4 | 27017 | - | -
+PocketBase | PocketBase | 8090 | (set in PocketBase control panel) | (set in PocketBase control panel)
+PostgreSQL-12 | PostgreSQL-12 | 5432 | postgres | -
+RabbitMQ-3.13 | RabbitMQ-3.13 | 5672 | - | -
+Redis | Redis | 6379 | - | -
+SFTPGo | SFTPGo | sftp:22<br>ftp:21 | (set in SFTPGo control panel) | (set in SFTPGo control panel)
+SMTP | localhost | 25 | - | -
+Unbound | localhost or any available IP | 53 | - | -
+Vault | Vault | 8200 | (set in Vault control panel) | (set in Vault control panel)
+
+**API Addresses:**
+
+* PocketBase API: `http://PocketBase:8090/api/`
+* Vault API: `https://Vault:8200`
 
 **SMTP Server:**
 
@@ -759,7 +770,7 @@ Project settings are stored in the `<project>\.osp\project.ini` file.
 * **Chromium-based browsers and IPv6:** Browsers based on the Chromium engine (Chrome, Edge, Vivaldi, Yandex Browser, etc.) cannot access local domains with IPv6 addresses if Internet access via the IPv6 protocol is unavailable. To work with such domains, use the Firefox browser or disable IPv6 for web server modules and domains.
 * **VPN and proxy:** Local domains may be unavailable when using VPN or proxy. Add all local domains to VPN/proxy exceptions.
 * **Name conflicts:** Do not create domains with names that match the names of modules or add-ons. Your project (domain) cannot be named `auto`. This name is reserved for system commands.
-* **`localhost`:** Do not use `localhost` as a domain name. If this is absolutely necessary, specify `127.0.0.1` as the domain's `ip`.
+* **`localhost`:** Do not use `localhost` as a domain name. If this is absolutely necessary, specify `127.0.0.1` as the domain's `bind_ip`.
 
 ### Section `[domain_name]`
 
@@ -789,7 +800,7 @@ This section contains the main project settings. All parameters are optional.
 | `project_root`        | Project root directory used by the `osp project <DOMAIN>` command. You can use template variables.<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Allowed characters: `A-Za-z0-9-+_.\:`<br>Default: `{base_dir}` |
 | `server_aliases`      | Domain aliases (space-separated).<br>Other domains: You can use other domains as aliases (e.g., when moving a site to a new domain).<br>Important: Aliases like `*.example.local` are not supported by the Windows HOSTS file. Do not use `*` as a wildcard without activating a DNS module (Bind or Unbound) and properly configuring the domain zone.<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Default: `www.{host}` |
 | `terminal_codepage`   | Console code page when working with the project environment (e.g., `65001` or `1251`). If the parameter is not set locally and globally, the code page configured for the PHP module environment will be used.<br>Inheritance: If the parameter is not set locally, the global value from the main Open Server Panel settings is used.<br>Default: (empty) |
-| `tls_cert_file`       | Certificate file. You can use template variables.<br>Allowed characters: `A-Za-z0-9-+_.\:`<br>Default: automatically generated certificate |
+| `tls_cert_file`      | Certificate file. You can use template variables.<br>**Allowed characters:** `A-Za-z0-9-+_.\:`<br>**Special value:** `acme`. Enables automatic TLS certificate management in Apache and Caddy (preferred).<br>**Default value:** automatically generated local certificate |
 | `tls_enabled`         | Enable/disable SSL (`on`/`off`). If SSL is disabled, the domain will not be available over HTTPS.<br>Inheritance: If the parameter is not set, the global value from the main Open Server Panel settings is used.<br>Default: `on` |
 | `tls_key_file`        | Key file. You can use template variables.<br>Allowed characters: `A-Za-z0-9-+_.\:`<br>Default: automatically generated key |
 | `web_root`            | Public directory of the project. You can use template variables.<br> |
@@ -826,15 +837,15 @@ This section contains the main project settings. All parameters are optional.
 
 To enable domain access by IP address, follow these steps:
 
-1. **Specify the IP address in the `ip` parameter** — this is the primary IP to which the domain will be linked.
-2. **Add the IP address to the `aliases` list** — if you want your resource to be accessible directly by IP, add this IP as an alias.
+1. **Specify the IP address in the `bind_ip` parameter** — this is the primary IP to which the domain will be linked.
+2. **Add the IP address to the `server_aliases` list** — if you want your resource to be accessible directly by IP, add this IP as an alias.
 
 **Configuration When Using a Router**
 
 If your server is **inside a local network** behind a router:
 
-- In the `ip` parameter, specify **the local static IP address of your computer** (for example, `192.168.1.100`).
-- In the `aliases` parameter, add the **external static IP address** that your router received from your Internet Service Provider (e.g., `203.0.113.25`).
+- In the `bind_ip` parameter, specify **the local static IP address of your computer** (for example, `192.168.1.100`).
+- In the `server_aliases` parameter, add the **external static IP address** that your router received from your Internet Service Provider (e.g., `203.0.113.25`).
 - Make sure that **port forwarding** is configured on your router — at minimum HTTP (port 80) and HTTPS (port 443) — to the internal IP address of your machine. For more details on configuring port forwarding, refer to your router's manual.
 
 > [!IMPORTANT]
@@ -842,6 +853,35 @@ If your server is **inside a local network** behind a router:
 
 > [!TIP]
 > To make the domains accessible by name, you need to manually add them to the HOSTS file on the remote computer(s), specifying the corresponding external IP address.
+
+### **Setting Up Let's Encrypt Certificates**
+
+Apache and Caddy support obtaining Let's Encrypt TLS certificates on the fly.
+
+- **Caddy is recommended**: certificate issuance and renewal happen **completely automatically**, with no additional steps required.
+- **Apache**: does **not pick up Let's Encrypt certificates automatically**, so it requires a **manual restart**:
+  - once — after obtaining the certificate for the first time;
+  - then — **every 3 months** to apply renewed certificates.
+
+**Important!** For a Let's Encrypt certificate to be successfully issued for a project, **the domain and all domain aliases** must meet **all** of the following conditions:
+- consist only of letters, numbers, hyphens, dots, and the wildcard character `*`;
+- do not start or end with a dot;
+- are **not** `localhost` (they must be actual registered domain names);
+- are **not** an IP address;
+- contain **only one** wildcard `*` and **only in the leftmost (first) label**;
+- all aliases must be configured in DNS and point **to this same server**;
+- the domain's DNS **must not contain a CAA record**, or if one exists, it must authorize issuance for Let's Encrypt, for example:  
+  `example.com.   CAA 0 issue "letsencrypt.org"`  
+  `example.com.   CAA 0 issuewild "letsencrypt.org"`
+
+#### **How to Enable Let's Encrypt**
+
+In the `<project>\.osp\project.ini` file, set:
+
+```ini
+tls_cert_file = acme
+tls_enabled = on
+```
 
 ### Manual configuration setup
 
@@ -925,6 +965,7 @@ This section contains the main settings of the module. All parameters are option
 | `ssl_auto_cert` | Automatic generation and use of SSL certificate (`on`/`off`).<br>**Disabling:**<br>- This parameter is always set to `off` if the module's IP address is not specified.<br>- When disabling this parameter, you must manually configure the module's SSL settings (disable SSL or specify your own keys and certificates).<br>- **Browsers without Windows Certificate Store (e.g., Firefox):** [Import](https://github.com/OSPanel/OpenServerPanel/wiki#importing-the-root-ssl-certificate) the Open Server Panel root certificate (`data\ssl\root\cert.crt`) into the browser. Repeat the import after each regeneration of the root certificate with the command `osp cacert init`. |
 | `start_command` | Command to start the module. Template variables can be used. |
 | `start_directory` | Module start directory (must exist). Template variables can be used. |
+| `web_ui_url` | Module web interface URL (if available) |
 | `work_directories` | Directories required for the module to work (space-separated). Created automatically if they don't exist. Template variables can be used. |
 | `used_addons_environment` | List of add-ons (space-separated) whose environments (if any) are appended to the module's environment. Information indicators in the console do not display these additional environments.<br>**Important:** Use this option only if you fully understand its purpose. |
 | `allowed_system_env_vars` | List of Windows environment variables (space-separated) passed to the module's environment.<br>**Purpose:** Filtering the module's working environment from the environment of similar software installed on the system.<br>**Important:** Only modify this list if you fully understand the consequences.<br>**`auto` value (default):** The global value from the main Open Server Panel settings is used. |
