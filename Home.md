@@ -1627,4 +1627,148 @@ Done! Now open your project folder and launch the terminal. To call the terminal
    - Add the copied path to `bin` in a new line, click **OK**.
 5. Restart your computer for the changes to take effect.
 
-**Why this is needed:** If Open Server Panel is installed in portable mode, the `osp` command (and other OSPanel utilities) are not accessible from terminals in various IDEs without adding the path to the `bin` directory to the **PATH** environment variable.
+**Why this is needed:** If Open Server Panel is installed in portable mode, the `osp` command (and other OSPanel utilities) won't be accessible from the terminal in various IDEs unless you add the path to `bin` to the **PATH** environment variable.
+
+### How do I set up project debugging in VS Code?
+
+To debug a PHP project in Open Server Panel through VS Code, you need to configure the Xdebug extension.
+
+#### Step 1: Install the PHP Debug extension in VS Code
+
+1. Open VS Code.
+2. Go to the extensions section by pressing `Ctrl + Shift + X`.
+3. Search for and install the **PHP Debug** extension (author: Xdebug).
+
+#### Step 2: Enable and configure Xdebug
+
+Using PHP 8.4 as an example:
+
+1. Open the PHP configuration file:
+   ```
+   config\PHP-8.4\default\templates\php.ini
+   ```
+
+2. Find the line with Xdebug and make sure it's not commented out (no semicolon at the beginning):
+   ```ini
+   zend_extension = xdebug
+   ```
+
+3. Find the [xdebug] section and configure the Xdebug parameters:
+   ```ini
+   xdebug.mode = debug
+   xdebug.start_with_request = yes
+   ```
+
+4. Save the file and restart the PHP 8.4 module through the Open Server Panel menu or with the command `osp restart PHP-8.4`.
+
+#### Step 3: Create a debug configuration
+
+1. In your project's root folder (next to the `.osp` directory), create a `.vscode` folder if it doesn't exist.
+
+2. Inside `.vscode`, create a `launch.json` file with the following content:
+
+   ```json
+   {
+       "version": "0.2.0",
+       "configurations": [
+           {
+               "name": "Listen for Xdebug",
+               "type": "php",
+               "request": "launch",
+               "port": 9003
+           }
+       ]
+   }
+   ```
+
+3. (optional) If you're using symbolic links or your project location differs from its public directory location, you should add path mappings `pathMappings` to `launch.json`:
+
+   ```json
+   {
+       "version": "0.2.0",
+       "configurations": [
+           {
+               "name": "Listen for Xdebug",
+               "type": "php",
+               "request": "launch",
+               "port": 9003,
+               "pathMappings": {
+                   "C:/OSPanel/home/myproject.local": "${workspaceFolder}"
+               }
+           }
+       ]
+   }
+   ```
+   
+   In the `pathMappings` parameter, replace `C:/OSPanel/home/myproject.local` with the full path to your project's root directory in Open Server Panel.
+
+   **Examples:**
+   - `D:/OSPanel/home/test-project`
+   - `C:/OSPanel/home/site.local`
+
+#### Step 4: Start debugging
+
+1. Set breakpoints on the lines you need by clicking to the left of the line number in the editor.
+
+2. Start the debugger:
+   - Press `F5`, or
+   - Go to the **Run and Debug** section (sidebar) and select the **Listen for Xdebug** configuration.
+
+3. Open your project in a browser.
+
+4. VS Code will automatically stop at the breakpoints you've set, letting you step through the code and inspect variables.
+
+**Important:** The debugger will also stop on errors that occur, even if no breakpoints are set. This lets you quickly detect and fix issues in your code.
+
+### How do I add the OSPanel root CA certificate to Android?
+
+To prevent the Android browser from complaining about the certificate, you need to install the Open Server Panel root CA certificate.
+
+1. Copy the CA certificate file `C:\OSPanel\data\ssl\root\cert.crt` to your phone—for example, send it to yourself in Telegram as a file (document).
+
+2. Open **Settings** → **Security and privacy** → **More security settings** → **Install from storage** → **CA certificate**.
+
+3. Select the certificate file you've already downloaded to your phone and confirm the installation.
+
+4. Verify the certificate was installed successfully: **Settings** → **Security and privacy** → **More security settings** → **User certificates**—the certificate should appear in this section.
+
+5. To test, close the browser completely and reopen it → visit the site.
+
+> [!CAUTION]
+> You'll need to repeat the certificate installation procedure each time you generate a new Open Server Panel CA certificate with the command `osp cacert init`.
+
+> [!TIP]
+> On different Android firmwares and versions, the path in the settings section may have a different name and may be in a different location. Open **Settings** and in the **search bar** type one of: `certificate`, `credential`, `CA`, `install certificate`.
+
+### How do I add the OSPanel root CA certificate to iPhone?
+
+To prevent Safari on iPhone from complaining about the certificate, you need to install the Open Server Panel root CA certificate and enable trust for it.
+
+1. Copy the CA certificate file to your phone: `C:\OSPanel\data\ssl\root\cert.crt`  
+   Send it to yourself in Telegram as a file (document), or via AirDrop / iCloud (Files).
+
+2. Install the certificate (profile):
+
+   - Open Telegram → open the `cert.crt` file
+   - Tap **Share** → **Save to Files** (if the installer didn't open immediately)
+   - Open **Files** → find `cert.crt` → tap on it
+   - You'll see **"Profile Downloaded"**
+   - Open **Settings**
+   - Open **Profile Downloaded** (at the top)  
+     If this option isn't there: **Settings** → **General** → **VPN & Device Management**
+   - Tap **Install** → enter your passcode → confirm
+
+3. Enable trust for the root CA (required):
+
+   - **Settings** → **General** → **About**
+   - Scroll all the way down → **Certificate Trust Settings**
+   - In the **"Enable Full Trust for Root Certificates"** section
+   - Find the installed certificate → enable the toggle → confirm
+
+4. Verification:
+
+   - Close Safari completely
+   - Reopen it → visit the site
+
+> [!CAUTION]
+> You'll need to repeat the certificate installation procedure each time you generate a new Open Server Panel CA certificate with the command `osp cacert init`.
