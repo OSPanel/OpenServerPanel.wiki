@@ -863,7 +863,11 @@ Apache and Caddy support obtaining Let's Encrypt TLS certificates on the fly.
   - once — after obtaining the certificate for the first time;
   - then — **every 3 months** to apply renewed certificates.
 
-**Important!** For a Let's Encrypt certificate to be successfully issued for a project, **the domain and all domain aliases** must meet **all** of the following conditions:
+> [!IMPORTANT]
+> For a Let's Encrypt certificate to be successfully issued for your project, **the domain and its domain aliases** must meet **all** of the requirements listed below!
+
+Requirements for the domain name and its domain aliases:
+
 - consist only of letters, numbers, hyphens, dots, and the wildcard character `*`;
 - do not start or end with a dot;
 - are **not** `localhost` (they must be actual registered domain names);
