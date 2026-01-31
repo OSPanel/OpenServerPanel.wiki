@@ -1778,7 +1778,7 @@ To prevent the Android browser from complaining about the certificate, you need 
 
 5. To test, close the browser completely and reopen it → visit the site.
 
-> [!CAUTION]
+> [!IMPORTANT]
 > You'll need to repeat the certificate installation procedure each time you generate a new Open Server Panel CA certificate with the command `osp cacert init`.
 
 > [!TIP]
@@ -1814,5 +1814,5 @@ To prevent Safari on iPhone from complaining about the certificate, you need to 
    - Close Safari completely
    - Reopen it → visit the site
 
-> [!CAUTION]
+> [!IMPORTANT]
 > You'll need to repeat the certificate installation procedure each time you generate a new Open Server Panel CA certificate with the command `osp cacert init`.
