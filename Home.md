@@ -285,8 +285,8 @@ brotli                      Open source lossless data compression utility
 curl                        Command line tool for transferring data with URLs
 dust                        Utility similar to du (linux), but more intuitive and understandable!
 fd                          Simple and fast utility for finding entries in the file system
-goipelookup                 Program for determining geolocation by IP address
-goipelookup6                Program for determining geolocation by IP address v6   
+geoipelookup                 Program for determining geolocation by IP address
+geoipelookup6                Program for determining geolocation by IP address v6   
 jq                          Lightweight and flexible command-line JSON processor
 mmdbinspect                 Tool for searching records in one or more .mmdb databases
 oha                         HTTP service load testing tool
