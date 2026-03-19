@@ -889,8 +889,6 @@ tls_enabled = on
 
 ### Manual configuration setup
 
-#### Method 1. Configuration addition
-
 To add your own domain configuration inside the automatically configured `<VirtualHost>` (Apache) or `Server{}` (Nginx) block:
 
 1. **Create a directory and a file:** Create a `<project>\.osp\Apache` or `<project>\.osp\Nginx` directory and a `<domain_name>.conf` file in this directory.
@@ -901,19 +899,6 @@ To add your own domain configuration inside the automatically configured `<Virtu
 
 > [!TIP]
 > This method allows you to use your own configuration without having to configure the host parameters in detail. Keep in mind that you are already inside the `<VirtualHost>` (Apache) or `Server{}` (Nginx) block, and the main host parameters are already set.
-
-#### Method 2. Configuration replacement
-
-To create your own `<VirtualHost>` (Apache) or `Server{}` (Nginx) block:
-
-1. **Create a directory and a file:** Create a `<project>\.osp\Apache` or `<project>\.osp\Nginx` directory and a `<domain_name>.conf` file in this directory.
-    * **Example:** `<project>\.osp\Apache\example.local.conf`
-    * **Punycode:** Use Punycode for internationalized domains.
-2. **Add the configuration block:** Add the `<VirtualHost>` (Apache) or `Server{}` (Nginx) block with the full domain configuration to the created file.
-3. **Restart Open Server Panel.**
-
-> [!IMPORTANT]
-> This method requires advanced knowledge of Apache/Nginx and Open Server Panel.
 
 ### Other features
 
