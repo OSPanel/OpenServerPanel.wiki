@@ -133,8 +133,8 @@ To avoid performance issues and conflicts, it is recommended to add the program 
 
 You have successfully launched Open Server Panel for the first time! After installation, several test projects are available for you to use. To get them running, follow these steps:
 
-1. In the program menu, select the PHP version for each project.
-2. Enable the selected modules.
+1. In the program menu, set the HTTP and PHP modules for each project.
+2. Select "Enable project modules" for each project.
 
 **Important:** Note that all modules are disabled by default.
 
